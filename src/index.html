@@ -189,7 +189,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 1.9 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 2.0 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -301,7 +301,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
     </div>
    </div>
    <p class="demo-note">兩支手機可直接操作。點員工端下方選單開啟表單，送出後主管端會收到通知。畫面中的單號、車號、客戶、人名均為示意資料。</p>
-   <p class="demo-link"><a href="https://cschangtw.github.io/Sin_Cheng/demo.html">開啟完整 LINE 模擬示範（四種身分、示範腳本）→</a></p>
+   <p class="demo-link"><a href="https://cschangtw.github.io/Sin_Cheng/demo.html">開啟完整 LINE 模擬示範（五種身分、示範腳本）→</a></p>
   </div>
  </div>
 </div>
@@ -380,7 +380,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>4. 啟用 Messaging API</td><td>管理後台「設定 → Messaging API」啟用並建立 <b class="t">Provider</b>；在 <b class="t">LINE Developers</b> 主控台取得 <code>Channel secret</code> 與 <code>Channel access token</code></td><td>開發人員</td><td>當天</td></tr>
    <tr><td>5. 建立 LIFF</td><td>在同一個 Provider 下建立 <b class="t">LINE Login</b> 頻道，新增 LIFF 應用程式並設定表單網址</td><td>開發人員</td><td>當天</td></tr>
    <tr><td>6. 設定 Webhook</td><td>填入伺服器的 HTTPS 網址並啟用；關閉管理後台的「自動回應訊息」，以免與系統回覆衝突</td><td>開發人員</td><td>當天</td></tr>
-   <tr><td>7. 建立圖文選單</td><td>以 API 建立四種身分的圖文選單，並依綁定身分指派給員工</td><td>開發人員</td><td>1～2 天</td></tr>
+   <tr><td>7. 建立圖文選單</td><td>以 API 建立五種身分的圖文選單，並依綁定身分指派給員工</td><td>開發人員</td><td>1～2 天</td></tr>
    <tr><td>8. 選擇方案與付款</td><td>試辦期用輕用量；正式上線改中用量，於管理後台以信用卡付款</td><td>行政</td><td>當天</td></tr>
    <tr><td>9. 員工加入與綁定</td><td>張貼 QR Code，員工加入好友後輸入員工編號，由後台核准</td><td>各單位</td><td>試辦約 1 週</td></tr>
   </tbody>
@@ -410,8 +410,9 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>現場異常通知</td><td>每日約 5 次 × 群組 5 人</td><td>約 650</td></tr>
    <tr><td>客訴通知與逾期提醒</td><td>每月約 100 則</td><td>約 100</td></tr>
    <tr><td>每日品管彙總</td><td>5 位主管 × 26 天</td><td>約 130</td></tr>
+   <tr><td>高層主管週報與重大異常</td><td>3 位 × 每週 1 次，加重大異常每月約 5 次 × 3 位</td><td>約 30</td></tr>
    <tr><td>表單送出確認</td><td>改用回覆訊息</td><td>0</td></tr>
-   <tr><td><b>合計</b></td><td></td><td><b>約 1,350</b></td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 1,380</b></td></tr>
   </tbody>
  </table>
  <p>合計超過輕用量的 200 則，<strong class="k">正式上線建議採用中用量，每月約 1,050 元（含稅），一年約 12,600 元。</strong>若異常次數明顯增加，再改為高用量。</p>
@@ -428,7 +429,8 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
     <tr><td>品管人員</td><td>出廠檢測、今日紀錄、異常待辦、查詢</td><td>當日全部出廠紀錄</td></tr>
     <tr><td>司機、現場人員</td><td>現場回報、我的回報紀錄</td><td>本人的回報</td></tr>
     <tr><td>業務、客服</td><td>客訴登錄、客訴追蹤、現場回報查詢</td><td>負責客戶的回報與客訴</td></tr>
-    <tr><td>品管主管、廠長</td><td>全部功能與每日彙總</td><td>全部資料；可放行、退回、指派、結案</td></tr>
+    <tr><td>品管主管</td><td>今日彙總、待決定、客訴管理、查詢</td><td>全部品管資料；可放行、退回、指派、結案</td></tr>
+    <tr><td>高層主管（廠長、總經理）</td><td>經營彙總、週報月報、重大異常、客訴總覽、品質趨勢</td><td>全部資料（唯讀）；接收重大異常通知與每週報告，不參與日常放行</td></tr>
    </tbody>
   </table>
  </div>
@@ -552,7 +554,9 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>現場異常回報</td><td>依狀況類別</td><td>群組推播</td><td>是</td></tr>
    <tr><td>新客訴、指派</td><td>處理人、主管</td><td>個別推播</td><td>是</td></tr>
    <tr><td>客訴逾期</td><td>處理人、主管</td><td>每日提醒</td><td>是</td></tr>
-   <tr><td>每日品管彙總</td><td>主管</td><td>17:00 推播，或改為點選單查詢</td><td>推播時計入</td></tr>
+   <tr><td>每日品管彙總</td><td>品管主管</td><td>17:00 推播，或改為點選單查詢</td><td>推播時計入</td></tr>
+   <tr><td>重大異常（強度不足或現場加水客訴、當日不合格達 2 車以上、出廠超過 90 分鐘未卸料）</td><td>高層主管</td><td>個別推播</td><td>是</td></tr>
+   <tr><td>每週品質報告</td><td>高層主管</td><td>每週一 08:00 推播摘要</td><td>是</td></tr>
    <tr><td>表單送出確認</td><td>填寫者</td><td>回覆訊息（以 <code>liff.sendMessages()</code> 觸發）</td><td>否</td></tr>
   </tbody>
  </table>
@@ -826,13 +830,13 @@ function judgeSlump(design, actual) {
 
 <section id="s10">
  <h2>附錄、LINE 模擬示範</h2>
- <p>另有一個獨立的模擬示範頁，可切換品管人員、司機、業務、品管主管四種身分，實際操作官方帳號的聊天列表、圖文選單、三種表單與群組通知卡片，適合在說明會上展示。</p>
+ <p>另有一個獨立的模擬示範頁，可切換品管人員、司機、業務、品管主管、高層主管五種身分，實際操作官方帳號的聊天列表、圖文選單、三種表單與群組通知卡片，適合在說明會上展示。</p>
  <div class="demobox">
   <p>示範頁網址：<a href="https://cschangtw.github.io/Sin_Cheng/demo.html">https://cschangtw.github.io/Sin_Cheng/demo.html</a></p>
   <p>企劃書網址：<a href="https://cschangtw.github.io/Sin_Cheng/">https://cschangtw.github.io/Sin_Cheng/</a></p>
   <p>兩個網頁都放在 GitHub Pages（原始檔在 <a href="https://github.com/CSChangtw/Sin_Cheng">https://github.com/CSChangtw/Sin_Cheng</a>），也可下載 <code>index.html</code>、<code>demo.html</code> 後用瀏覽器直接開啟，不需網路。</p>
  </div>
- <p>示範頁左側的「示範腳本」共六個步驟，依序為：</p>
+ <p>示範頁左側的「示範腳本」共七個步驟，依序為：</p>
  <ol class="plain">
   <li>品管：出廠檢測，實測坍度超出允差</li>
   <li>主管：在群組按「退回」</li>
@@ -840,6 +844,7 @@ function judgeSlump(design, actual) {
   <li>司機：回報工地要求加水（須附照片）</li>
   <li>業務：把現場回報轉成客訴</li>
   <li>主管：指派處理人並結案</li>
+  <li>高層主管：查看經營彙總與重大異常通知</li>
  </ol>
  <p>另可模擬第二階段的車輛 GPS 自動警示：到達工地、工地等候超過 30 分鐘、出廠超過 90 分鐘尚未卸料。</p>
  <p><strong class="k">GitHub Pages 為公開網址，任何取得網址的人都能開啟，請勿在頁面中放入真實的客戶或個人資料。</strong></p>
