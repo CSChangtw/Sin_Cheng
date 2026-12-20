@@ -6,7 +6,12 @@
 - 現場回報：客戶名稱、車號、工地、澆置位置、狀況簡述、照片
 - 客訴處理：提訴人、問題簡述、照片、處理情形、處理人、結案日期
 
-直接用瀏覽器開啟 `index.html` 即可瀏覽。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
+線上瀏覽（GitHub Pages）：
+
+- 企劃書：https://cschangtw.github.io/Sin_Cheng/
+- LINE 模擬示範：https://cschangtw.github.io/Sin_Cheng/demo.html
+
+也可以直接用瀏覽器開啟 `index.html`。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
 
 ## LINE 模擬示範（demo.html）
 
