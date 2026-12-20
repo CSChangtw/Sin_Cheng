@@ -15,6 +15,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'assets/shots');
  await p.fill('#qc-ms','24');await scrollForm('#f-qc',260);await snap(A,'s-qcng');
  await p.click('#f-qc .sub');await p.waitForTimeout(600);await snap(B,'s-push');
  await p.click('[data-open=site]');await scrollForm('#f-site',0);await snap(A,'s-site');
+ await p.click('label[for=sty3]');await p.evaluate(()=>{const f=document.querySelector('#f-site');f.scrollTop=document.querySelector('#st-adj').offsetTop-f.offsetTop-60});await snap(A,'s-adj');
+ await p.click('label[for=sty1]');
  await p.click('#f-site .sub');await p.waitForTimeout(600);await snap(B,'s-sitepush');
  await p.click('[data-open=cmp]');await p.selectOption('#cm-own','品管課 黃建宏');await p.selectOption('#cm-st','處理中');
  await p.fill('#cm-act','12/20 派員至工地勘查，裂縫寬度約 0.2 mm，已鑽心取樣送驗。');await scrollForm('#f-cmp',0);await snap(A,'s-cmp');
