@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新晟水泥品管 LINE 企劃書</title>
+<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估、預期效益、風險評估與因應對策，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
+<link rel="icon" type="image/png" href="%%fav%%">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1b1d20,#eceae6);--mut:light-dark(#5b6068,#a5a9ae);--line:light-dark(#dcdad5,#33373c);--pan:light-dark(#f3f2ee,#1d2023);--deep:#24272b;--brand:#e8861e;--ok:#06c755;--ng:#e5322d;
+ --term:light-dark(#1f4fd1,#8eabff);--key:light-dark(#d9400f,#ff8a5c);--link:light-dark(#7b2fbe,#c9a2ff);--code:light-dark(#8a4b14,#e0a96d);--codebg:light-dark(#faf4ec,#2a221a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto}
+p{margin:0 0 12px;max-width:72ch}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.15;font-weight:900;margin:0 0 16px}
+h2{font-size:clamp(23px,2.6vw,29px);line-height:1.3;font-weight:900;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h3{font-size:19px;line-height:1.4;margin:28px 0 10px}
+a{color:var(--link);overflow-wrap:anywhere}
+b.t{color:var(--term);font-weight:700}
+strong.k{color:var(--key);font-weight:700}
+code{color:var(--code);background:var(--codebg);font-family:"Cascadia Code",Consolas,"Noto Sans Mono",monospace;font-size:.92em;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--codebg);border-radius:8px;padding:14px 16px;margin:0;line-height:1.6}
+pre code{padding:0;background:none;font-size:14px;overflow-wrap:normal}
+.codebox{margin:12px 0 18px}
+.codehd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:6px}
+.codehd button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--pan);white-space:nowrap}
+ol.plain,ul.plain{margin:0 0 12px;padding-left:1.5em}
+ol.plain li,ul.plain li{margin-bottom:6px}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-left))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;text-decoration:none;color:var(--ink);letter-spacing:.04em}
+.logo img{height:26px;width:auto}
+.logo i{font-style:normal;color:var(--brand)}
+.ver{font-size:13px;color:var(--mut)}
+@media(max-width:560px){.ver{display:none}}
+
+/* cover */
+.cover{background:var(--deep);color:#f2f1ee;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.cv{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:1100px){.cv{grid-template-columns:minmax(0,1fr)}}
+.meta{border-collapse:collapse;font-size:15px;margin:18px 0 0;width:auto}
+.meta th,.meta td{border:0;border-top:1px solid #44484d;padding:7px 14px 7px 0;background:none;color:#d6d7d9}
+.meta th{color:#9ea2a7;font-weight:500}
+.cover p{color:#d6d7d9}
+.cover b.t{color:#9fb8ff}.cover strong.k{color:#ff9a6e}
+.cover a{color:#d2b4ff}
+.demo-link{display:flex;justify-content:center;margin-top:14px}
+.demo-link a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #d2b4ff;border-radius:10px;padding:10px 18px;font-weight:700;text-decoration:none;min-height:44px}
+.demo-link a:hover{background:rgba(210,180,255,.12)}
+.demobox{border:1.5px solid var(--link);border-radius:10px;padding:16px 18px;margin:14px 0}
+.demobox p:last-child{margin:0}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.phones{grid-template-columns:minmax(0,1fr)}}
+.cap{font-size:14px;color:#c6c8cb;margin:0 auto 8px;text-align:center}
+.demo-note{font-size:13px;color:#a9acb0;margin-top:14px;text-align:center;max-width:none}
+
+/* layout */
+.layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:0 max(4vw,16px)}
+aside.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-y:auto;padding:28px 0}
+.toc p{font-size:13px;color:var(--mut);margin:0 0 8px}
+.toc a{display:block;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4;padding:8px 10px;border-radius:6px;border-left:3px solid transparent}
+.toc a.lv2{font-size:14px;padding-left:26px;color:var(--mut)}
+.toc a:hover{background:var(--pan)}
+.toc a.on{border-left-color:var(--brand);background:var(--pan);font-weight:700;color:var(--ink)}
+main{padding:28px 0 40px;max-width:980px}
+main section{padding:26px 0 18px}
+@media(max-width:1023px){.layout{grid-template-columns:minmax(0,1fr)}aside.toc{display:none}}
+
+/* mobile toc */
+#tocbtn{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;border:0;border-radius:28px;background:var(--deep);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:0 20px;height:52px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;align-items:center;gap:8px}
+#tocbtn svg{width:18px;height:18px}
+@media(max-width:1023px){#tocbtn{display:flex}}
+#tocpanel{position:fixed;inset:0;z-index:40;display:none}
+#tocpanel.on{display:block}
+#tocpanel .shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#tocpanel .box{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom))}
+#tocpanel .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
+#tocpanel .hd button{border:0;background:var(--pan);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+#tocpanel a{display:block;padding:11px 8px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#tocpanel a.lv2{padding-left:26px;color:var(--mut);font-size:15px}
+#tocpanel a.on{color:var(--brand);font-weight:700}
+
+/* figures */
+figure{margin:14px 0 18px}
+figure img{display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:14px 0 18px}
+@media(max-width:480px){.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.shots figure{margin:0}
+.shots img{border-radius:22px;border:0;background:#0c0d0e;padding:5px}
+.diag{overflow-x:auto}
+.diag img{min-width:560px;width:100%}
+.box-k{border:1.5px solid var(--key);border-radius:8px;padding:12px 16px;margin:14px 0}
+.box-k p:last-child{margin:0}
+.rmx{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 6px;font-size:14px}
+.rmx .ax{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center}
+.rmx .c{border-radius:8px;padding:8px;min-height:84px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+.rmx .lo{background:var(--pan)}.rmx .md{background:light-dark(#fff3d6,#3a3020)}.rmx .hi{background:light-dark(#ffe1d6,#47261c)}
+.rmx span.r{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;line-height:1.4}
+@media(max-width:600px){.rmx{grid-template-columns:2.4em repeat(3,minmax(0,1fr));gap:4px}.rmx .c{padding:5px;min-height:64px;gap:4px}.rmx span.r{font-size:12px;padding:2px 5px}}
+.rmx .yl{writing-mode:vertical-rl;letter-spacing:.2em}
+.gantt{display:grid;gap:12px;margin-top:16px}
+.gr{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;align-items:center}
+.gt{position:relative;height:38px;background:var(--pan);border-radius:6px}
+.gb{position:absolute;top:0;bottom:0;border-radius:6px;background:#5a6068;color:#fff;font-size:13px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.gb.o{background:var(--brand);color:#1b1206}
+.gax{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;font-size:13px;color:var(--mut)}
+.gax div{display:flex;justify-content:space-between}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,16px) 90px;font-size:14px;color:var(--mut)}
+footer .in{max-width:1320px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{height:30px;width:auto}
+
+/* phone mock */
+.ph{background:#0c0d0e;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px #3a3d41;max-width:360px;margin:0 auto;width:100%}
+.scr{position:relative;height:640px;border-radius:26px;overflow:hidden;overflow:clip;background:#8aa4c8;display:flex;flex-direction:column;color:#111;font-size:15px;line-height:1.55}
+.bar{background:#fff;padding:22px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e3e3e3;flex:none}
+.av{width:32px;height:32px;border-radius:50%;background:#4a5560;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;flex:none}
+.av.lg{background:#fff url(%%mark%%) center/74% auto no-repeat;box-shadow:inset 0 0 0 1px #e5e5e5}
+.bar b{font-size:15px;line-height:1.2}.bar small{display:block;color:#777;font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:9px}
+.chat>*{flex:none}
+.msg{max-width:84%;background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;line-height:1.5;align-self:flex-start;word-break:break-word}
+.msg.me{align-self:flex-end;background:#a6e88d;border-radius:16px 16px 4px 16px}
+.msg time{display:block;font-size:11px;color:#888;margin-top:2px}
+.card{align-self:flex-start;width:88%;background:#fff;border-radius:14px;overflow:hidden;font-size:13.5px}
+.card h4{margin:0;padding:9px 12px;color:#fff;font-size:14px;background:var(--ng)}
+.card h4.o{background:#ff6a13}.card h4.g{background:#4a5560}
+.card dl{margin:0;padding:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.card dt{color:#777}.card dd{margin:0;font-weight:500}
+.card .act{display:flex;border-top:1px solid #eee}
+.card .act button{flex:1;border:0;background:none;padding:11px;font:inherit;font-weight:700;color:#0a7cff;cursor:pointer;min-height:44px}
+.card .act button+button{border-left:1px solid #eee;color:var(--ng)}
+.card .done{padding:9px 12px;border-top:1px solid #eee;color:#555;font-size:13px}
+.rm{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #ddd}
+.rm button{border:0;border-right:1px solid #eee;border-bottom:1px solid #eee;background:#fff;padding:12px 4px;font:inherit;font-size:13px;font-weight:700;color:#222;min-height:64px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rm button:hover{background:#f3f8f3}
+.rm i{width:26px;height:26px;border-radius:7px;background:var(--ok);display:block;position:relative}
+.rm i::after{content:"";position:absolute;inset:7px;border:2px solid #fff;border-radius:2px}
+.rm button.gy i{background:#9aa2ab}
+.compose{flex:none;background:#fff;padding:8px 12px;font-size:13px;color:#999;border-top:1px solid #eee}
+.sheet{position:absolute;inset:44px 0 0;background:#f5f6f7;border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:0 -6px 20px rgba(0,0,0,.25);z-index:3}
+.sheet.on{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.sh{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff;border-radius:18px 18px 0 0;border-bottom:1px solid #e5e5e5}
+.sh b{font-size:16px}.sh small{display:block;font-size:11px;color:#888}
+.x{border:0;background:#eee;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;color:#333}
+form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.fl label,.fl .lb{display:block;font-size:13px;font-weight:700;color:#444;margin-bottom:3px}
+.fl em{font-style:normal;color:var(--ng)}
+.fl input,.fl select,.fl textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #cfd3d7;border-radius:9px;background:#fff;color:#111}
+.fl textarea{min-height:68px;resize:vertical}
+.fl input[readonly]{background:#eef0f2;color:#555}
+.fl input:focus,.fl select:focus,.fl textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ok);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jd{display:flex;align-items:center;gap:6px}
+.jd input{flex:1}
+.chip{flex:none;font-size:12px;font-weight:700;padding:3px 7px;border-radius:20px;background:#e6e8ea;color:#666;white-space:nowrap}
+.chip.ok{background:#dff6e8;color:#058a3c}.chip.ng{background:#fde3e2;color:#c21f1a}
+.hint{font-size:12px;color:#777;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills label{margin:0;font-weight:500;font-size:13px;color:#333;border:1px solid #cfd3d7;background:#fff;border-radius:20px;padding:6px 11px;cursor:pointer}
+.pills input:checked+label{background:#111;color:#fff;border-color:#111}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick label.cam{width:64px;height:64px;border:1.5px dashed #9aa2ab;border-radius:10px;display:grid;place-items:center;font-size:12px;color:#666;cursor:pointer;margin:0;text-align:center;line-height:1.2;background:#fff}
+.pick img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.pick input{display:none}
+.verdict{border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;background:#e6e8ea;color:#555}
+.verdict.ok{background:#dff6e8;color:#058a3c}.verdict.ng{background:#fde3e2;color:#c21f1a}
+.sub{border:0;border-radius:10px;background:var(--ok);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:12px;cursor:pointer;min-height:48px}
+.steps{display:flex;gap:4px;font-size:11.5px}
+.steps span{flex:1;text-align:center;padding:5px 0;border-radius:6px;background:#e6e8ea;color:#777}
+.steps span.on{background:#111;color:#fff}.steps span.past{background:#c9ccd0;color:#333}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+ <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
+ <span class="ver">第 2.5 版　2026 年 12 月 20 日</span>
+</header>
+
+<div class="cover" id="top">
+ <div class="cv">
+  <div>
+   <h1>品管系統導入<br>LINE 官方帳號企劃書</h1>
+   <p>本案在 <b class="t">LINE 官方帳號</b> 上建立三張 <b class="t">LIFF</b> 表單，分別用於出廠檢測、現場回報與客訴處理。三種紀錄都以<b class="t">出貨單號</b>串接，資料存於本公司自有的資料庫。</p>
+   <p>出廠檢測的坍度、溫度、氯離子由系統自動判定。<strong class="k">判定不合格的車輛，須經品管主管在 LINE 上決定放行或退回後才可出車。</strong></p>
+   <table class="meta">
+    <tr><th>提案單位</th><td>品管課</td></tr>
+    <tr><th>適用範圍</th><td>品管人員、拌合人員、調度、司機、業務、品管主管、高層主管</td></tr>
+    <tr><th>發展階段</th><td>一、品管 LINE　二、訂單、調度與車輛 GPS　三、公司 ERP</td></tr>
+    <tr><th>第一階段期程</th><td>約 10 週</td></tr>
+    <tr><th>每月經常費用</th><td>約 2,800～3,600 元（估，第一階段）</td></tr>
+   </table>
+  </div>
+  <div>
+   <div class="phones">
+    <div>
+     <p class="cap">員工端：官方帳號與表單</p>
+     <div class="ph" id="phA"><div class="scr">
+      <div class="bar"><div class="av lg" role="img" aria-label="新晟水泥"></div><div><b>新晟水泥 品管系統</b><small>官方帳號</small></div></div>
+      <div class="chat" id="chatA">
+       <div class="msg">陳志明 您好，您的身分是「品管人員」。請點下方選單開始作業。<time>08:02</time></div>
+      </div>
+      <div class="rm">
+       <button type="button" data-open="qc"><i></i>出廠檢測</button>
+       <button type="button" data-open="site"><i></i>現場回報</button>
+       <button type="button" data-open="cmp"><i></i>客訴登錄</button>
+       <button type="button" class="gy" data-say="今日紀錄"><i></i>今日紀錄</button>
+       <button type="button" class="gy" data-say="異常待辦"><i></i>異常待辦</button>
+       <button type="button" class="gy" data-say="查詢"><i></i>查詢</button>
+      </div>
+
+      <div class="sheet" id="sh-qc">
+       <div class="sh"><div><b>出廠檢測</b><small>LIFF 表單</small></div><button class="x" type="button" data-close aria-label="關閉">×</button></div>
+       <form class="f" id="f-qc">
+        <div class="fl"><label for="qc-ship">出貨單號 <em>*</em></label><select id="qc-ship"></select></div>
+        <div class="row2">
+         <div class="fl"><label for="qc-truck">車號</label><input id="qc-truck" readonly></div>
+         <div class="fl"><label for="qc-mix">配比編號</label><select id="qc-mix"></select></div>
+        </div>
+        <div class="fl" id="w-slump">
+         <div class="row2">
+          <div><label for="qc-ds">設計坍度 cm</label><input id="qc-ds" type="number" step="0.5" inputmode="decimal"></div>
+          <div><label for="qc-ms">實測坍度 cm <em>*</em></label><input id="qc-ms" type="number" step="0.5" inputmode="decimal" value="20.5"></div>
+         </div>
+         <div class="jd" style="margin-top:4px"><span class="hint" id="h-slump"></span><span class="chip" id="c-slump">—</span></div>
+        </div>
+        <div class="fl" id="w-flow" hidden><label for="qc-flow">坍流度 mm <em>*</em></label><div class="jd"><input id="qc-flow" type="number" inputmode="numeric" value="620"><span class="chip" id="c-flow">—</span></div><div class="hint" id="h-flow"></div></div>
+        <div class="fl"><label for="qc-temp">混凝土溫度 °C <em>*</em></label><div class="jd"><input id="qc-temp" type="number" step="0.1" inputmode="decimal" value="27.5"><span class="chip" id="c-temp">—</span></div><div class="hint">上限 32°C（後台可依契約調整）</div></div>
+        <div class="fl"><label for="qc-cl">氯離子 kg/m³ <em>*</em></label><div class="jd"><input id="qc-cl" type="number" step="0.001" inputmode="decimal" value="0.062"><span class="chip" id="c-cl">—</span></div><div class="hint">上限 0.15 kg/m³（鋼筋混凝土）</div></div>
+        <div class="fl"><span class="lb">照片（坍度試驗、氯離子讀數）</span><div class="pick" data-pick><label class="cam">＋<br>拍照<input type="file" accept="image/*" capture="environment" multiple></label></div></div>
+        <div class="verdict" id="qc-v">—</div>
+        <button class="sub" type="submit">送出</button>
+       </form>
+      </div>
+
+      <div class="sheet" id="sh-site">
+       <div class="sh"><div><b>現場回報</b><small>LIFF 表單</small></div><button class="x" type="button" data-close aria-label="關閉">×</button></div>
+       <form class="f" id="f-site">
+        <div class="fl"><label for="st-ship">出貨單號 <em>*</em></label><select id="st-ship"></select></div>
+        <div class="fl"><label for="st-cust">客戶名稱</label><input id="st-cust" readonly></div>
+        <div class="row2">
+         <div class="fl"><label for="st-truck">車號</label><input id="st-truck" readonly></div>
+         <div class="fl"><label for="st-site">工地</label><input id="st-site" readonly></div>
+        </div>
+        <div class="fl"><label for="st-pos">澆置位置 <em>*</em></label><input id="st-pos" value="3F 樓板" list="poslist"><datalist id="poslist"><option value="B1 筏基"><option value="1F 柱"><option value="3F 樓板"><option value="屋突"></datalist></div>
+        <div class="fl"><span class="lb">狀況類別 <em>*</em></span><div class="pills" id="st-type"></div></div>
+        <div class="fl"><label for="st-desc">狀況簡述</label><textarea id="st-desc">泵送車到場晚 40 分鐘，第二車已到現場等候。</textarea></div>
+        <div class="fl"><span class="lb">照片</span><div class="pick" data-pick="site"><label class="cam">＋<br>拍照<input type="file" accept="image/*" capture="environment" multiple></label></div><div class="hint" id="h-water"></div></div>
+        <button class="sub" type="submit">送出</button>
+       </form>
+      </div>
+
+      <div class="sheet" id="sh-cmp">
+       <div class="sh"><div><b>客訴處理</b><small>LIFF 表單 · C-20261220-001</small></div><button class="x" type="button" data-close aria-label="關閉">×</button></div>
+       <form class="f" id="f-cmp">
+        <div class="steps" id="cm-steps"></div>
+        <div class="row2">
+         <div class="fl"><label for="cm-who">提訴人 <em>*</em></label><input id="cm-who" value="林主任"></div>
+         <div class="fl"><label for="cm-tel">聯絡電話</label><input id="cm-tel" value="0912-555-123" inputmode="tel"></div>
+        </div>
+        <div class="fl"><label for="cm-ship">關聯出貨單號</label><select id="cm-ship"></select><div class="hint" id="h-cmp"></div></div>
+        <div class="fl"><label for="cm-cat">問題類別</label><select id="cm-cat"><option>裂縫</option><option>強度不足</option><option>坍度不符</option><option>送貨延遲</option><option>數量不足</option><option>服務態度</option><option>其他</option></select></div>
+        <div class="fl"><label for="cm-desc">問題簡述 <em>*</em></label><textarea id="cm-desc">3F 樓板拆模後發現多處細微裂縫，請派員勘查。</textarea></div>
+        <div class="fl"><span class="lb">照片</span><div class="pick" data-pick><label class="cam">＋<br>拍照<input type="file" accept="image/*" capture="environment" multiple></label></div></div>
+        <div class="row2">
+         <div class="fl"><label for="cm-own">處理人</label><select id="cm-own"><option>（尚未指派）</option><option>品管課 黃建宏</option><option>業務 劉怡君</option><option>技術課 蔡明哲</option></select></div>
+         <div class="fl"><label for="cm-st">狀態</label><select id="cm-st"><option>登錄</option><option>指派</option><option>處理中</option><option>待覆核</option><option>結案</option></select></div>
+        </div>
+        <div class="fl"><label for="cm-act">處理情形</label><textarea id="cm-act" placeholder="每次補記會自動加上時間"></textarea></div>
+        <div class="fl"><label for="cm-end">結案日期</label><input id="cm-end" readonly placeholder="品管主管覆核結案時自動帶入"></div>
+        <button class="sub" type="submit">儲存</button>
+       </form>
+      </div>
+     </div></div>
+    </div>
+    <div>
+     <p class="cap">主管端：異常通知群組</p>
+     <div class="ph" id="phB"><div class="scr">
+      <div class="bar"><div class="av">群</div><div><b>品管異常通知</b><small>品管主管、調度、業務（5）</small></div></div>
+      <div class="chat" id="chatB">
+       <div class="card"><h4 class="g">今日品管彙總 · 12/19</h4><dl><dt>出車</dt><dd>146 車</dd><dt>不合格</dt><dd>2 車（已退回調整）</dd><dt>現場異常</dt><dd>3 件</dd><dt>客訴待處理</dt><dd>1 件</dd></dl></div>
+       <div class="msg">明天氣溫偏高，出廠溫度請多注意。<time>17:05 · 王經理</time></div>
+      </div>
+      <div class="compose">輸入訊息</div>
+     </div></div>
+    </div>
+   </div>
+   <p class="demo-note">兩支手機可直接操作。點員工端下方選單開啟表單，送出後主管端會收到通知。畫面中的單號、車號、客戶、人名均為示意資料。</p>
+   <p class="demo-link"><a href="https://cschangtw.github.io/Sin_Cheng/demo.html">開啟完整 LINE 模擬示範（七種身分、示範腳本）→</a></p>
+  </div>
+ </div>
+</div>
+
+<div class="layout">
+ <aside class="toc" aria-label="目錄"><p>目錄</p><nav id="toc"></nav></aside>
+ <main>
+
+<section id="s1">
+ <h2>一、計畫目標</h2>
+ <ol class="plain">
+  <li>出廠檢測、現場回報、客訴處理改以手機表單填寫，資料直接進入資料庫，不需再人工彙整。</li>
+  <li>三種紀錄以<b class="t">出貨單號</b>串接。任何一車混凝土都能查到出廠數據、現場狀況與後續客訴。</li>
+  <li>不合格與現場異常即時通知相關主管，並留下處理人與處理時間。</li>
+  <li>定期產出合格率、偏差趨勢與客訴統計，作為品質改善的依據。</li>
+ </ol>
+ <p>選用 LINE，是因為同仁每天都在用，不必另裝程式，教育訓練只需說明表單怎麼填。</p>
+</section>
+
+<section id="s2">
+ <h2>二、系統架構</h2>
+ <p>LINE 負責身分識別、選單與通知。表單資料、照片及判定規則放在本公司申請的 Google Cloud 帳號（台灣機房），不存在 LINE 上；日後若更換通訊平台，資料仍完整保留。</p>
+ <figure class="diag"><img src="%%d-arch%%" alt="系統架構圖：使用者經由 LINE 官方帳號與 LIFF 表單，將資料送到設於 Google Cloud 台灣機房的後端伺服器、資料庫與照片儲存，再由 Messaging API 推播通知" width="1000" height="420"><figcaption>圖 2-1　系統架構</figcaption></figure>
+ <table class="stack">
+  <thead><tr><th>元件</th><th>用途</th></tr></thead>
+  <tbody>
+   <tr><td><b class="t">LINE 官方帳號</b></td><td>員工加入後綁定身分，依身分顯示不同的<b class="t">圖文選單</b>（Rich Menu）</td></tr>
+   <tr><td><b class="t">LIFF</b>（LINE Front-end Framework）</td><td>在 LINE 內開啟的網頁表單，可拍照、下拉選擇、即時顯示判定結果</td></tr>
+   <tr><td><b class="t">Messaging API</b></td><td>以 <b class="t">Webhook</b> 接收使用者操作，並送出推播訊息與 <b class="t">Flex Message</b> 卡片</td></tr>
+   <tr><td>後端伺服器</td><td>以 <b class="t">Cloud Run</b> 執行（同樣在台灣機房）：判定規則、權限控管、操作紀錄（修改歷程）</td></tr>
+   <tr><td>資料庫、照片儲存</td><td>設於 <b class="t">Google Cloud 台灣機房</b>（彰化）：資料庫用 <b class="t">Cloud SQL</b>，照片存於 <b class="t">Cloud Storage</b>，資料庫只存連結</td></tr>
+   <tr><td>網頁後台</td><td>查詢、統計、匯出 Excel／PDF、主檔維護</td></tr>
+  </tbody>
+ </table>
+ <p>車號、配比、客戶、工地一律從主檔下拉選擇，或由出貨單號自動帶入，不讓使用者自行輸入，以免同一工地出現多種寫法，影響統計。</p>
+ <p>第一階段的出貨單與主檔由後台匯入及維護；第二階段串接訂單、調度與車輛 GPS，第三階段串接公司 ERP，詳見「十、分階段發展計畫」。</p>
+</section>
+
+<section id="s-line">
+ <h2>三、LINE 官方帳號：優點、申設手續與費用</h2>
+
+ <h3 id="s3-1">3.1　選用 LINE 官方帳號的優點</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>方式</th><th>優點</th><th>缺點</th></tr></thead>
+  <tbody>
+   <tr><td>紙本紀錄</td><td>不需任何設備</td><td>查詢、統計靠人工；照片與紀錄分開保存；異常無法即時通知</td></tr>
+   <tr><td>一般 LINE 群組</td><td>大家已在使用</td><td>照片與訊息散落在聊天中，無法查詢統計；人員離職後資料仍在其手機上</td></tr>
+   <tr><td>自行開發手機 App</td><td>功能不受限制</td><td>開發與維護成本高；須上架審核；員工須另外安裝並記帳號密碼</td></tr>
+   <tr><td><b>LINE 官方帳號＋LIFF（本案）</b></td><td>不需安裝 App；資料存入本公司資料庫；即時通知</td><td>依賴 LINE 平台；主動推播須付費</td></tr>
+  </tbody>
+ </table></div>
+ <ol class="plain">
+  <li>表單是在 LINE 內開啟的網頁，不必安裝 App，也不需上架審核，修改後立即生效。</li>
+  <li>員工以自己的 LINE 帳號登入，不用另記帳號密碼；綁定後依身分顯示不同選單與權限。</li>
+  <li>通知直接送到手機，品管主管在通知卡片上就能按放行或退回。</li>
+  <li>帳號免費開設，第一階段每月訊息費約 1,050 元（中用量，含稅）。</li>
+  <li>紀錄存在本公司資料庫，可查詢、統計、稽核，這是和一般 LINE 群組最大的不同；員工離職時解除綁定，就無法再存取。</li>
+  <li>日後可評估開放給客戶，查詢出廠紀錄、接收到場時間或線上提出客訴。</li>
+ </ol>
+ <div class="box-k">
+  <p><strong class="k">限制與因應：</strong></p>
+  <ul class="plain">
+   <li>LINE 可能調整價格或政策（例如 2026 年 11 月的方案調價）。本案資料存在自有資料庫，必要時可改用其他介面，資料不受影響。</li>
+   <li>員工以私人 LINE 帳號使用。須訂定使用規範：工作資料只在表單中填寫、離職當天解除綁定。</li>
+   <li>主動推播要計費。表單送出後的確認訊息改用不計費的回覆訊息（做法見 3.3）。</li>
+  </ul>
+ </div>
+
+ <h3 id="s3-2">3.2　申設手續</h3>
+ <table class="stack">
+  <thead><tr><th>步驟</th><th>作業內容</th><th>負責</th><th>所需時間</th></tr></thead>
+  <tbody>
+   <tr><td>1. 準備資料</td><td>公司登記資料（統一編號、登記證明）、管理者的 LINE 帳號、公司電子郵件</td><td>行政</td><td>1 天</td></tr>
+   <tr><td>2. 建立官方帳號</td><td>以 <b class="t">LINE Business ID</b> 登入 <b class="t">LINE Official Account Manager</b>，建立「新晟水泥 品管系統」，上傳大頭貼</td><td>品管課</td><td>當天</td></tr>
+   <tr><td>3. 申請認證帳號（建議）</td><td>在管理後台提交公司資料，審核通過後帳號名稱旁顯示藍色盾牌，員工可辨識不是假冒帳號</td><td>行政</td><td>依 LINE 審核，約數個工作天以上</td></tr>
+   <tr><td>4. 啟用 Messaging API</td><td>管理後台「設定 → Messaging API」啟用並建立 <b class="t">Provider</b>；在 <b class="t">LINE Developers</b> 主控台取得 <code>Channel secret</code> 與 <code>Channel access token</code></td><td>開發人員</td><td>當天</td></tr>
+   <tr><td>5. 建立 LIFF</td><td>在同一個 Provider 下建立 <b class="t">LINE Login</b> 頻道，新增 LIFF 應用程式並設定表單網址</td><td>開發人員</td><td>當天</td></tr>
+   <tr><td>6. 設定 Webhook</td><td>填入伺服器的 HTTPS 網址並啟用；關閉管理後台的「自動回應訊息」，以免與系統回覆衝突</td><td>開發人員</td><td>當天</td></tr>
+   <tr><td>7. 建立圖文選單</td><td>以 API 建立七種身分的圖文選單，並依綁定身分指派給員工</td><td>開發人員</td><td>1～2 天</td></tr>
+   <tr><td>8. 選擇方案與付款</td><td>試辦期先用輕用量，超過每月 200 則即升級；全廠上線時改中用量，於管理後台以信用卡付款</td><td>行政</td><td>當天</td></tr>
+   <tr><td>9. 員工加入與綁定</td><td>張貼 QR Code，員工加入好友後輸入員工編號，由後台核准</td><td>各單位</td><td>試辦約 1 週</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k">
+  <p><strong class="k">Messaging API 頻道與 LIFF 必須建在同一個 Provider 下。</strong>同一位員工在不同 Provider 下的使用者代碼（userId）不同，系統會無法對應身分。</p>
+  <p><strong class="k">管理後台至少設定兩位管理者</strong>，避免人員異動後無人能管理帳號。</p>
+ </div>
+
+ <h3 id="s3-3">3.3　費用</h3>
+ <p>官方帳號開設與認證申請都不收費，費用來自每月方案。2026 年 11 月 1 日起的方案如下（未稅）：</p>
+ <table class="stack">
+  <thead><tr><th>方案</th><th>月費</th><th>每月內含則數</th><th>超量加購</th></tr></thead>
+  <tbody>
+   <tr><td>輕用量</td><td>0 元</td><td>200 則</td><td>不可加購</td></tr>
+   <tr><td>中用量</td><td>1,000 元（含稅 1,050 元）</td><td>3,000 則</td><td>不可加購</td></tr>
+   <tr><td>高用量</td><td>1,400 元（含稅 1,470 元）</td><td>6,000 則</td><td>每則 0.2 元（第 50,001 則起 0.15 元）</td></tr>
+  </tbody>
+ </table>
+ <p><strong class="k">網路上的價格資料說法不一，簽約前請以 LINE 官方帳號管理後台顯示的價格為準</strong>（<a href="https://tw.linebiz.com/">https://tw.linebiz.com/</a>）。</p>
+ <p>則數計算方式：<b class="t">回覆訊息</b>不計費；<b class="t">推播訊息</b>每送給一位使用者計 1 則，送到群組時依群組人數計算。第一階段的推播量估算如下（每日出車 150 車、每月 26 個工作天）：</p>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>估算方式</th><th>每月則數</th></tr></thead>
+  <tbody>
+   <tr><td>出廠不合格通知</td><td>每日約 3 次 × 群組 5 人（品管主管、調度、業務）</td><td>約 390</td></tr>
+   <tr><td>放行／退回結果通知品管人員</td><td>每日約 3 則</td><td>約 80</td></tr>
+   <tr><td>退回調整通知拌合人員</td><td>每日約 1～2 則</td><td>約 40</td></tr>
+   <tr><td>坍度調整申請、認可與執行結果</td><td>每日約 2 件 × 每件約 14 則（群組 5 人兩次、拌合人員、申請人、司機）</td><td>約 730</td></tr>
+   <tr><td>現場異常通知</td><td>每日約 5 次 × 群組 5 人</td><td>約 650</td></tr>
+   <tr><td>客訴通知與逾期提醒</td><td>每月約 100 則</td><td>約 100</td></tr>
+   <tr><td>每日品管彙總</td><td>品管主管 2 位 × 26 天</td><td>約 50</td></tr>
+   <tr><td>高層主管週報與重大異常</td><td>3 位 × 每週 1 次，加重大異常每月約 5 次 × 3 位</td><td>約 30</td></tr>
+   <tr><td>表單送出確認</td><td>改用回覆訊息</td><td>0</td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 2,100</b></td></tr>
+  </tbody>
+ </table>
+ <p>合計超過輕用量的 200 則，<strong class="k">正式上線建議採用中用量，每月約 1,050 元（含稅），一年約 12,600 元。</strong>若異常次數明顯增加，再改為高用量。</p>
+ <p>表單送出確認不計費的做法：表單送出時以 <code>liff.sendMessages()</code> 由使用者端送出一則文字（例如「已送出出廠檢測 S-1220-0158」），系統收到後用回覆訊息回應判定結果。若改用推播，每月會多出約 3,900～7,800 則，必須改用高用量並加購。</p>
+</section>
+
+<section id="s3">
+ <h2>四、使用者與權限</h2>
+ <p>員工第一次加入官方帳號時，須輸入員工編號，經後台核准後才完成綁定。<strong class="k">未綁定的帳號看不到任何功能。</strong></p>
+ <div class="g">
+  <table class="stack">
+   <thead><tr><th>身分</th><th>選單</th><th>可查看的資料</th></tr></thead>
+   <tbody>
+    <tr><td>品管人員</td><td>出廠檢測、坍度調整申請、今日紀錄、異常待辦</td><td>當日全部出廠紀錄；可提出坍度調整申請</td></tr>
+    <tr><td>司機、現場人員</td><td>現場回報、我的回報紀錄</td><td>本人的回報</td></tr>
+    <tr><td>拌合人員</td><td>待調整、今日配比、拌合紀錄</td><td>配比與當日出廠檢測結果；退回時登錄調整內容（用水量、摻料等）；執行經品管主管認可的坍度調整並登錄結果</td></tr>
+    <tr><td>調度</td><td>今日出車、異常待辦、查詢</td><td>當日出貨、出廠檢測結果與現場回報；退回時安排補車或改派</td></tr>
+    <tr><td>業務、客服</td><td>客訴登錄、坍度調整申請、客訴追蹤、現場回報查詢</td><td>負責客戶的回報與客訴；可提出坍度調整申請</td></tr>
+    <tr><td>品管主管</td><td>今日彙總、待決定、客訴管理、查詢</td><td>全部品管資料；可放行、退回、認可坍度調整、指派、結案</td></tr>
+    <tr><td>高層主管（廠長、總經理）</td><td>經營彙總、週報月報、重大異常、客訴總覽、品質趨勢</td><td>全部資料（唯讀）；接收重大異常通知與每週報告，不參與日常放行</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="shots">
+  <figure><img src="%%s-menu%%" alt="品管人員的官方帳號畫面，下方為六格圖文選單" width="540" height="990"><figcaption>圖 4-1　品管人員的圖文選單</figcaption></figure>
+ </div>
+</section>
+
+<section id="s4">
+ <h2>五、功能規劃</h2>
+
+ <h3 id="s5-1">5.1　出廠檢測</h3>
+ <p>品管人員於試驗區以手機填寫。選擇配比後系統自動帶出設計<b class="t">坍度</b>，輸入實測值後立即顯示判定結果。</p>
+ <table class="stack">
+  <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td>出貨單號</td><td>下拉或掃描送貨單條碼</td><td>新增欄位，用於串接三種紀錄；第一階段來自每日匯入的出貨清單，第二階段起由調度系統產生</td></tr>
+   <tr><td>車號</td><td>自動帶入</td><td>由出貨單帶出</td></tr>
+   <tr><td>配比編號</td><td>自動帶入，可修改</td><td>帶出設計坍度或坍流度、強度</td></tr>
+   <tr><td>設計坍度</td><td>自動帶入</td><td>修改時留下紀錄</td></tr>
+   <tr><td>實測坍度</td><td>數字（cm）</td><td>即時判定</td></tr>
+   <tr><td><b class="t">坍流度</b></td><td>數字（mm）</td><td>僅<b class="t">自充填混凝土</b>（SCC）配比顯示</td></tr>
+   <tr><td>溫度</td><td>數字（°C）</td><td></td></tr>
+   <tr><td><b class="t">氯離子</b></td><td>數字（kg/m³）</td><td></td></tr>
+   <tr><td>照片</td><td>拍照，可多張</td><td>至少拍坍度試驗與氯離子讀數</td></tr>
+   <tr><td>檢測人員、時間</td><td>自動</td><td>由 LINE 身分與系統時間帶入</td></tr>
+  </tbody>
+ </table>
+ <p>判定標準如下，數值可在後台依契約調整：</p>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>條件</th><th>允許範圍</th></tr></thead>
+  <tbody>
+   <tr><td>坍度</td><td>設計值 5 cm 以下</td><td>±1.5 cm</td></tr>
+   <tr><td>坍度</td><td>設計值 5～10 cm</td><td>±2.5 cm</td></tr>
+   <tr><td>坍度</td><td>設計值 10 cm 以上</td><td>±4 cm</td></tr>
+   <tr><td>坍流度</td><td>自充填混凝土</td><td>設計值 ±75 mm（暫定）</td></tr>
+   <tr><td>溫度</td><td>一般情況</td><td>32°C 以下</td></tr>
+   <tr><td>氯離子</td><td>鋼筋混凝土</td><td>0.15 kg/m³ 以下</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k"><p>坍度允差參考 <b class="t">CNS 3090</b> 的分級；坍流度允差為暫定值。<strong class="k">正式上線前，須依本公司採用的規範版本與各工程契約確認全部數值。</strong></p></div>
+ <p>判定不合格時的處理方式：</p>
+ <ol class="plain">
+  <li>表單顯示紅字。品管人員仍可送出，紀錄標記為「待決定」。</li>
+  <li>系統推播至「品管異常通知」群組（成員：品管主管、調度、業務），卡片附「放行」「退回」按鈕。</li>
+  <li><strong class="k">品管主管按下按鈕前，該車不得出車。</strong>系統記錄決定者與時間；結果同時顯示在群組，並個別通知送檢的品管人員。</li>
+  <li>退回時系統個別通知拌合人員，由拌合人員登錄調整內容（如增減用水量、摻料），品管人員再重新檢測。新紀錄會連結到原紀錄與調整內容，日後可追查每次調整的原因。</li>
+ </ol>
+ <div class="shots">
+  <figure><img src="%%s-qc%%" alt="出廠檢測表單，數值均在範圍內，顯示合格" width="540" height="990"><figcaption>圖 5-1　出廠檢測表單（合格）</figcaption></figure>
+  <figure><img src="%%s-qcng%%" alt="出廠檢測表單，實測坍度超出範圍，顯示不合格" width="540" height="990"><figcaption>圖 5-2　實測坍度超出允差</figcaption></figure>
+  <figure><img src="%%s-push%%" alt="品管異常通知群組收到不合格通知卡片，附放行與退回按鈕" width="540" height="990"><figcaption>圖 5-3　群組收到的不合格通知</figcaption></figure>
+ </div>
+
+ <h3 id="s5-2">5.2　現場回報</h3>
+ <p>司機或現場人員選擇出貨單號後，客戶、車號、工地自動帶入，只需填寫澆置位置、選擇狀況類別並拍照。</p>
+ <table class="stack">
+  <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td>出貨單號</td><td>下拉</td><td>司機只看得到自己當天的出貨單</td></tr>
+   <tr><td>到場、離場時間</td><td>第二階段起自動</td><td>由車輛 GPS 電子圍籬記錄</td></tr>
+   <tr><td>客戶名稱、車號、工地</td><td>自動帶入</td><td>工地可同時記錄 GPS 位置</td></tr>
+   <tr><td>澆置位置</td><td>文字或常用選項</td><td>例如 B1 筏基、1F 柱、3F 樓板</td></tr>
+   <tr><td>狀況類別</td><td>單選</td><td>新增欄位，決定主要處理人，也便於統計</td></tr>
+   <tr><td>現場實測坍度</td><td>數字</td><td>狀況類別為「坍度不符」時填寫，供提出坍度調整申請時帶入</td></tr>
+   <tr><td>狀況簡述</td><td>文字</td><td>可用手機語音輸入</td></tr>
+   <tr><td>照片</td><td>拍照，可多張</td><td>自動加上時間與地點浮水印</td></tr>
+  </tbody>
+ </table>
+ <table class="stack">
+  <thead><tr><th>狀況類別</th><th>主要處理人</th></tr></thead>
+  <tbody>
+   <tr><td>正常</td><td>只存檔，不通知</td></tr>
+   <tr><td>等候過久</td><td>調度</td></tr>
+   <tr><td>要求加水</td><td>品管主管、業務</td></tr>
+   <tr><td>坍度不符</td><td>品管主管、調度</td></tr>
+   <tr><td>泵送問題</td><td>調度</td></tr>
+   <tr><td>其他</td><td>調度、業務</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k"><p><strong class="k">現場要求加水時必須拍照，並在簡述中寫明要求人，否則無法送出。</strong>日後若有強度爭議，這筆紀錄是判斷責任的主要依據。</p></div>
+ <p>業務收到異常回報後，可按「轉成客訴」，出貨單、照片與描述會帶入新的客訴單。</p>
+ <div class="shots">
+  <figure><img src="%%s-site%%" alt="現場回報表單，出貨單號帶出客戶、車號、工地" width="540" height="990"><figcaption>圖 5-4　現場回報表單</figcaption></figure>
+  <figure><img src="%%s-sitepush%%" alt="群組收到現場異常通知，附轉成客訴按鈕" width="540" height="990"><figcaption>圖 5-5　現場異常通知</figcaption></figure>
+ </div>
+
+ <h3 id="s5-3">5.3　坍度調整申請</h3>
+ <p><b class="t">坍度調整</b>是因應運送、等候造成的<b class="t">坍度損失</b>，或施工需要放大坍度所採取的措施，<strong class="k">調整後的坍度不受出廠檢測允差的限制</strong>，以申請時填寫的目標坍度為準，系統只記錄結果，不做合格判定。</p>
+ <p>調整由本公司人員判斷提出：司機只回報現場坍度，不自行調整；由業務或品管人員提出申請，經品管主管核准後，由拌合人員執行並登錄結果。<strong class="k">若是買方工程人員、工地主任或監造要求調整，須走客訴處理管道</strong>，由業務登錄客訴（類別「坍度調整要求」），依 5.4 的流程處理。</p>
+ <figure class="diag"><img src="%%d-slump%%" alt="坍度調整流程圖：本公司人員判斷時，依申請、品管主管核准、拌合人員執行、登錄結果辦理，駁回則不得調整；買方工程人員、工地主任或監造要求時，由業務登錄客訴，依客訴流程處理" width="1000" height="432"><figcaption>圖 5-6　坍度調整流程</figcaption></figure>
+ <table class="stack">
+  <thead><tr><th>階段</th><th>負責人</th><th>填寫或操作內容</th><th>送出後通知</th></tr></thead>
+  <tbody>
+   <tr><td>1. 申請</td><td>業務、品管人員</td><td>出貨單號（帶出車號、工地、配比與設計坍度）、現場實測坍度、要求來源、調整原因（坍度損失或放大坍度）、目標坍度、建議調整方式、說明、照片</td><td>推播到「品管異常通知」群組</td></tr>
+   <tr><td>2. 核准</td><td>品管主管</td><td>在群組卡片上按「認可」或「駁回」，系統記錄決定者與時間</td><td>認可：通知拌合人員執行；駁回：通知申請人不得調整</td></tr>
+   <tr><td>3. 執行</td><td>拌合人員</td><td>調整方式（現場加強塑劑、回廠調整、未調整退回）、藥劑添加量、調整後坍度、調整後狀態照片</td><td>通知申請人、群組與司機</td></tr>
+  </tbody>
+ </table>
+ <p>核准權限如下：</p>
+ <table class="stack">
+  <thead><tr><th>情況</th><th>提出</th><th>核准</th><th>執行</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td>坍度損失，回復到設計坍度</td><td>業務、品管人員</td><td>品管主管</td><td>拌合人員</td><td>目標坍度一般等於設計坍度</td></tr>
+   <tr><td>施工需要放大坍度</td><td>業務、品管人員</td><td>品管主管</td><td>拌合人員</td><td>目標坍度可高於設計坍度，不受出廠允差限制</td></tr>
+   <tr><td>品管主管不在</td><td>業務、品管人員</td><td>品管主管指定的代理人</td><td>拌合人員</td><td>代理人名單由廠長核定，系統依名單開放核准按鈕</td></tr>
+   <tr><td>藥劑添加量超過上限</td><td>—</td><td>不得在現場調整</td><td>—</td><td>上限由品管主管事先訂定；超過時改為回廠調整或退回</td></tr>
+   <tr><td>買方工程人員、工地主任、監造要求</td><td>業務登錄客訴</td><td>依客訴流程，由品管主管指派處理</td><td>依處理結果</td><td>不走坍度調整申請；申請表單選擇買方來源時，系統會改為開啟客訴登錄</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k"><p><strong class="k">未經品管主管（或代理人）核准，不得調整。</strong>拌合人員登錄時，<strong class="k">調整後坍度與調整後狀態照片至少要填一項</strong>。代理人名單與藥劑上限是本文件的建議做法，須由品管主管與廠長確認後設定。</p></div>
+ <div class="shots">
+  <figure><img src="%%s-adjreq%%" alt="坍度調整申請表單，填寫現場實測坍度與申請原因" width="540" height="1135"><figcaption>圖 5-7　坍度調整申請</figcaption></figure>
+  <figure><img src="%%s-adjok%%" alt="群組收到坍度調整申請，品管主管可按認可或駁回" width="540" height="1135"><figcaption>圖 5-8　品管主管核准</figcaption></figure>
+  <figure><img src="%%s-adjrun%%" alt="拌合人員登錄調整方式、藥劑量、調整後坍度與照片" width="540" height="1135"><figcaption>圖 5-9　拌合人員登錄執行結果</figcaption></figure>
+ </div>
+
+ <h3 id="s5-4">5.4　客訴處理</h3>
+ <p>客訴單選擇出貨單號後，會帶出該車出廠時的檢測數據與照片，可先判斷問題較可能出在出廠品質或現場施工。</p>
+ <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 5-10　客訴處理流程</figcaption></figure>
+ <table class="stack">
+  <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td>客訴編號</td><td>自動</td><td>格式 C-年月日-流水號</td></tr>
+   <tr><td>提訴人</td><td>文字</td><td>另加聯絡電話與所屬客戶</td></tr>
+   <tr><td>關聯出貨單號</td><td>下拉，可多筆</td><td>新增欄位，帶出當時出廠紀錄</td></tr>
+   <tr><td>問題類別</td><td>下拉</td><td>新增欄位，供統計；買方人員要求調整坍度時選「坍度調整要求」</td></tr>
+   <tr><td>問題簡述</td><td>文字</td><td></td></tr>
+   <tr><td>照片</td><td>拍照，可多張</td><td></td></tr>
+   <tr><td>處理情形</td><td>文字，可多次補記</td><td>每次自動加上時間與補記人</td></tr>
+   <tr><td>處理人</td><td>品管主管指派</td><td>被指派者收到通知</td></tr>
+   <tr><td>結案日期</td><td>自動</td><td>品管主管覆核結案時帶入</td></tr>
+  </tbody>
+ </table>
+ <ul class="plain">
+  <li>指派後 3 天未更新，每天早上提醒處理人與品管主管（天數可設定）。</li>
+  <li>處理人送出「待覆核」，<strong class="k">須經品管主管確認才能結案</strong>。</li>
+  <li><strong class="k">紀錄不可刪除</strong>，登錄錯誤只能作廢並註明原因，以符合 ISO 9001 對品質紀錄的要求。</li>
+ </ul>
+ <div class="shots">
+  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 5-11　客訴處理表單</figcaption></figure>
+ </div>
+</section>
+
+<section id="s5">
+ <h2>六、通知機制</h2>
+ <p>LINE 官方帳號的<b class="t">回覆訊息</b>（使用者操作後系統的回應）不計費；系統主動發出的<b class="t">推播訊息</b>計入方案的訊息量。因此只有需要有人處理的事件才主動推播，一般查詢由使用者點選單後再回覆。</p>
+ <table class="stack">
+  <thead><tr><th>事件</th><th>通知對象</th><th>方式</th><th>計入推播量</th></tr></thead>
+  <tbody>
+   <tr><td>出廠檢測不合格</td><td>「品管異常通知」群組（品管主管、調度、業務）</td><td>群組推播，附放行／退回</td><td>是</td></tr>
+   <tr><td>放行／退回結果</td><td>送檢的品管人員</td><td>個別推播</td><td>是</td></tr>
+   <tr><td>退回調整</td><td>拌合人員</td><td>個別推播，附「登錄調整」</td><td>是</td></tr>
+   <tr><td>坍度調整申請</td><td>「品管異常通知」群組，由品管主管認可</td><td>群組推播，附認可／駁回</td><td>是</td></tr>
+   <tr><td>坍度調整認可結果</td><td>認可時通知拌合人員；認可或駁回都通知申請人</td><td>個別推播，拌合人員的卡片附「登錄執行結果」</td><td>是</td></tr>
+   <tr><td>坍度調整執行結果</td><td>申請人、司機、群組</td><td>個別與群組推播</td><td>是</td></tr>
+   <tr><td>現場異常回報</td><td>「品管異常通知」群組；卡片標示主要處理人（見 5.2）</td><td>群組推播</td><td>是</td></tr>
+   <tr><td>新客訴、指派</td><td>處理人、品管主管</td><td>個別推播</td><td>是</td></tr>
+   <tr><td>客訴逾期</td><td>處理人、品管主管</td><td>每日提醒</td><td>是</td></tr>
+   <tr><td>客訴結案</td><td>登錄客訴的業務</td><td>個別推播，供回覆客戶</td><td>是</td></tr>
+   <tr><td>每日品管彙總</td><td>品管主管</td><td>17:00 推播，或改為點選單查詢</td><td>推播時計入</td></tr>
+   <tr><td>重大異常（強度不足或現場加水客訴、當日不合格達 2 車以上、出廠超過 90 分鐘未卸料）</td><td>高層主管</td><td>個別推播</td><td>是</td></tr>
+   <tr><td>每週品質報告</td><td>高層主管</td><td>每週一 08:00 推播摘要</td><td>是</td></tr>
+   <tr><td>表單送出確認</td><td>填寫者</td><td>回覆訊息（以 <code>liff.sendMessages()</code> 觸發）</td><td>否</td></tr>
+  </tbody>
+ </table>
+ <p>方案選擇與推播量估算見「三、LINE 官方帳號：優點、申設手續與費用」的 3.3 節。</p>
+</section>
+
+<section id="s6">
+ <h2>七、資料串接與技術規格</h2>
+ <figure class="diag"><img src="%%d-link%%" alt="資料串接圖：車輛、配比、客戶工地主檔與出廠檢測、現場回報、客訴單三種紀錄，都以出貨單號串接" width="1000" height="336"><figcaption>圖 7-1　以出貨單號串接主檔與作業紀錄</figcaption></figure>
+ <p>主要資料表如下（Cloud SQL PostgreSQL）。照片另存於 Cloud Storage，資料表只記錄檔案路徑。</p>
+ <div class="codebox"><div class="codehd"><span>資料表結構（SQL）</span><button type="button" data-copy="sql">複製</button></div>
+<pre><code id="sql">CREATE TABLE qc_inspection (       -- 出廠檢測
+  id            BIGSERIAL PRIMARY KEY,
+  ship_no       VARCHAR(20) NOT NULL, -- 出貨單號
+  truck_no      VARCHAR(10) NOT NULL,
+  mix_code      VARCHAR(20) NOT NULL,
+  slump_design  NUMERIC(4,1),
+  slump_actual  NUMERIC(4,1),
+  flow_actual   INTEGER,              -- 坍流度 mm
+  temp_c        NUMERIC(4,1),
+  chloride      NUMERIC(5,3),         -- kg/m3
+  result        VARCHAR(10),          -- 合格 / 待決定 / 放行 / 退回
+  decided_by    VARCHAR(20),
+  retest_of     BIGINT,               -- 重新檢測時連結原紀錄
+  adjust_note   TEXT,                 -- 拌合人員登錄的調整內容
+  inspector     VARCHAR(20) NOT NULL,
+  created_at    TIMESTAMPTZ DEFAULT now()
+);
+CREATE TABLE site_report (           -- 現場回報
+  id            BIGSERIAL PRIMARY KEY,
+  ship_no       VARCHAR(20) NOT NULL, -- 出貨單號
+  pour_location VARCHAR(40),          -- 澆置位置
+  category      VARCHAR(10) NOT NULL, -- 狀況類別
+  field_slump   NUMERIC(5,1),         -- 現場實測坍度（坍度不符時填寫）
+  description   TEXT,
+  reporter      VARCHAR(20) NOT NULL,
+  created_at    TIMESTAMPTZ DEFAULT now()
+);
+CREATE TABLE slump_adjust (          -- 坍度調整申請
+  id            BIGSERIAL PRIMARY KEY,
+  ship_no       VARCHAR(20) NOT NULL,
+  site_report_id BIGINT REFERENCES site_report(id),
+  applicant     VARCHAR(20) NOT NULL, -- 申請人（業務或品管人員）
+  field_slump   NUMERIC(5,1) NOT NULL,-- 現場實測坍度（cm）或坍流度（mm）
+  reason        VARCHAR(12) NOT NULL, -- 坍度損失 / 施工需要放大坍度
+  target_slump  NUMERIC(5,1) NOT NULL,-- 目標坍度，不受出廠允差限制
+  note          TEXT NOT NULL,
+  status        VARCHAR(6) NOT NULL,  -- 待認可 / 已認可 / 駁回 / 已執行
+  approved_by   VARCHAR(20),          -- 品管主管或代理人
+  approved_at   TIMESTAMPTZ,
+  operator      VARCHAR(20),          -- 執行的拌合人員
+  method        VARCHAR(20),          -- 調整方式
+  dose_l        NUMERIC(4,1),         -- 藥劑添加量（L）
+  after_slump   NUMERIC(5,1),         -- 調整後坍度
+  executed_at   TIMESTAMPTZ,
+  CHECK (status &lt;&gt; '已執行' OR approved_by IS NOT NULL)
+);
+CREATE TABLE complaint (...);        -- 客訴
+CREATE TABLE photo (record_type VARCHAR(10), record_id BIGINT, path TEXT);</code></pre></div>
+ <p>坍度判定規則（後端與表單共用）：</p>
+ <div class="codebox"><div class="codehd"><span>判定函式（JavaScript）</span><button type="button" data-copy="js">複製</button></div>
+<pre><code id="js">function slumpTolerance(design) {   // 單位 cm
+  if (design &lt;= 5)  return 1.5;
+  if (design &lt;= 10) return 2.5;
+  return 4;
+}
+function judgeSlump(design, actual) {
+  return Math.abs(actual - design) &lt;= slumpTolerance(design);
+}</code></pre></div>
+ <p>其他技術事項：</p>
+ <ul class="plain">
+  <li>表單網址格式為 <code>https://liff.line.me/{LIFF_ID}</code>，表單載入時呼叫 <code>liff.init()</code> 與 <code>liff.getProfile()</code> 取得使用者身分。</li>
+  <li>Webhook 端點設為 <code>POST /webhook/line</code>，以 <code>X-Line-Signature</code> 驗證來源。</li>
+  <li>放行／退回按鈕使用 Flex Message 的 <code>postback</code> 動作，伺服器收到後更新 <code>qc_inspection.result</code>。</li>
+  <li>第二階段新增 <code>dispatch</code>（派車）與 <code>gps_event</code>（進出圍籬事件）資料表，以 <code>ship_no</code> 與 <code>truck_no</code> 關聯。</li>
+  <li>第三階段以 ERP 的客戶代號、配比代號作為主鍵對照，同步方式依 ERP 廠商提供的介面決定。</li>
+  <li>官方文件：<a href="https://developers.line.biz/en/docs/liff/overview/">https://developers.line.biz/en/docs/liff/overview/</a>、<a href="https://developers.line.biz/en/docs/messaging-api/overview/">https://developers.line.biz/en/docs/messaging-api/overview/</a></li>
+ </ul>
+</section>
+
+<section id="s-db">
+ <h2>八、資料庫設置方案評估</h2>
+ <p>系統需要的資料庫條件：關聯式資料（以出貨單號串接、產出報表）、照片儲存、提供 HTTPS 網址給 LINE Webhook、每日備份，並能在第二、三階段串接 GPS 與 ERP。</p>
+ <p>資料量估算：出廠檢測每年約 4 萬筆，文字資料每年不到 1 GB；照片每車 2～3 張，壓縮後每張約 300 KB，<b>每年約 40～50 GB</b>。資料量不大，主要考量是維護負擔與資安。</p>
+
+ <h3 id="s8-1">8.1　方案比較</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>方案</th><th>說明</th><th>初期費用</th><th>每月費用（估）</th></tr></thead>
+  <tbody>
+   <tr><td>A. 廠內自建伺服器</td><td>購置伺服器，資料庫與網站放在廠內</td><td>硬體約 8～15 萬元（含 UPS、備份硬碟）</td><td>電費、固定 IP、維護人力</td></tr>
+   <tr><td>B. 雲端虛擬主機</td><td>租用雲端主機，自行安裝資料庫與網站</td><td>無</td><td>約 500～1,500 元</td></tr>
+   <tr><td><b>C. Google Cloud 台灣機房（建議）</b></td><td>Google 代管的 <b class="t">Cloud SQL</b>（PostgreSQL），照片放 <b class="t">Cloud Storage</b>，後端程式放 <b class="t">Cloud Run</b>，全部設在台灣區域</td><td>無</td><td>約 1,700～2,500 元</td></tr>
+   <tr><td>D. 後端即服務平台</td><td>如 Supabase、Firebase，內建資料庫、登入、檔案儲存</td><td>無</td><td>免費～約 800 元起</td></tr>
+   <tr><td>E. 試算表</td><td>以 Google 試算表等存放資料</td><td>無</td><td>免費</td></tr>
+  </tbody>
+ </table></div>
+ <div class="scroll"><table>
+  <thead><tr><th>評估項目</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+  <tbody>
+   <tr><td>初期成本</td><td>✕</td><td>◎</td><td>◎</td><td>◎</td><td>◎</td></tr>
+   <tr><td>每月成本</td><td>○</td><td>◎</td><td>○</td><td>◎</td><td>◎</td></tr>
+   <tr><td>維護負擔（更新、備份、故障）</td><td>✕</td><td>△</td><td>◎</td><td>◎</td><td>○</td></tr>
+   <tr><td>資安（對外開放的風險）</td><td>✕</td><td>△</td><td>◎</td><td>○</td><td>△</td></tr>
+   <tr><td>資料可存放在台灣</td><td>◎</td><td>◎</td><td>◎</td><td>✕</td><td>✕</td></tr>
+   <tr><td>報表統計與 ERP 串接</td><td>◎</td><td>◎</td><td>◎</td><td>△</td><td>✕</td></tr>
+   <tr><td>擴充至第二、三階段</td><td>△</td><td>○</td><td>◎</td><td>△</td><td>✕</td></tr>
+  </tbody>
+ </table></div>
+ <p style="font-size:14px;color:var(--mut)">◎ 佳　○ 可　△ 需另外處理　✕ 不適合</p>
+ <ul class="plain">
+  <li><b>A 廠內自建</b>：資料留在廠內、與廠內 ERP 連線容易；但必須開放對外連線給 LINE 伺服器，<strong class="k">資安風險最高</strong>，備份、系統更新、硬體故障都要自行處理。</li>
+  <li><b>B 雲端虛擬主機</b>：費用低，但系統更新、備份與資安設定仍要有人負責。</li>
+  <li><b>C Google Cloud 台灣機房</b>：備份、更新由 Google 處理，資料庫與照片都存放在台灣（彰化）機房，用量小時費用低，日後擴充只需調整規格。缺點是依賴單一雲端業者，須有人管理雲端帳號與權限。</li>
+  <li><b>D 後端即服務</b>：開發最快，但機房多在國外；Firebase 屬非關聯式資料庫，不利報表與 ERP 串接。</li>
+  <li><b>E 試算表</b>：可快速試作畫面與流程，但資料量、權限、修改歷程都不足，<strong class="k">不適合正式使用</strong>。</li>
+ </ul>
+
+ <h3 id="s8-2">8.2　建議配置（Google Cloud 台灣機房）</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>規格</th><th>每月費用（估）</th></tr></thead>
+  <tbody>
+   <tr><td>資料庫</td><td>Cloud SQL for PostgreSQL，1 vCPU、約 4 GB 記憶體，區域 <code>asia-east1</code>（台灣），每日自動備份保留 7～30 天</td><td>約 1,600 元（試辦期可用共用核心規格，約 300～900 元）</td></tr>
+   <tr><td>照片儲存</td><td>Cloud Storage 標準級，單一區域 <code>asia-east1</code>，第一年累計約 40～50 GB</td><td>50 元以下</td></tr>
+   <tr><td>後端程式</td><td>Cloud Run，區域 <code>asia-east1</code>，依用量計費，本案用量大多在免費額度內</td><td>0～300 元</td></tr>
+   <tr><td>網域與憑證</td><td>使用公司網域的子網域，搭配免費 SSL 憑證</td><td>網域既有則免費</td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 1,700～2,000 元</b>（試辦期約 400～1,200 元）</td></tr>
+  </tbody>
+ </table>
+ <p>Google Cloud 的台灣區域代號為 <code>asia-east1</code>，機房位於彰化。<strong class="k">建立資料庫、儲存值區與 Cloud Run 服務時，區域都要選 asia-east1</strong>，資料庫與照片才會存放在台灣。以上依 1 美元約 32 元估算，<strong class="k">實際費用請以 Google Cloud 計價工具試算</strong>：<a href="https://cloud.google.com/sql/pricing?hl=zh-tw">https://cloud.google.com/sql/pricing?hl=zh-tw</a>、<a href="https://cloud.google.com/products/calculator">https://cloud.google.com/products/calculator</a>。</p>
+ <ul class="plain">
+  <li>Cloud Storage 值區設為不公開，照片只能透過系統產生的限時網址（Signed URL）開啟，避免照片網址外流後被任意瀏覽。</li>
+  <li>第三階段若 ERP 在廠內，可透過 VPN 或廠內的同步程式定時交換資料，ERP 不必直接對外開放。</li>
+  <li>員工姓名、LINE 使用者代碼屬個人資料，須依個資法管理：權限分級、保留操作紀錄、離職即停用。</li>
+ </ul>
+
+ <h3 id="s8-3">8.3　第一階段每月經常費用</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>每月費用（估，含稅）</th></tr></thead>
+  <tbody>
+   <tr><td>LINE 官方帳號（中用量）</td><td>1,050 元</td></tr>
+   <tr><td>Google Cloud 台灣機房（資料庫、照片、後端）</td><td>1,700～2,500 元（含照片與用量成長的預留）</td></tr>
+   <tr><td><b>合計</b></td><td><b>約 2,800～3,600 元，一年約 3.4～4.3 萬元</b></td></tr>
+  </tbody>
+ </table>
+ <p>系統開發費用依開發方式（委外或自行開發）另行估價，不含在上表內。</p>
+</section>
+
+<section id="s7">
+ <h2>九、後台與報表</h2>
+ <table class="stack">
+  <thead><tr><th>功能</th><th>內容</th></tr></thead>
+  <tbody>
+   <tr><td>查詢</td><td>依日期、車號、配比、客戶、工地、品管人員查詢，紀錄內直接顯示照片</td></tr>
+   <tr><td>統計</td><td>出廠合格率（依配比、班別、人員）、坍度偏差趨勢、溫度與季節及出車時段的關係、客訴類別與平均結案天數</td></tr>
+   <tr><td>匯出</td><td>Excel 供分析；附照片的 PDF 品管紀錄可提供業主或監造</td></tr>
+   <tr><td>稽核</td><td>每筆紀錄保留修改歷程，只能作廢不能刪除</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="s8">
+ <h2>十、分階段發展計畫</h2>
+ <p>本案分三個階段發展。第一階段只動品管作業，不需更改現有的訂單、調度與會計流程，可以最快上線；第二、三階段再逐步把資料來源改為系統自動串接。</p>
+ <figure class="diag"><img src="%%d-phase%%" alt="三階段發展藍圖：第一階段品管 LINE，第二階段連結訂單、調度與車輛 GPS，第三階段連結公司 ERP" width="1000" height="246"><figcaption>圖 10-1　三階段發展藍圖</figcaption></figure>
+ <div class="gantt">
+  <div class="gr"><b>第一階段</b><div class="gt"><div class="gb o" style="left:0;width:27.8%">第 0～10 週</div></div></div>
+  <div class="gr"><b>第二階段</b><div class="gt"><div class="gb" style="left:27.8%;width:33.3%">第 10～22 週</div></div></div>
+  <div class="gr"><b>第三階段</b><div class="gt"><div class="gb" style="left:61.1%;width:38.9%">第 22～36 週</div></div></div>
+ </div>
+ <div class="gax"><span></span><div><span>0</span><span>12</span><span>24</span><span>36 週</span></div></div>
+ <p style="margin-top:12px">以上週數為暫估。<strong class="k">第二、三階段的期程取決於 GPS 供應商與 ERP 廠商能提供的介接方式，須洽談後再確定。</strong></p>
+
+ <h3 id="s10-1">10.1　第一階段：品管 LINE</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>內容</th></tr></thead>
+  <tbody>
+   <tr><td>範圍</td><td>身分綁定與圖文選單；出廠檢測；現場回報、客訴處理；網頁後台、主檔維護與基本報表</td></tr>
+   <tr><td>進度</td><td>第 0～2 週完成出廠檢測與後台；第 2～6 週在一個班別試辦 4 週，前 2 週與紙本並行（見 12.3）；第 6～10 週加入現場回報與客訴處理，出廠檢測同時擴大到全廠</td></tr>
+   <tr><td>出貨單來源</td><td>調度每日以 Excel 匯入當日<b class="t">出貨清單</b>，或在後台逐筆建立；品管人員也可掃描送貨單上的條碼</td></tr>
+   <tr><td>前提條件</td><td>申請 LINE 官方帳號與 <b class="t">LINE Developers</b> 頻道；建立車輛、配比、客戶、工地主檔</td></tr>
+   <tr><td>成果</td><td>品管紀錄全面電子化；不合格與現場異常即時通知；客訴可追蹤到結案</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s10-2">10.2　第二階段：連結訂單、調度與車輛 GPS</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>內容</th></tr></thead>
+  <tbody>
+   <tr><td>訂單</td><td>客戶、工地、配比、方量、預定澆置時間進入系統，<b class="t">出貨單號</b>改由系統自動產生，不再每日匯入</td></tr>
+   <tr><td>調度</td><td>派車時指定車號，出廠檢測與現場回報表單自動帶入車號、配比、客戶、工地</td></tr>
+   <tr><td>車輛 GPS</td><td>以<b class="t">電子圍籬</b>（Geofence）自動記錄每車出廠、到達工地、離開工地的時間，算出在途時間與工地等候時間</td></tr>
+   <tr><td>自動警示</td><td>出廠到卸料超過規定時間（依契約或規範，常見為 90 分鐘）時通知品管與調度；工地等候超過設定時間自動列為「等候過久」</td></tr>
+   <tr><td>前提條件</td><td>確認現有調度方式（紙本、Excel 或既有系統）；<strong class="k">GPS 供應商須能提供 API 或定時資料匯出</strong></td></tr>
+   <tr><td>成果</td><td>每一車從接單、出廠、到場到卸料的過程都有紀錄，延遲與等候責任有客觀依據</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s10-3">10.3　第三階段：連結公司 ERP</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>內容</th></tr></thead>
+  <tbody>
+   <tr><td>主檔同步</td><td>客戶、工地、配比、車輛主檔以 <b class="t">ERP</b> 為唯一來源，品管系統定時同步，不再兩邊各自維護</td></tr>
+   <tr><td>出貨與帳務</td><td>出貨方量回寫 ERP 供請款對帳；退回車輛與客訴折讓連結到帳務紀錄</td></tr>
+   <tr><td>材料追溯</td><td>水泥、骨材、摻料的進料批號與出廠紀錄連結，品質異常時可追查到材料批次</td></tr>
+   <tr><td>經營報表</td><td>品質成本（退回車數、客訴處理成本、折讓金額）、各客戶與工地的品質紀錄</td></tr>
+   <tr><td>前提條件</td><td><strong class="k">ERP 廠商須提供介接方式（API、資料庫檢視表或檔案交換）並報價</strong></td></tr>
+   <tr><td>成果</td><td>品質資料納入公司經營管理，從材料進廠到請款收款都可串查</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="s-ben">
+ <h2>十一、預期效益</h2>
+ <p>效益分為可量化與不易量化兩類。<strong class="k">可量化的指標，建議在試辦前一個月先統計現況作為基準</strong>，上線 3 個月後再比較，以實際數字評估成效。</p>
+
+ <h3 id="s11-1">11.1　各面向的效益</h3>
+ <table class="stack">
+  <thead><tr><th>面向</th><th>效益</th></tr></thead>
+  <tbody>
+   <tr><td>品質管控</td><td>不合格車輛一定經品管主管決定才出車；坍度、溫度、氯離子由系統自動判定，減少人為判讀錯誤；每車都有照片佐證</td></tr>
+   <tr><td>作業效率</td><td>取消紙本登打與彙整；報表自動產生；查詢一車的紀錄只要輸入出貨單號，不必翻找紙本</td></tr>
+   <tr><td>異常反應</td><td>不合格與現場異常即時通知品管主管、調度與業務；客訴有指定處理人，逾期自動提醒，不會漏辦</td></tr>
+   <tr><td>責任釐清</td><td>現場加水、等候過久都有照片與時間紀錄；第二階段起由車輛 GPS 提供客觀的到場、離場時間</td></tr>
+   <tr><td>管理決策</td><td>合格率、坍度偏差趨勢與客訴類別統計，可找出需要改善的配比、班別或工地；第三階段可計算品質成本</td></tr>
+   <tr><td>稽核與客戶信任</td><td>紀錄不可刪除、保留修改歷程，符合 ISO 9001 對品質紀錄的要求；業主或監造索取資料時，可快速提供附照片的品管紀錄</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s11-2">11.2　衡量指標</h3>
+ <table class="stack">
+  <thead><tr><th>指標</th><th>計算方式</th><th>現況</th><th>建議目標</th></tr></thead>
+  <tbody>
+   <tr><td>出廠檢測電子化比率</td><td>系統紀錄筆數 ÷ 出車數</td><td>試辦前統計</td><td>100%</td></tr>
+   <tr><td>不合格車輛經品管主管決定比率</td><td>有放行或退回紀錄的筆數 ÷ 不合格筆數</td><td>試辦前統計</td><td>100%</td></tr>
+   <tr><td>異常通知時間</td><td>從現場回報送出到群組收到通知</td><td>試辦前統計</td><td>5 分鐘內</td></tr>
+   <tr><td>客訴平均結案天數</td><td>結案日期 − 登錄日期</td><td>試辦前統計</td><td>較現況縮短 30%</td></tr>
+   <tr><td>客訴逾期件數</td><td>指派後 3 天未更新的件數</td><td>試辦前統計</td><td>每月 0 件</td></tr>
+   <tr><td>單車紀錄查詢時間</td><td>從接到詢問到找到紀錄與照片</td><td>試辦前統計</td><td>1 分鐘內</td></tr>
+   <tr><td>月報表製作工時</td><td>每月整理品管報表所需時間</td><td>試辦前統計</td><td>系統自動產生</td></tr>
+  </tbody>
+ </table>
+ <p style="font-size:14px;color:var(--mut)">建議目標為初步建議，可依試辦前統計的現況調整。</p>
+
+ <h3 id="s11-3">11.3　費用與效益比較</h3>
+ <p>第一階段每月經常費用約 2,800～3,600 元（見 8.3）。以人工整理時間試算：</p>
+ <div class="box-k"><p><strong class="k">試算（假設值）：</strong>若目前每筆出廠紀錄的登打與彙整約需 1 分鐘，每日 150 車、每月 26 個工作天，每月約需 65 小時。系統上線後這部分工作改由系統處理。實際工時請以試辦前的統計為準。</p></div>
+ <p>強度或加水爭議若因紀錄不足而無法釐清責任，可能面臨折讓、試驗或敲除重做的費用，通常遠高於系統一年的經常費用。完整的出廠數據、現場照片與時間紀錄，是降低這類風險的主要依據。</p>
+</section>
+
+<section id="s-risk">
+ <h2>十二、風險評估與因應對策</h2>
+ <p>以下依「發生可能性」與「影響程度」評估本案的主要風險。<strong class="k">矩陣中橙紅底與黃底的項目，須在上線前完成因應措施</strong>；灰底項目在試辦期間持續追蹤。</p>
+
+ <h3 id="s12-1">12.1　風險矩陣</h3>
+ <p style="font-size:14px;color:var(--mut);margin-bottom:0">縱軸為發生可能性（高、中、低），橫軸為影響程度。</p>
+ <div class="rmx"><div class="ax">高</div><div class="c md"></div><div class="c hi"><span class="r">R1 人員不願使用</span></div><div class="c hi"></div><div class="ax">中</div><div class="c lo"><span class="r">R5 推播費用增加</span><span class="r">R11 私人手機混用爭議</span></div><div class="c md"><span class="r">R2 工地訊號不佳</span><span class="r">R4 LINE 平台調整</span><span class="r">R7 管理人異動</span><span class="r">R9 外部系統介接困難</span><span class="r">R10 開發延誤</span></div><div class="c hi"></div><div class="ax">低</div><div class="c lo"></div><div class="c lo"></div><div class="c md"><span class="r">R3 系統或雲端中斷</span><span class="r">R6 資料外洩、個資</span><span class="r">R8 判定標準設錯</span></div><div class="ax"></div><div class="ax">影響低</div><div class="ax">影響中</div><div class="ax">影響高</div></div>
+ <p style="font-size:14px;color:var(--mut)">橙紅底：優先處理　黃底：須事前防範　灰底：持續追蹤</p>
+
+ <h3 id="s12-2">12.2　風險項目與因應對策</h3>
+ <table class="stack">
+  <thead><tr><th>編號</th><th>風險</th><th>可能性／影響</th><th>因應對策</th></tr></thead>
+  <tbody>
+   <tr><td>R1</td><td>現場人員不願使用或填寫不完整（如不熟悉手機操作的司機）</td><td>高／中</td><td>表單以下拉選擇與自動帶入為主，可用語音輸入；試辦先選意願高的班組；提供操作卡與現場教學；主管每週檢視填寫完成率</td></tr>
+   <tr><td>R2</td><td>工地或地下室訊號不佳，無法送出</td><td>中／中</td><td>表單內容暫存在手機，恢復連線後再送出；照片先壓縮再上傳；允許事後補登，系統記錄補登時間</td></tr>
+   <tr><td>R3</td><td>系統故障或雲端服務中斷</td><td>低／高</td><td>Cloud SQL 每日自動備份，必要時啟用高可用設定；設定監控與故障告警；<strong class="k">備妥紙本表單與緊急作業程序</strong>，不合格車輛改以電話請主管決定，事後補登</td></tr>
+   <tr><td>R4</td><td>LINE 調整價格、政策或服務暫停</td><td>中／中</td><td>資料存在本公司資料庫；表單是一般網頁，必要時可改用瀏覽器直接開啟；每年檢視方案費用</td></tr>
+   <tr><td>R5</td><td>推播量超出方案，費用增加</td><td>中／低</td><td>確認訊息使用不計費的回覆訊息；每月檢視使用則數；每日彙總可改為點選單查詢；Google Cloud 設定預算警示</td></tr>
+   <tr><td>R6</td><td>資料外洩或違反個資法</td><td>低／高</td><td>權限分級、綁定須後台核准、離職即解除；照片值區不公開，以限時網址開啟；全程 HTTPS、驗證 Webhook 簽章；保留操作紀錄；<strong class="k">事先告知員工蒐集個資的目的與範圍</strong></td></tr>
+   <tr><td>R7</td><td>帳號管理人離職或異動，無法管理帳號</td><td>中／中</td><td>LINE 官方帳號與 Google Cloud 各設至少兩位管理者，使用公司信箱註冊；建立交接清單</td></tr>
+   <tr><td>R8</td><td>判定標準設定錯誤，造成誤判合格或不合格</td><td>低／高</td><td><strong class="k">上線前由品管主管逐項確認標準</strong>；標準變更須主管核准並留紀錄；試辦期間與紙本判定比對</td></tr>
+   <tr><td>R9</td><td>第二、三階段的 GPS 或 ERP 介接困難</td><td>中／中</td><td>第一階段期間先洽詢介接方式與報價；第一階段已預留出貨單號與主檔代號，介接延後不影響現有功能</td></tr>
+   <tr><td>R10</td><td>開發延誤或委外品質不佳</td><td>中／中</td><td>分期驗收；以本企劃書與模擬示範頁作為需求依據；<strong class="k">原始碼、LINE 與 Google Cloud 帳號歸本公司所有</strong>；合約訂明維護與交接責任</td></tr>
+   <tr><td>R11</td><td>員工以私人手機處理公務的爭議（如下班時間收到通知）</td><td>中／低</td><td>訂定使用規範；非緊急通知只在上班時段推播；必要時提供公務手機或通訊補助</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s12-3">12.3　試辦期間的控管</h3>
+ <ol class="plain">
+  <li>試辦範圍：選定一個班別或一條生產線，為期 4 週。</li>
+  <li>前 2 週紙本與系統並行，比對兩邊的紀錄與判定結果是否一致。</li>
+  <li>每週召開一次檢討會，記錄問題並調整表單與流程。</li>
+  <li>正式上線條件：出廠檢測電子化比率達 95% 以上、試辦期間無重大故障、判定結果與紙本一致。<strong class="k">未達條件則延長試辦，不直接全面上線。</strong></li>
+ </ol>
+</section>
+
+<section id="s9">
+ <h2>十三、待決事項</h2>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>說明</th><th>建議</th></tr></thead>
+  <tbody>
+   <tr><td>官方帳號是否與客戶共用</td><td>客戶查詢或客訴與內部作業的權限需求不同</td><td>第一階段僅供內部使用，第二階段再評估推播到場時間給客戶</td></tr>
+   <tr><td>坍度調整的代理人與藥劑上限</td><td>品管主管不在時由誰核准；現場可添加的藥劑種類與上限</td><td>品管主管提出，廠長核定</td></tr>
+   <tr><td>是否申請認證帳號</td><td>認證帳號可避免員工加到假冒帳號，需提交公司資料審核</td><td>建議申請，與試辦同時進行</td></tr>
+   <tr><td>Google Cloud 帳務與管理人</td><td>建立 Google Cloud 帳單帳戶，決定付款方式與帳號管理人</td><td>由資訊或品管課指定兩位管理者，並設定每月預算警示</td></tr>
+   <tr><td>判定標準是否依工地設定</td><td>各工程契約的坍度、溫度上限可能不同</td><td>如需要，開發量略增</td></tr>
+   <tr><td>照片保存年限</td><td>照片佔大部分儲存空間，影響雲端費用</td><td>配合保固期訂定</td></tr>
+   <tr><td>第一階段出貨清單格式</td><td>每日匯入的 Excel 欄位須固定</td><td>由調度與品管共同訂定範本</td></tr>
+   <tr><td>現有調度方式與 GPS 供應商</td><td>決定第二階段是自建調度功能或串接既有系統，以及 GPS 資料取得方式</td><td>第一階段期間先洽詢 GPS 供應商</td></tr>
+   <tr><td>ERP 介接方式與費用</td><td>決定第三階段的範圍與期程</td><td>第二階段期間先請 ERP 廠商評估報價</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="s10">
+ <h2>附錄、LINE 模擬示範</h2>
+ <p>另有一個獨立的模擬示範頁，可切換品管人員、拌合人員、司機、調度、業務、品管主管、高層主管七種身分，實際操作官方帳號的聊天列表、圖文選單、三種表單與群組通知卡片，適合在說明會上展示。</p>
+ <div class="demobox">
+  <p>示範頁網址：<a href="https://cschangtw.github.io/Sin_Cheng/demo.html">https://cschangtw.github.io/Sin_Cheng/demo.html</a></p>
+  <p>企劃書網址：<a href="https://cschangtw.github.io/Sin_Cheng/proposal.html">https://cschangtw.github.io/Sin_Cheng/proposal.html</a></p>
+  <p>兩個網頁都放在 GitHub Pages（原始檔在 <a href="https://github.com/CSChangtw/Sin_Cheng">https://github.com/CSChangtw/Sin_Cheng</a>），也可下載 <code>index.html</code>、<code>demo.html</code> 後用瀏覽器直接開啟，不需網路。</p>
+ </div>
+ <p>示範頁左側的「示範腳本」共十三個步驟，依序為：</p>
+ <ol class="plain">
+  <li>品管：出廠檢測，實測坍度超出允差</li>
+  <li>品管主管：在群組按「退回」</li>
+  <li>調度：在群組卡片按「已安排補車」，系統通知品管人員與司機</li>
+  <li>拌合人員：收到退回通知，登錄調整內容</li>
+  <li>品管：調整後重新檢測，合格出車</li>
+  <li>司機：回報工地要求加水（須附照片）</li>
+  <li>司機：回報到場坍度不符</li>
+  <li>業務：提出坍度調整申請（品管人員也可申請）</li>
+  <li>品管主管：在群組認可坍度調整申請</li>
+  <li>拌合人員：執行調整，登錄調整後坍度與照片</li>
+  <li>業務：把現場回報轉成客訴</li>
+  <li>品管主管：指派處理人並結案</li>
+  <li>高層主管：查看經營彙總與重大異常通知</li>
+ </ol>
+ <p>另可模擬第二階段的車輛 GPS 自動警示：到達工地、工地等候超過 30 分鐘、出廠超過 90 分鐘尚未卸料。</p>
+ <p><strong class="k">GitHub Pages 為公開網址，任何取得網址的人都能開啟，請勿在頁面中放入真實的客戶或個人資料。</strong></p>
+</section>
+
+ </main>
+</div>
+
+<footer><div class="in"><img src="%%mark%%" alt="" width="40" height="30">新晟水泥　品管課　本企劃書中的出貨單號、車號、客戶、工地、人名、電話均為示意資料。</div></footer>
+
+<button id="tocbtn" type="button" aria-controls="tocpanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
+<div id="tocpanel" aria-hidden="true"><div class="shade"></div><div class="box" role="dialog" aria-label="目錄"><div class="hd"><span>目錄</span><button type="button" id="tocx" aria-label="關閉">×</button></div><nav id="toc2"></nav></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const today=()=>{const d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')};
+
+/* 目錄 */
+const items=$$('main h2, main h3[id]').map(h=>({id:h.id||h.parentElement.id,t:h.textContent,sub:h.tagName=='H3'}));
+const links=items.map(i=>`<a href="#${i.id}" data-id="${i.id}" class="${i.sub?'lv2':''}">${esc(i.t)}</a>`).join('');
+$('#toc').innerHTML=links;$('#toc2').innerHTML=links;
+const panel=$('#tocpanel'),btn=$('#tocbtn');
+const openP=o=>{panel.classList.toggle('on',o);panel.setAttribute('aria-hidden',!o);btn.setAttribute('aria-expanded',o);if(o)$('#tocx').focus()};
+btn.addEventListener('click',()=>openP(true));
+$('#tocx').addEventListener('click',()=>openP(false));
+panel.querySelector('.shade').addEventListener('click',()=>openP(false));
+$('#toc2').addEventListener('click',e=>{if(e.target.closest('a'))openP(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape')openP(false)});
+const targets=items.map(i=>document.getElementById(i.id)).filter(Boolean);
+const mark=id=>$$('#toc a,#toc2 a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
+const spy=()=>{let cur=targets[0]?.id;for(const t of targets){if(t.getBoundingClientRect().top<140)cur=t.id}mark(cur)};
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* 複製程式碼 */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#'+b.dataset.copy).textContent);b.textContent='已複製'}catch{b.textContent='無法複製'}setTimeout(()=>b.textContent='複製',1600)}));
+
+/* 示意資料 */
+const mixes={'M280-18':{ds:18,scc:0},'M210-12':{ds:12,scc:0},'M350-SCC':{ds:0,scc:600}};
+const ships={'S-1220-0158':{c:'宏築營造',t:'KEA-5231',s:'竹北嘉豐段新建工程',m:'M280-18'},'S-1220-0161':{c:'立群建設',t:'KEB-2087',s:'新竹關新路集合住宅',m:'M350-SCC'},'S-1220-0164':{c:'宏築營造',t:'KEA-6610',s:'竹北嘉豐段新建工程',m:'M210-12'}};
+const opt=o=>Object.keys(o).map(k=>`<option>${k}</option>`).join('');
+$('#qc-ship').innerHTML=$('#st-ship').innerHTML=$('#cm-ship').innerHTML=opt(ships);
+$('#qc-mix').innerHTML=opt(mixes);
+
+const sheets={qc:$('#sh-qc'),site:$('#sh-site'),cmp:$('#sh-cmp')};
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{Object.values(sheets).forEach(s=>s.classList.remove('on'));sheets[b.dataset.open].classList.add('on')}));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.sheet').classList.remove('on')));
+const chatA=$('#chatA'),chatB=$('#chatB');
+const say=(el,html,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=html+`<time>${now()}</time>`;el.append(d);el.scrollTop=el.scrollHeight};
+const replies={'今日紀錄':'您今天已完成 23 筆出廠檢測，其中 1 筆不合格（已退回）。','異常待辦':'目前沒有待您處理的異常。','查詢':'請輸入出貨單號或車號，例如 S-1220-0158。'};
+$$('[data-say]').forEach(b=>b.addEventListener('click',()=>{say(chatA,esc(b.dataset.say),1);setTimeout(()=>say(chatA,esc(replies[b.dataset.say])),300)}));
+$$('[data-pick]').forEach(p=>p.querySelector('input').addEventListener('change',e=>{for(const f of e.target.files){const i=document.createElement('img');i.src=URL.createObjectURL(f);i.alt='照片';p.append(i)}}));
+const nPhotos=f=>f.querySelectorAll('.pick img').length;
+const pushCard=(html,act)=>{const c=document.createElement('div');c.className='card';c.innerHTML=html;if(act)c.querySelectorAll('.act button').forEach(b=>b.addEventListener('click',()=>act(b,c)));chatB.append(c);chatB.scrollTop=chatB.scrollHeight};
+const doneLine=(c,txt)=>{const d=document.createElement('div');d.className='done';d.textContent=txt;c.querySelector('.act').replaceWith(d)};
+
+/* 出廠檢測 */
+const tol=d=>d<=5?1.5:d<=10?2.5:4;
+const setChip=(el,ok,txt)=>{el.className='chip '+(ok==null?'':ok?'ok':'ng');el.textContent=txt};
+const evalQc=()=>{
+ const m=mixes[$('#qc-mix').value],r=[];
+ if(m.scc){const v=parseFloat($('#qc-flow').value),lo=m.scc-75,hi=m.scc+75;$('#h-flow').textContent=`設計 ${m.scc} mm，允許 ${lo}～${hi} mm`;
+  if(isNaN(v))setChip($('#c-flow'),null,'—');else{const ok=v>=lo&&v<=hi;setChip($('#c-flow'),ok,ok?'合格':'超出');r.push(['坍流度',ok,v+' mm'])}}
+ else{const d=parseFloat($('#qc-ds').value),v=parseFloat($('#qc-ms').value);
+  if(isNaN(d)){$('#h-slump').textContent='';setChip($('#c-slump'),null,'—')}
+  else{const t=tol(d);$('#h-slump').textContent=`允差 ±${t} cm，範圍 ${d-t}～${d+t} cm`;
+   if(isNaN(v))setChip($('#c-slump'),null,'—');else{const ok=Math.abs(v-d)<=t;setChip($('#c-slump'),ok,ok?'合格':'超出');r.push(['坍度',ok,v+' cm'])}}}
+ const tp=parseFloat($('#qc-temp').value);if(isNaN(tp))setChip($('#c-temp'),null,'—');else{const ok=tp<=32;setChip($('#c-temp'),ok,ok?'合格':'過高');r.push(['溫度',ok,tp+' °C'])}
+ const cl=parseFloat($('#qc-cl').value);if(isNaN(cl))setChip($('#c-cl'),null,'—');else{const ok=cl<=0.15;setChip($('#c-cl'),ok,ok?'合格':'超標');r.push(['氯離子',ok,cl+' kg/m³'])}
+ const bad=r.filter(x=>!x[1]),v=$('#qc-v');
+ v.className='verdict '+(r.length?bad.length?'ng':'ok':'');
+ v.textContent=r.length?bad.length?'不合格：'+bad.map(x=>x[0]).join('、')+'。送出後由主管決定是否放行。':'全部合格，送出後即可出車。':'—';
+ return {r,bad};
+};
+const fillMix=()=>{const m=mixes[$('#qc-mix').value];$('#w-slump').hidden=!!m.scc;$('#w-flow').hidden=!m.scc;if(!m.scc)$('#qc-ds').value=m.ds;evalQc()};
+const fillQc=()=>{const s=ships[$('#qc-ship').value];$('#qc-truck').value=s.t;$('#qc-mix').value=s.m;fillMix()};
+$('#qc-ship').addEventListener('change',fillQc);
+$('#qc-mix').addEventListener('change',fillMix);
+['#qc-ds','#qc-ms','#qc-flow','#qc-temp','#qc-cl'].forEach(s=>$(s).addEventListener('input',evalQc));
+$('#f-qc').addEventListener('submit',e=>{
+ e.preventDefault();const {r,bad}=evalQc(),sh=$('#qc-ship').value,tk=$('#qc-truck').value,mx=$('#qc-mix').value,np=nPhotos(e.target);
+ sheets.qc.classList.remove('on');say(chatA,'已送出出廠檢測 '+esc(sh),1);
+ setTimeout(()=>{
+  say(chatA,`已收到 ${esc(sh)}（${esc(tk)}）。判定：<b>${bad.length?'不合格，已通知主管':'合格，可以出車'}</b>${np?'，照片 '+np+' 張':''}。`);
+  if(bad.length)pushCard(`<h4>出廠檢測不合格 · 待決定</h4><dl><dt>出貨單</dt><dd>${esc(sh)}</dd><dt>車號</dt><dd>${esc(tk)}</dd><dt>配比</dt><dd>${esc(mx)}</dd>${r.map(x=>`<dt>${x[0]}</dt><dd style="color:${x[1]?'inherit':'var(--ng)'}">${esc(x[2])}${x[1]?'':' ✕'}</dd>`).join('')}<dt>檢測</dt><dd>陳志明 ${now()}</dd></dl><div class="act"><button type="button">放行</button><button type="button">退回</button></div>`,
+   (b,c)=>{doneLine(c,`王經理 已${b.textContent}（${now()}），已通知調度`);say(chatA,`${esc(sh)} 主管決定：<b>${esc(b.textContent)}</b>`)});
+ },350);
+});
+fillQc();
+
+/* 現場回報 */
+const stypes=[['正常','只存檔'],['等候過久','調度'],['要求加水','品管主管、業務'],['坍度不符','品管主管、調度'],['泵送問題','調度'],['其他','調度、業務']];
+$('#st-type').innerHTML=stypes.map((t,i)=>`<input type="radio" name="sttype" id="sty${i}" value="${t[0]}"${i==1?' checked':''}><label for="sty${i}">${t[0]}</label>`).join('');
+const fillSite=()=>{const s=ships[$('#st-ship').value];$('#st-cust').value=s.c;$('#st-truck').value=s.t;$('#st-site').value=s.s};
+const stVal=()=>($('#st-type input:checked')||{}).value;
+$('#st-ship').addEventListener('change',fillSite);
+$('#st-type').addEventListener('change',()=>{const h=$('#h-water');h.style.color='';h.textContent=stVal()=='要求加水'?'要求加水須拍照，並在簡述寫明要求人。':''});
+const nPick=k=>$(`[data-pick=${k}]`).querySelectorAll('img').length;
+$('#f-site').addEventListener('submit',e=>{
+ e.preventDefault();const t=stVal(),h=$('#h-water');
+ if(t=='要求加水'&&!nPick('site')){h.textContent='要求加水須附照片才能送出。';h.style.color='var(--ng)';return}
+ h.style.color='';const sh=$('#st-ship').value,s=ships[sh];sheets.site.classList.remove('on');
+ say(chatA,'已送出現場回報 '+esc(sh),1);
+ setTimeout(()=>{
+  say(chatA,t=='正常'?'已收到，紀錄完成。':'已收到，已通知'+esc(stypes.find(x=>x[0]==t)[1])+'。');
+  if(t!='正常')pushCard(`<h4 class="o">現場回報 · ${esc(t)}</h4><dl><dt>客戶</dt><dd>${esc(s.c)}</dd><dt>工地</dt><dd>${esc(s.s)}</dd><dt>車號</dt><dd>${esc(s.t)}</dd><dt>位置</dt><dd>${esc($('#st-pos').value)}</dd><dt>狀況</dt><dd>${esc($('#st-desc').value)}</dd><dt>照片</dt><dd>${nPick('site')} 張</dd></dl><div class="act"><button type="button">轉成客訴</button><button type="button" style="color:#555">已處理</button></div>`,
+   (b,c)=>doneLine(c,b.textContent=='轉成客訴'?`已轉成客訴 C-20261220-002（${now()}）`:`調度 李明德 已處理（${now()}）`));
+ },350);
+});
+fillSite();
+
+/* 客訴 */
+const stages=['登錄','指派','處理中','待覆核','結案'];
+const drawSteps=()=>{const i=stages.indexOf($('#cm-st').value);$('#cm-steps').innerHTML=stages.map((s,j)=>`<span class="${j==i?'on':j<i?'past':''}">${s}</span>`).join('');$('#cm-end').value=i==4?today():''};
+const cmpHint=()=>{const s=ships[$('#cm-ship').value],m=mixes[s.m];$('#h-cmp').textContent=`出廠紀錄：${s.t}、${s.m}、${m.scc?'坍流度 620 mm':'坍度 '+(m.ds+0.5)+' cm'}、27.5°C、氯離子 0.062，均合格（照片 2 張）`};
+$('#cm-st').addEventListener('change',drawSteps);
+$('#cm-ship').addEventListener('change',cmpHint);
+$('#f-cmp').addEventListener('submit',e=>{
+ e.preventDefault();const st=$('#cm-st').value,own=$('#cm-own').value,sh=$('#cm-ship').value;sheets.cmp.classList.remove('on');
+ say(chatA,'已儲存客訴 C-20261220-001',1);
+ setTimeout(()=>{
+  say(chatA,st=='結案'?'客訴已結案。':own.startsWith('（')?'客訴已登錄，等待主管指派。':`已通知處理人 ${esc(own)}。`);
+  pushCard(`<h4 class="${st=='結案'?'g':''}">客訴 C-20261220-001 · ${esc(st)}</h4><dl><dt>提訴人</dt><dd>${esc($('#cm-who').value)}</dd><dt>出貨單</dt><dd>${esc(sh)}（${esc(ships[sh].c)}）</dd><dt>類別</dt><dd>${esc($('#cm-cat').value)}</dd><dt>問題</dt><dd>${esc($('#cm-desc').value)}</dd><dt>處理人</dt><dd>${esc(own)}</dd>${$('#cm-act').value?`<dt>處理</dt><dd>${esc($('#cm-act').value)}</dd>`:''}${st=='結案'?`<dt>結案</dt><dd>${today()}</dd>`:''}</dl>`);
+ },350);
+});
+drawSteps();cmpHint();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
