@@ -1,4 +1,4 @@
-// 產生部署操作手冊的解說圖與螢幕截圖：node tools/manual-shots.js（需 Playwright）
+// 產生部署安裝手冊的解說圖與螢幕截圖：node tools/manual-shots.js（需 Playwright）
 // 系統畫面取自本機開發模式的伺服器（APP=http://localhost:8095，示意資料）。輸出 assets/shots/m-*.webp
 const { chromium } = require('playwright');
 const path = require('path');
