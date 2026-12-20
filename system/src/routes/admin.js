@@ -106,6 +106,13 @@ function cellVal(v) {
   return String(v).trim();
 }
 
+const FK_NAMES = { truck_no: '車號', mix_code: '配比編號', customer_code: '客戶代號', site_code: '工地代號' };
+/** 主檔沒有對應資料時，把資料庫訊息改成中文，例如「配比編號 245-18 不在主檔中」 */
+function fkMessage(detail) {
+  const m = /Key \((\w+)\)=\((.*)\)/.exec(detail || '');
+  return m ? `${FK_NAMES[m[1]] || m[1]} ${m[2]} 不在主檔中，請先建立主檔` : `主檔查無對應資料（${detail}）`;
+}
+
 async function upsertShipment(q, r, actor) {
   const missing = SHIP_COLS.slice(0, 6).filter(([k]) => !r[k]).map(([, h]) => h);
   if (missing.length) throw new Error(`缺少 ${missing.join('、')}`);
@@ -142,7 +149,7 @@ router.post('/api/admin/shipments/import', requireUser('dispatch', 'qc_manager',
       await db.tx(async (q) => upsertShipment(q, r, req.user.emp_no));
       ok++;
     } catch (e) {
-      errors.push({ row: n, ship_no: r.ship_no, error: e.code === '23503' ? `主檔查無對應資料（${e.detail}）` : e.message });
+      errors.push({ row: n, ship_no: r.ship_no, error: e.code === '23503' ? fkMessage(e.detail) : e.message });
     }
   }
   await audit.log(null, { table: 'shipment', id: 'import', action: 'import', actor: req.user.emp_no, after: { ok, errors: errors.length } });
