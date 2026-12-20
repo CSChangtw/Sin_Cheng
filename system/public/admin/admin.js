@@ -312,7 +312,7 @@ PAGES.master = async (q) => {
     form[k] = Array.isArray(t) ? h('select', null, t.map(([v, x]) => h('option', { value: v }, x))) : t === 'bool' ? h('input', { type: 'checkbox', checked: k === 'active' || k === 'is_rc' }) : h('input', { type: t === 'num' ? 'number' : 'text', step: 'any' });
     editor.append(h('label', null, l, form[k]));
   }
-  const fill = (r) => { for (const [k, , t] of cols) { if (t === 'bool') form[k].checked = !!r[k]; else form[k].value = r[k] ?? ''; } window.scrollTo(0, 0); };
+  const fillForm = (r) => { for (const [k, , t] of cols) { if (t === 'bool') form[k].checked = !!r[k]; else form[k].value = r[k] ?? ''; } window.scrollTo(0, 0); };
   editor.append(h('button', { class: 'pri', onclick: async () => {
     const body = {}; for (const [k, , t] of cols) body[k] = t === 'bool' ? form[k].checked : form[k].value.trim();
     try { await api('PUT', `/api/admin/master/${type}`, body); toast('已儲存'); masters = null; render(); } catch (e) { toast(e.message); }
@@ -322,7 +322,7 @@ PAGES.master = async (q) => {
     editable ? h('div', { class: 'card' }, h('h2', null, `${title}：新增／修改`), h('p', { class: 'muted' }, '主檔不刪除，不再使用時取消「使用中／在職」。員工離職取消「在職」會同時解除 LINE 綁定。'), editor) : h('p', { class: 'muted' }, '僅系統管理者可修改主檔。'),
     h('div', { class: 'card tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, cols.map(([, l]) => h('th', null, l)), h('th'))),
       h('tbody', null, rows.map((r) => h('tr', null, cols.map(([k, , t]) => h('td', null, t === 'bool' ? (r[k] ? '✔' : '') : Array.isArray(t) ? (t.find(([v]) => v === r[k]) || [, r[k]])[1] : r[k] ?? '')),
-        h('td', null, editable ? h('button', { onclick: () => fill(r) }, '編輯') : null)))))));
+        h('td', null, editable ? h('button', { onclick: () => fillForm(r) }, '編輯') : null)))))));
 };
 
 // ───────────── 身分綁定 ─────────────
