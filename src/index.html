@@ -189,7 +189,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 2.0 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 2.1 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -197,13 +197,13 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <div>
    <h1>品管系統導入<br>LINE 官方帳號企劃書</h1>
    <p>本案在 <b class="t">LINE 官方帳號</b> 上建立三張 <b class="t">LIFF</b> 表單，分別用於出廠檢測、現場回報與客訴處理。三種紀錄都以<b class="t">出貨單號</b>串接，資料存於本公司自有的資料庫。</p>
-   <p>出廠檢測的坍度、溫度、氯離子由系統自動判定。<strong class="k">判定不合格的車輛，須經主管在 LINE 上決定放行或退回後才可出車。</strong></p>
+   <p>出廠檢測的坍度、溫度、氯離子由系統自動判定。<strong class="k">判定不合格的車輛，須經品管主管在 LINE 上決定放行或退回後才可出車。</strong></p>
    <table class="meta">
     <tr><th>提案單位</th><td>品管課</td></tr>
-    <tr><th>適用範圍</th><td>廠內品管、調度、司機、業務、主管</td></tr>
+    <tr><th>適用範圍</th><td>品管人員、調度、司機、業務、品管主管、高層主管</td></tr>
     <tr><th>發展階段</th><td>一、品管 LINE　二、訂單、調度與車輛 GPS　三、公司 ERP</td></tr>
     <tr><th>第一階段期程</th><td>約 10 週</td></tr>
-    <tr><th>每月經常費用</th><td>約 2,000～3,600 元（估，第一階段）</td></tr>
+    <tr><th>每月經常費用</th><td>約 2,800～3,600 元（估，第一階段）</td></tr>
    </table>
   </div>
   <div>
@@ -282,7 +282,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
          <div class="fl"><label for="cm-st">狀態</label><select id="cm-st"><option>登錄</option><option>指派</option><option>處理中</option><option>待覆核</option><option>結案</option></select></div>
         </div>
         <div class="fl"><label for="cm-act">處理情形</label><textarea id="cm-act" placeholder="每次補記會自動加上時間"></textarea></div>
-        <div class="fl"><label for="cm-end">結案日期</label><input id="cm-end" readonly placeholder="主管覆核結案時自動帶入"></div>
+        <div class="fl"><label for="cm-end">結案日期</label><input id="cm-end" readonly placeholder="品管主管覆核結案時自動帶入"></div>
         <button class="sub" type="submit">儲存</button>
        </form>
       </div>
@@ -318,12 +318,12 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <li>不合格與現場異常即時通知相關主管，並留下處理人與處理時間。</li>
   <li>定期產出合格率、偏差趨勢與客訴統計，作為品質改善的依據。</li>
  </ol>
- <p>選用 LINE 的原因是同仁已在日常使用，不必另外安裝程式，導入時的訓練成本最低。</p>
+ <p>選用 LINE，是因為同仁每天都在用，不必另裝程式，教育訓練只需說明表單怎麼填。</p>
 </section>
 
 <section id="s2">
  <h2>二、系統架構</h2>
- <p>LINE 負責身分識別、選單與通知。表單資料、照片及判定規則都放在本公司自己的伺服器上，日後若更換平台，資料仍完整保留。</p>
+ <p>LINE 負責身分識別、選單與通知。表單資料、照片及判定規則放在本公司申請的 Google Cloud 帳號（台灣機房），不存在 LINE 上；日後若更換通訊平台，資料仍完整保留。</p>
  <figure class="diag"><img src="%%d-arch%%" alt="系統架構圖：使用者經由 LINE 官方帳號與 LIFF 表單，將資料送到設於 Google Cloud 台灣機房的後端伺服器、資料庫與照片儲存，再由 Messaging API 推播通知" width="1000" height="420"><figcaption>圖 2-1　系統架構</figcaption></figure>
  <table class="stack">
   <thead><tr><th>元件</th><th>用途</th></tr></thead>
@@ -354,12 +354,12 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   </tbody>
  </table></div>
  <ol class="plain">
-  <li><b>不必安裝 App。</b>表單是在 LINE 內開啟的網頁，不需上架審核，修改後立即生效。</li>
-  <li><b>身分由 LINE 帳號識別。</b>員工不用另記帳號密碼；綁定後依身分顯示不同選單與權限。</li>
-  <li><b>通知即時送到手機。</b>主管可直接在通知卡片上按放行或退回，不必回到電腦前。</li>
-  <li><b>起步成本低。</b>帳號免費開設；第一階段每月訊息費約新台幣 1,000 元（中用量，未稅）。</li>
-  <li><b>資料歸公司所有。</b>與一般 LINE 群組不同，紀錄存在本公司資料庫，可查詢、統計、稽核；員工離職時解除綁定即無法再存取。</li>
-  <li><b>可延伸給客戶使用。</b>日後可評估讓客戶查詢出廠紀錄、接收到場時間或線上提出客訴。</li>
+  <li>表單是在 LINE 內開啟的網頁，不必安裝 App，也不需上架審核，修改後立即生效。</li>
+  <li>員工以自己的 LINE 帳號登入，不用另記帳號密碼；綁定後依身分顯示不同選單與權限。</li>
+  <li>通知直接送到手機，品管主管在通知卡片上就能按放行或退回。</li>
+  <li>帳號免費開設，第一階段每月訊息費約 1,050 元（中用量，含稅）。</li>
+  <li>紀錄存在本公司資料庫，可查詢、統計、稽核，這是和一般 LINE 群組最大的不同；員工離職時解除綁定，就無法再存取。</li>
+  <li>日後可評估開放給客戶，查詢出廠紀錄、接收到場時間或線上提出客訴。</li>
  </ol>
  <div class="box-k">
   <p><strong class="k">限制與因應：</strong></p>
@@ -380,8 +380,8 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>4. 啟用 Messaging API</td><td>管理後台「設定 → Messaging API」啟用並建立 <b class="t">Provider</b>；在 <b class="t">LINE Developers</b> 主控台取得 <code>Channel secret</code> 與 <code>Channel access token</code></td><td>開發人員</td><td>當天</td></tr>
    <tr><td>5. 建立 LIFF</td><td>在同一個 Provider 下建立 <b class="t">LINE Login</b> 頻道，新增 LIFF 應用程式並設定表單網址</td><td>開發人員</td><td>當天</td></tr>
    <tr><td>6. 設定 Webhook</td><td>填入伺服器的 HTTPS 網址並啟用；關閉管理後台的「自動回應訊息」，以免與系統回覆衝突</td><td>開發人員</td><td>當天</td></tr>
-   <tr><td>7. 建立圖文選單</td><td>以 API 建立五種身分的圖文選單，並依綁定身分指派給員工</td><td>開發人員</td><td>1～2 天</td></tr>
-   <tr><td>8. 選擇方案與付款</td><td>試辦期用輕用量；正式上線改中用量，於管理後台以信用卡付款</td><td>行政</td><td>當天</td></tr>
+   <tr><td>7. 建立圖文選單</td><td>以 API 建立六種身分的圖文選單，並依綁定身分指派給員工</td><td>開發人員</td><td>1～2 天</td></tr>
+   <tr><td>8. 選擇方案與付款</td><td>試辦期先用輕用量，超過每月 200 則即升級；全廠上線時改中用量，於管理後台以信用卡付款</td><td>行政</td><td>當天</td></tr>
    <tr><td>9. 員工加入與綁定</td><td>張貼 QR Code，員工加入好友後輸入員工編號，由後台核准</td><td>各單位</td><td>試辦約 1 週</td></tr>
   </tbody>
  </table>
@@ -405,14 +405,14 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
  <table class="stack">
   <thead><tr><th>項目</th><th>估算方式</th><th>每月則數</th></tr></thead>
   <tbody>
-   <tr><td>出廠不合格通知</td><td>每日約 3 次 × 群組 5 人</td><td>約 390</td></tr>
+   <tr><td>出廠不合格通知</td><td>每日約 3 次 × 群組 5 人（品管主管、調度、業務）</td><td>約 390</td></tr>
    <tr><td>放行／退回結果通知品管人員</td><td>每日約 3 則</td><td>約 80</td></tr>
    <tr><td>現場異常通知</td><td>每日約 5 次 × 群組 5 人</td><td>約 650</td></tr>
    <tr><td>客訴通知與逾期提醒</td><td>每月約 100 則</td><td>約 100</td></tr>
-   <tr><td>每日品管彙總</td><td>5 位主管 × 26 天</td><td>約 130</td></tr>
+   <tr><td>每日品管彙總</td><td>品管主管 2 位 × 26 天</td><td>約 50</td></tr>
    <tr><td>高層主管週報與重大異常</td><td>3 位 × 每週 1 次，加重大異常每月約 5 次 × 3 位</td><td>約 30</td></tr>
    <tr><td>表單送出確認</td><td>改用回覆訊息</td><td>0</td></tr>
-   <tr><td><b>合計</b></td><td></td><td><b>約 1,380</b></td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 1,300</b></td></tr>
   </tbody>
  </table>
  <p>合計超過輕用量的 200 則，<strong class="k">正式上線建議採用中用量，每月約 1,050 元（含稅），一年約 12,600 元。</strong>若異常次數明顯增加，再改為高用量。</p>
@@ -428,6 +428,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tbody>
     <tr><td>品管人員</td><td>出廠檢測、今日紀錄、異常待辦、查詢</td><td>當日全部出廠紀錄</td></tr>
     <tr><td>司機、現場人員</td><td>現場回報、我的回報紀錄</td><td>本人的回報</td></tr>
+    <tr><td>調度</td><td>今日出車、異常待辦、查詢</td><td>當日出貨、出廠檢測結果與現場回報；退回時安排補車或改派</td></tr>
     <tr><td>業務、客服</td><td>客訴登錄、客訴追蹤、現場回報查詢</td><td>負責客戶的回報與客訴</td></tr>
     <tr><td>品管主管</td><td>今日彙總、待決定、客訴管理、查詢</td><td>全部品管資料；可放行、退回、指派、結案</td></tr>
     <tr><td>高層主管（廠長、總經理）</td><td>經營彙總、週報月報、重大異常、客訴總覽、品質趨勢</td><td>全部資料（唯讀）；接收重大異常通知與每週報告，不參與日常放行</td></tr>
@@ -475,14 +476,14 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
  <p>判定不合格時的處理方式：</p>
  <ol class="plain">
   <li>表單顯示紅字。品管人員仍可送出，紀錄標記為「待決定」。</li>
-  <li>系統推播至「品管異常通知」群組，卡片附「放行」「退回」按鈕。</li>
-  <li><strong class="k">主管按下按鈕前，該車不得出車。</strong>系統記錄決定者與時間，並同時通知調度。</li>
+  <li>系統推播至「品管異常通知」群組（成員：品管主管、調度、業務），卡片附「放行」「退回」按鈕。</li>
+  <li><strong class="k">品管主管按下按鈕前，該車不得出車。</strong>系統記錄決定者與時間；結果同時顯示在群組，並個別通知送檢的品管人員。</li>
   <li>退回的車輛調整後重新檢測，新紀錄會連結到原紀錄。</li>
  </ol>
  <div class="shots">
   <figure><img src="%%s-qc%%" alt="出廠檢測表單，數值均在範圍內，顯示合格" width="540" height="990"><figcaption>圖 5-1　出廠檢測表單（合格）</figcaption></figure>
   <figure><img src="%%s-qcng%%" alt="出廠檢測表單，實測坍度超出範圍，顯示不合格" width="540" height="990"><figcaption>圖 5-2　實測坍度超出允差</figcaption></figure>
-  <figure><img src="%%s-push%%" alt="主管群組收到不合格通知卡片，附放行與退回按鈕" width="540" height="990"><figcaption>圖 5-3　主管收到的不合格通知</figcaption></figure>
+  <figure><img src="%%s-push%%" alt="品管異常通知群組收到不合格通知卡片，附放行與退回按鈕" width="540" height="990"><figcaption>圖 5-3　群組收到的不合格通知</figcaption></figure>
  </div>
 
  <h3 id="s5-2">5.2　現場回報</h3>
@@ -494,18 +495,18 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>到場、離場時間</td><td>第二階段起自動</td><td>由車輛 GPS 電子圍籬記錄</td></tr>
    <tr><td>客戶名稱、車號、工地</td><td>自動帶入</td><td>工地可同時記錄 GPS 位置</td></tr>
    <tr><td>澆置位置</td><td>文字或常用選項</td><td>例如 B1 筏基、1F 柱、3F 樓板</td></tr>
-   <tr><td>狀況類別</td><td>單選</td><td>新增欄位，決定通知對象，也便於統計</td></tr>
+   <tr><td>狀況類別</td><td>單選</td><td>新增欄位，決定主要處理人，也便於統計</td></tr>
    <tr><td>狀況簡述</td><td>文字</td><td>可用手機語音輸入</td></tr>
    <tr><td>照片</td><td>拍照，可多張</td><td>自動加上時間與地點浮水印</td></tr>
   </tbody>
  </table>
  <table class="stack">
-  <thead><tr><th>狀況類別</th><th>通知對象</th></tr></thead>
+  <thead><tr><th>狀況類別</th><th>主要處理人</th></tr></thead>
   <tbody>
    <tr><td>正常</td><td>只存檔，不通知</td></tr>
    <tr><td>等候過久</td><td>調度</td></tr>
-   <tr><td>要求加水</td><td>品管、業務</td></tr>
-   <tr><td>坍度不符</td><td>品管、調度</td></tr>
+   <tr><td>要求加水</td><td>品管主管、業務</td></tr>
+   <tr><td>坍度不符</td><td>品管主管、調度</td></tr>
    <tr><td>泵送問題</td><td>調度</td></tr>
    <tr><td>其他</td><td>調度、業務</td></tr>
   </tbody>
@@ -530,13 +531,13 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>問題簡述</td><td>文字</td><td></td></tr>
    <tr><td>照片</td><td>拍照，可多張</td><td></td></tr>
    <tr><td>處理情形</td><td>文字，可多次補記</td><td>每次自動加上時間與補記人</td></tr>
-   <tr><td>處理人</td><td>主管指派</td><td>被指派者收到通知</td></tr>
-   <tr><td>結案日期</td><td>自動</td><td>主管覆核結案時帶入</td></tr>
+   <tr><td>處理人</td><td>品管主管指派</td><td>被指派者收到通知</td></tr>
+   <tr><td>結案日期</td><td>自動</td><td>品管主管覆核結案時帶入</td></tr>
   </tbody>
  </table>
  <ul class="plain">
-  <li>指派後 3 天未更新，每天早上提醒處理人與主管（天數可設定）。</li>
-  <li>處理人送出「待覆核」，<strong class="k">須經主管確認才能結案</strong>。</li>
+  <li>指派後 3 天未更新，每天早上提醒處理人與品管主管（天數可設定）。</li>
+  <li>處理人送出「待覆核」，<strong class="k">須經品管主管確認才能結案</strong>。</li>
   <li><strong class="k">紀錄不可刪除</strong>，登錄錯誤只能作廢並註明原因，以符合 ISO 9001 對品質紀錄的要求。</li>
  </ul>
  <div class="shots">
@@ -550,10 +551,12 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
  <table class="stack">
   <thead><tr><th>事件</th><th>通知對象</th><th>方式</th><th>計入推播量</th></tr></thead>
   <tbody>
-   <tr><td>出廠檢測不合格</td><td>品管主管、調度</td><td>群組推播，附放行／退回</td><td>是</td></tr>
-   <tr><td>現場異常回報</td><td>依狀況類別</td><td>群組推播</td><td>是</td></tr>
-   <tr><td>新客訴、指派</td><td>處理人、主管</td><td>個別推播</td><td>是</td></tr>
-   <tr><td>客訴逾期</td><td>處理人、主管</td><td>每日提醒</td><td>是</td></tr>
+   <tr><td>出廠檢測不合格</td><td>「品管異常通知」群組（品管主管、調度、業務）</td><td>群組推播，附放行／退回</td><td>是</td></tr>
+   <tr><td>放行／退回結果</td><td>送檢的品管人員</td><td>個別推播</td><td>是</td></tr>
+   <tr><td>現場異常回報</td><td>「品管異常通知」群組；卡片標示主要處理人（見 5.2）</td><td>群組推播</td><td>是</td></tr>
+   <tr><td>新客訴、指派</td><td>處理人、品管主管</td><td>個別推播</td><td>是</td></tr>
+   <tr><td>客訴逾期</td><td>處理人、品管主管</td><td>每日提醒</td><td>是</td></tr>
+   <tr><td>客訴結案</td><td>登錄客訴的業務</td><td>個別推播，供回覆客戶</td><td>是</td></tr>
    <tr><td>每日品管彙總</td><td>品管主管</td><td>17:00 推播，或改為點選單查詢</td><td>推播時計入</td></tr>
    <tr><td>重大異常（強度不足或現場加水客訴、當日不合格達 2 車以上、出廠超過 90 分鐘未卸料）</td><td>高層主管</td><td>個別推播</td><td>是</td></tr>
    <tr><td>每週品質報告</td><td>高層主管</td><td>每週一 08:00 推播摘要</td><td>是</td></tr>
@@ -618,7 +621,7 @@ function judgeSlump(design, actual) {
   <tbody>
    <tr><td>A. 廠內自建伺服器</td><td>購置伺服器，資料庫與網站放在廠內</td><td>硬體約 8～15 萬元（含 UPS、備份硬碟）</td><td>電費、固定 IP、維護人力</td></tr>
    <tr><td>B. 雲端虛擬主機</td><td>租用雲端主機，自行安裝資料庫與網站</td><td>無</td><td>約 500～1,500 元</td></tr>
-   <tr><td><b>C. Google Cloud 台灣機房（建議）</b></td><td>Google 代管的 <b class="t">Cloud SQL</b>（PostgreSQL），照片放 <b class="t">Cloud Storage</b>，後端程式放 <b class="t">Cloud Run</b>，全部設在台灣區域</td><td>無</td><td>約 1,000～2,500 元</td></tr>
+   <tr><td><b>C. Google Cloud 台灣機房（建議）</b></td><td>Google 代管的 <b class="t">Cloud SQL</b>（PostgreSQL），照片放 <b class="t">Cloud Storage</b>，後端程式放 <b class="t">Cloud Run</b>，全部設在台灣區域</td><td>無</td><td>約 1,700～2,500 元</td></tr>
    <tr><td>D. 後端即服務平台</td><td>如 Supabase、Firebase，內建資料庫、登入、檔案儲存</td><td>無</td><td>免費～約 800 元起</td></tr>
    <tr><td>E. 試算表</td><td>以 Google 試算表等存放資料</td><td>無</td><td>免費</td></tr>
   </tbody>
@@ -652,7 +655,7 @@ function judgeSlump(design, actual) {
    <tr><td>照片儲存</td><td>Cloud Storage 標準級，單一區域 <code>asia-east1</code>，第一年累計約 40～50 GB</td><td>50 元以下</td></tr>
    <tr><td>後端程式</td><td>Cloud Run，區域 <code>asia-east1</code>，依用量計費，本案用量大多在免費額度內</td><td>0～300 元</td></tr>
    <tr><td>網域與憑證</td><td>使用公司網域的子網域，搭配免費 SSL 憑證</td><td>網域既有則免費</td></tr>
-   <tr><td><b>合計</b></td><td></td><td><b>約 1,000～2,500 元</b></td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 1,700～2,000 元</b>（試辦期約 400～1,200 元）</td></tr>
   </tbody>
  </table>
  <p>Google Cloud 的台灣區域代號為 <code>asia-east1</code>，機房位於彰化。<strong class="k">建立資料庫、儲存值區與 Cloud Run 服務時，區域都要選 asia-east1</strong>，資料庫與照片才會存放在台灣。以上依 1 美元約 32 元估算，<strong class="k">實際費用請以 Google Cloud 計價工具試算</strong>：<a href="https://cloud.google.com/sql/pricing?hl=zh-tw">https://cloud.google.com/sql/pricing?hl=zh-tw</a>、<a href="https://cloud.google.com/products/calculator">https://cloud.google.com/products/calculator</a>。</p>
@@ -667,8 +670,8 @@ function judgeSlump(design, actual) {
   <thead><tr><th>項目</th><th>每月費用（估，含稅）</th></tr></thead>
   <tbody>
    <tr><td>LINE 官方帳號（中用量）</td><td>1,050 元</td></tr>
-   <tr><td>Google Cloud 台灣機房（資料庫、照片、後端）</td><td>1,000～2,500 元</td></tr>
-   <tr><td><b>合計</b></td><td><b>約 2,000～3,600 元，一年約 2.4～4.3 萬元</b></td></tr>
+   <tr><td>Google Cloud 台灣機房（資料庫、照片、後端）</td><td>1,700～2,500 元（含照片與用量成長的預留）</td></tr>
+   <tr><td><b>合計</b></td><td><b>約 2,800～3,600 元，一年約 3.4～4.3 萬元</b></td></tr>
   </tbody>
  </table>
  <p>系統開發費用依開發方式（委外或自行開發）另行估價，不含在上表內。</p>
@@ -703,7 +706,8 @@ function judgeSlump(design, actual) {
  <table class="stack">
   <thead><tr><th>項目</th><th>內容</th></tr></thead>
   <tbody>
-   <tr><td>範圍</td><td>身分綁定與圖文選單；出廠檢測（第 0～6 週先上線）；現場回報、客訴處理（第 6～10 週）；網頁後台、主檔維護與基本報表</td></tr>
+   <tr><td>範圍</td><td>身分綁定與圖文選單；出廠檢測；現場回報、客訴處理；網頁後台、主檔維護與基本報表</td></tr>
+   <tr><td>進度</td><td>第 0～2 週完成出廠檢測與後台；第 2～6 週在一個班別試辦 4 週，前 2 週與紙本並行（見 12.3）；第 6～10 週加入現場回報與客訴處理，出廠檢測同時擴大到全廠</td></tr>
    <tr><td>出貨單來源</td><td>調度每日以 Excel 匯入當日<b class="t">出貨清單</b>，或在後台逐筆建立；品管人員也可掃描送貨單上的條碼</td></tr>
    <tr><td>前提條件</td><td>申請 LINE 官方帳號與 <b class="t">LINE Developers</b> 頻道；建立車輛、配比、客戶、工地主檔</td></tr>
    <tr><td>成果</td><td>品管紀錄全面電子化；不合格與現場異常即時通知；客訴可追蹤到結案</td></tr>
@@ -745,9 +749,9 @@ function judgeSlump(design, actual) {
  <table class="stack">
   <thead><tr><th>面向</th><th>效益</th></tr></thead>
   <tbody>
-   <tr><td>品質管控</td><td>不合格車輛一定經主管決定才出車；坍度、溫度、氯離子由系統自動判定，減少人為判讀錯誤；每車都有照片佐證</td></tr>
+   <tr><td>品質管控</td><td>不合格車輛一定經品管主管決定才出車；坍度、溫度、氯離子由系統自動判定，減少人為判讀錯誤；每車都有照片佐證</td></tr>
    <tr><td>作業效率</td><td>取消紙本登打與彙整；報表自動產生；查詢一車的紀錄只要輸入出貨單號，不必翻找紙本</td></tr>
-   <tr><td>異常反應</td><td>不合格與現場異常即時通知主管與調度；客訴有指定處理人，逾期自動提醒，不會漏辦</td></tr>
+   <tr><td>異常反應</td><td>不合格與現場異常即時通知品管主管、調度與業務；客訴有指定處理人，逾期自動提醒，不會漏辦</td></tr>
    <tr><td>責任釐清</td><td>現場加水、等候過久都有照片與時間紀錄；第二階段起由車輛 GPS 提供客觀的到場、離場時間</td></tr>
    <tr><td>管理決策</td><td>合格率、坍度偏差趨勢與客訴類別統計，可找出需要改善的配比、班別或工地；第三階段可計算品質成本</td></tr>
    <tr><td>稽核與客戶信任</td><td>紀錄不可刪除、保留修改歷程，符合 ISO 9001 對品質紀錄的要求；業主或監造索取資料時，可快速提供附照片的品管紀錄</td></tr>
@@ -759,8 +763,8 @@ function judgeSlump(design, actual) {
   <thead><tr><th>指標</th><th>計算方式</th><th>現況</th><th>建議目標</th></tr></thead>
   <tbody>
    <tr><td>出廠檢測電子化比率</td><td>系統紀錄筆數 ÷ 出車數</td><td>試辦前統計</td><td>100%</td></tr>
-   <tr><td>不合格車輛經主管決定比率</td><td>有放行或退回紀錄的筆數 ÷ 不合格筆數</td><td>試辦前統計</td><td>100%</td></tr>
-   <tr><td>異常通知時間</td><td>從現場回報到主管收到通知</td><td>試辦前統計</td><td>5 分鐘內</td></tr>
+   <tr><td>不合格車輛經品管主管決定比率</td><td>有放行或退回紀錄的筆數 ÷ 不合格筆數</td><td>試辦前統計</td><td>100%</td></tr>
+   <tr><td>異常通知時間</td><td>從現場回報送出到群組收到通知</td><td>試辦前統計</td><td>5 分鐘內</td></tr>
    <tr><td>客訴平均結案天數</td><td>結案日期 − 登錄日期</td><td>試辦前統計</td><td>較現況縮短 30%</td></tr>
    <tr><td>客訴逾期件數</td><td>指派後 3 天未更新的件數</td><td>試辦前統計</td><td>每月 0 件</td></tr>
    <tr><td>單車紀錄查詢時間</td><td>從接到詢問到找到紀錄與照片</td><td>試辦前統計</td><td>1 分鐘內</td></tr>
@@ -770,14 +774,14 @@ function judgeSlump(design, actual) {
  <p style="font-size:14px;color:var(--mut)">建議目標為初步建議，可依試辦前統計的現況調整。</p>
 
  <h3 id="s11-3">11.3　費用與效益比較</h3>
- <p>第一階段每月經常費用約 2,000～3,600 元（見 8.3）。以人工整理時間試算：</p>
+ <p>第一階段每月經常費用約 2,800～3,600 元（見 8.3）。以人工整理時間試算：</p>
  <div class="box-k"><p><strong class="k">試算（假設值）：</strong>若目前每筆出廠紀錄的登打與彙整約需 1 分鐘，每日 150 車、每月 26 個工作天，每月約需 65 小時。系統上線後這部分工作改由系統處理。實際工時請以試辦前的統計為準。</p></div>
- <p>此外，強度或加水爭議若因紀錄不足而無法釐清責任，可能面臨折讓、試驗或敲除重做的費用，通常遠高於系統一年的經常費用。完整的出廠數據、現場照片與時間紀錄，是降低這類風險的主要依據。</p>
+ <p>強度或加水爭議若因紀錄不足而無法釐清責任，可能面臨折讓、試驗或敲除重做的費用，通常遠高於系統一年的經常費用。完整的出廠數據、現場照片與時間紀錄，是降低這類風險的主要依據。</p>
 </section>
 
 <section id="s-risk">
  <h2>十二、風險評估與因應對策</h2>
- <p>以下依「發生可能性」與「影響程度」評估本案的主要風險。<strong class="k">右上角（可能性高或影響大）的項目須在上線前先完成因應措施</strong>，其餘在試辦期間持續追蹤。</p>
+ <p>以下依「發生可能性」與「影響程度」評估本案的主要風險。<strong class="k">矩陣中橙紅底與黃底的項目，須在上線前完成因應措施</strong>；灰底項目在試辦期間持續追蹤。</p>
 
  <h3 id="s12-1">12.1　風險矩陣</h3>
  <p style="font-size:14px;color:var(--mut);margin-bottom:0">縱軸為發生可能性（高、中、低），橫軸為影響程度。</p>
@@ -839,11 +843,11 @@ function judgeSlump(design, actual) {
  <p>示範頁左側的「示範腳本」共七個步驟，依序為：</p>
  <ol class="plain">
   <li>品管：出廠檢測，實測坍度超出允差</li>
-  <li>主管：在群組按「退回」</li>
+  <li>品管主管：在群組按「退回」</li>
   <li>品管：調整後重新檢測，合格出車</li>
   <li>司機：回報工地要求加水（須附照片）</li>
   <li>業務：把現場回報轉成客訴</li>
-  <li>主管：指派處理人並結案</li>
+  <li>品管主管：指派處理人並結案</li>
   <li>高層主管：查看經營彙總與重大異常通知</li>
  </ol>
  <p>另可模擬第二階段的車輛 GPS 自動警示：到達工地、工地等候超過 30 分鐘、出廠超過 90 分鐘尚未卸料。</p>
