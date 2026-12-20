@@ -13,6 +13,10 @@
 
 也可以直接用瀏覽器開啟 `index.html`。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
 
+## 品管 LINE 系統程式（system/）
+
+依企劃書第 2.5 版開發的第一階段系統（Node.js、Cloud Run、Cloud SQL PostgreSQL、LIFF）：身分綁定、七種身分圖文選單、出廠檢測自動判定與放行／退回、現場回報、坍度調整申請、客訴處理、通知、網頁後台與報表。安裝、測試與部署步驟見 [`system/README.md`](system/README.md)。
+
 ## LINE 模擬示範（demo.html）
 
 用瀏覽器開啟 `demo.html`，可以模擬 LINE 官方帳號的實際操作：
