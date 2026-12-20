@@ -118,6 +118,7 @@ form.f{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 18px;display:flex;f
 .adj{border:1.5px solid #f2c8a4;background:#fff8f1;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:10px}
 .adj[hidden]{display:none}
 .adjh{font-size:13px;font-weight:700;color:#b4470c}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin:0}.mini dt{color:#777}.mini dd{margin:0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .jd{display:flex;align-items:center;gap:6px}.jd input{flex:1}
 .chip{flex:none;font-size:12px;font-weight:700;padding:3px 7px;border-radius:20px;background:#e6e8ea;color:#666;white-space:nowrap}
@@ -256,22 +257,45 @@ form.f{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 18px;display:flex;f
      <div class="fl"><label for="st-pos">澆置位置 <em>*</em></label><input id="st-pos" list="poslist"><datalist id="poslist"><option value="B1 筏基"><option value="1F 柱"><option value="3F 樓板"><option value="屋突"></datalist></div>
      <div class="fl"><span class="lb">狀況類別 <em>*</em></span><div class="pills" id="st-type"></div></div>
      <div class="fl"><label for="st-desc">狀況簡述</label><textarea id="st-desc"></textarea></div>
-     <div id="st-adj" class="adj" hidden>
-      <div class="adjh">坍度調整紀錄</div>
-      <div class="row2">
-       <div class="fl"><label for="aj-how">調整方式 <em>*</em></label><select id="aj-how"><option>現場加強塑劑</option><option>回廠調整</option><option>未調整，退回</option></select></div>
-       <div class="fl"><label for="aj-who">拌合人員 <em>*</em></label><select id="aj-who"><option>拌合課 吳俊賢</option><option>拌合課 蔡宗翰</option></select></div>
-      </div>
-      <div class="row2">
-       <div class="fl"><label for="aj-pre" id="aj-prel">調整前坍度（cm）</label><input id="aj-pre" inputmode="decimal"></div>
-       <div class="fl"><label for="aj-dose">藥劑添加量（L）</label><input id="aj-dose" inputmode="decimal"></div>
-      </div>
-      <div class="fl"><label for="aj-post" id="aj-postl">調整後坍度（cm）</label><input id="aj-post" inputmode="decimal"><div class="jd" style="margin-top:4px"><span class="hint" id="h-adj"></span><span class="chip" id="c-adj">—</span></div></div>
-      <div class="fl"><span class="lb">調整後狀態照片</span><div class="pick" data-pick="adj"></div></div>
-      <div class="hint">調整後數據與調整後照片至少填一項。</div>
-     </div>
+     <div class="fl" id="w-stsl" hidden><label for="st-sl">現場實測坍度（cm）</label><input id="st-sl" inputmode="decimal"><div class="hint">司機只回報，不自行調整。需要調整時，由業務或品管人員提出坍度調整申請。</div></div>
      <div class="fl"><span class="lb">照片</span><div class="pick" data-pick="site"></div><div class="hint" id="h-water"></div></div>
      <button class="sub" type="submit">送出</button>
+    </form>
+   </div>
+
+   <div class="sheet" id="sh-adj">
+    <div class="sh"><div><b>坍度調整申請</b><small>LIFF 表單 · 品管主管認可後由拌合人員執行</small></div><button class="x" type="button" data-close aria-label="關閉">×</button></div>
+    <form class="f" id="f-adj">
+     <div class="fl"><label for="aq-ship">出貨單號 <em>*</em></label><select id="aq-ship"></select></div>
+     <div class="row2">
+      <div class="fl"><label for="aq-truck">車號</label><input id="aq-truck" readonly></div>
+      <div class="fl"><label for="aq-mix">配比</label><input id="aq-mix" readonly></div>
+     </div>
+     <div class="fl"><label for="aq-site">工地</label><input id="aq-site" readonly></div>
+     <div class="row2">
+      <div class="fl"><label for="aq-cur" id="aq-curl">現場實測坍度（cm） <em>*</em></label><input id="aq-cur" inputmode="decimal"></div>
+      <div class="fl"><label for="aq-ds" id="aq-dsl">設計坍度（cm）</label><input id="aq-ds" readonly></div>
+     </div>
+     <div class="fl"><label for="aq-how">建議調整方式</label><select id="aq-how"><option>現場加強塑劑</option><option>回廠調整</option></select></div>
+     <div class="fl"><label for="aq-why">申請原因 <em>*</em></label><textarea id="aq-why"></textarea></div>
+     <div class="fl"><span class="lb">照片</span><div class="pick" data-pick="adr"></div></div>
+     <div class="hint">送出後推播到「品管異常通知」群組，由品管主管認可。未經認可不得調整。</div>
+     <button class="sub" type="submit">送出申請</button>
+    </form>
+   </div>
+
+   <div class="sheet" id="sh-adx">
+    <div class="sh"><div><b>坍度調整執行</b><small id="ax-sub">LIFF 表單</small></div><button class="x" type="button" data-close aria-label="關閉">×</button></div>
+    <form class="f" id="f-adx">
+     <div class="adj"><div class="adjh">申請內容（已經品管主管認可）</div><dl class="mini" id="ax-info"></dl></div>
+     <div class="row2">
+      <div class="fl"><label for="ax-how">調整方式 <em>*</em></label><select id="ax-how"><option>現場加強塑劑</option><option>回廠調整</option><option>未調整，退回</option></select></div>
+      <div class="fl"><label for="ax-dose">藥劑添加量（L）</label><input id="ax-dose" inputmode="decimal"></div>
+     </div>
+     <div class="fl"><label for="ax-post" id="ax-postl">調整後坍度（cm）</label><input id="ax-post" inputmode="decimal"><div class="jd" style="margin-top:4px"><span class="hint" id="h-ax"></span><span class="chip" id="c-ax">—</span></div></div>
+     <div class="fl"><span class="lb">調整後狀態照片</span><div class="pick" data-pick="adj"></div></div>
+     <div class="hint" id="h-ax2">調整後數據與調整後照片至少填一項。</div>
+     <button class="sub" type="submit">登錄執行結果</button>
     </form>
    </div>
 
@@ -320,17 +344,17 @@ const SHIP={'S-1220-0158':{c:'宏築營造',t:'KEA-5231',s:'竹北嘉豐段新�
 const TYPES=[['正常','只存檔'],['等候過久','調度'],['要求加水','品管主管、業務'],['坍度不符','品管主管、調度'],['泵送問題','調度'],['其他','調度、業務']];
 const STAGES=['登錄','指派','處理中','待覆核','結案'];
 const MENU={
- qc:[['出廠檢測','f:qc'],['今日紀錄','r:today'],['異常待辦','r:pending'],['查詢出貨','r:ship',1],['判定標準','r:rule',1],['使用說明','r:help',1]],
+ qc:[['出廠檢測','f:qc'],['坍度調整','f:adj'],['今日紀錄','r:today'],['異常待辦','r:pending',1],['判定標準','r:rule',1],['使用說明','r:help',1]],
  mix:[['待調整','r:madj'],['今日配比','r:mixes'],['拌合紀錄','r:mlog'],['判定標準','r:rule',1],['聯絡品管','r:callq',1],['使用說明','r:mhelp',1]],
  drv:[['現場回報','f:site'],['我的回報','r:mine'],['今日出車','r:trips'],['聯絡調度','r:call',1],['使用說明','r:help',1],['個人資料','r:me',1]],
  disp:[['今日出車','r:dtrips'],['異常待辦','r:dpend'],['車輛動態','r:fleet'],['查詢出貨','r:ship',1],['聯絡司機','r:calld',1],['使用說明','r:dhelp',1]],
- sales:[['客訴登錄','f:cmp'],['客訴追蹤','r:track'],['現場回報','r:siteq'],['客戶查詢','r:ship',1],['使用說明','r:help',1],['個人資料','r:me',1]],
+ sales:[['客訴登錄','f:cmp'],['坍度調整','f:adj'],['客訴追蹤','r:track'],['現場回報','r:siteq',1],['客戶查詢','r:ship',1],['使用說明','r:help',1]],
  mgr:[['今日彙總','r:sum'],['待決定','r:pending'],['客訴管理','f:list'],['查詢','r:ship',1],['判定標準','r:rule',1],['使用說明','r:help',1]],
  exec:[['經營彙總','r:esum'],['本週報告','r:week'],['重大異常','r:major'],['客訴總覽','r:track',1],['品質趨勢','r:trend',1],['使用說明','r:ehelp',1]]};
 const IN_GROUP=r=>r=='disp'||r=='sales'||r=='mgr';
 
 /* 狀態 */
-const fresh=()=>({t:485,role:'qc',view:'list',chat:'oa',seq:{q:0,r:0,c:0},qc:[],site:[],cmp:[],gps:0,
+const fresh=()=>({t:485,role:'qc',view:'list',chat:'oa',seq:{q:0,r:0,c:0,a:0},qc:[],site:[],cmp:[],adjs:[],gps:0,
  oa:Object.fromEntries(Object.keys(ROLES).map(k=>[k,[{k:'t',f:'bot',x:`${ROLES[k].n} 您好，您已完成身分綁定（${ROLES[k].r}）。\n請點下方選單開始作業。`,t:480}]])),
  grp:[{k:'c',c:'y',t:1025},{k:'t',f:'王經理',x:'明天氣溫偏高，出廠溫度請多注意。',t:1027}],
  un:{qc:{oa:1},mix:{oa:1},drv:{oa:1},disp:{oa:1,grp:2},sales:{oa:1,grp:2},mgr:{oa:1,grp:2},exec:{oa:1}},major:[],esum:0});
@@ -348,6 +372,9 @@ let tmo;const toast=x=>{const e=$('#toast');e.textContent=x;e.classList.add('on'
 const demoPhoto=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#a9a8a2"/><circle cx="22" cy="30" r="9" fill="#bdbcb6"/><circle cx="64" cy="22" r="6" fill="#95948e"/><circle cx="72" cy="62" r="11" fill="#bdbcb6"/><circle cx="34" cy="70" r="7" fill="#8f8e88"/><rect x="0" y="74" width="96" height="22" fill="rgba(0,0,0,.45)"/><text x="48" y="90" font-size="12" text-anchor="middle" fill="#fff" font-family="sans-serif">示範照片 ${n}</text></svg>`);
 
 /* 卡片 */
+const findA=id=>S.adjs.find(a=>a.id==id);
+const spec=sh=>{const m=MIX[SHIP[sh].m],sc=!!m.scc,d=sc?m.scc:m.ds;return {d,t:sc?75:tol(d),u:sc?'mm':'cm',nm:sc?'坍流度':'坍度'}};
+const exText=a=>{const e=a.ex,sp=spec(a.ship);return `${e.who} 已執行（${fmt(e.t)}）：${e.how}${e.dose?'，藥劑 '+e.dose+' L':''}，調整後${sp.nm} ${e.post!=null?e.post+' '+sp.u+(e.ok?' 合格':' 仍超出允差'):'以照片記錄'}，照片 ${e.ph} 張`};
 const findQ=id=>S.qc.find(r=>r.id==id),findR=id=>S.site.find(r=>r.id==id),findC=id=>S.cmp.find(r=>r.id==id);
 const photos=n=>n?`<div class="ph">${Array.from({length:Math.min(n,4)},(_,i)=>`<img src="${demoPhoto(i+1)}" alt="照片">`).join('')}</div>`:'';
 const card=m=>{
@@ -359,7 +386,10 @@ const card=m=>{
  if(m.c=='q'){const r=findQ(m.id);if(!r)return'';const cls={待決定:'r',退回:'d',放行:'o',合格:'g'}[r.res];
   return `<div class="card"><h4 class="${cls}">出廠檢測 ${esc(r.id)} · ${esc(r.res)}</h4><dl><dt>出貨單</dt><dd>${esc(r.ship)}</dd><dt>車號</dt><dd>${esc(r.truck)}</dd><dt>配比</dt><dd>${esc(r.mix)}</dd>${r.vals.map(v=>`<dt>${v[0]}</dt><dd class="${v[1]?'':'ng'}">${esc(v[2])}${v[1]?'':' ✕'}</dd>`).join('')}${r.re?`<dt>備註</dt><dd>重新檢測（原 ${esc(r.re)}）</dd>`:''}<dt>檢測</dt><dd>${esc(r.by)} ${fmt(r.t)}</dd></dl>${photos(r.ph)}${r.res=='待決定'?`<div class="act"><button type="button" data-act="q-ok" data-id="${r.id}">放行</button><button type="button" class="red" data-act="q-back" data-id="${r.id}">退回</button></div>`:r.dec?`<div class="done">${esc(r.dec)}</div>`+(r.res=='退回'?r.fix?`<div class="done">${esc(r.fix)}</div>`:`<div class="act"><button type="button" data-act="q-fix" data-id="${r.id}">已安排補車</button></div>`:''):''}</div>`}
  if(m.c=='r'){const r=findR(m.id);if(!r)return'';
-  return `<div class="card"><h4 class="${r.adj&&r.adj.ok===false?'r':'o'}">現場回報 ${esc(r.id)} · ${esc(r.type)}${r.adj&&r.adj.ok===false?'（調整後仍超出）':''}</h4><dl><dt>客戶</dt><dd>${esc(r.cust)}</dd><dt>工地</dt><dd>${esc(r.site)}</dd><dt>車號</dt><dd>${esc(r.truck)}</dd><dt>位置</dt><dd>${esc(r.pos)}</dd><dt>狀況</dt><dd>${esc(r.desc)}</dd><dt>回報</dt><dd>${esc(r.by)} ${fmt(r.t)}</dd>${r.adj?`<dt>調整方式</dt><dd>${esc(r.adj.how)}</dd><dt>拌合人員</dt><dd>${esc(r.adj.who)}</dd>${r.adj.pre?`<dt>調整前</dt><dd>${esc(r.adj.pre)}</dd>`:''}${r.adj.dose?`<dt>藥劑</dt><dd>${esc(r.adj.dose)}</dd>`:''}${r.adj.post?`<dt>調整後</dt><dd class="${r.adj.ok?'':'ng'}">${esc(r.adj.post)}${r.adj.ok?' ✓':' ✕'}</dd>`:''}<dt>調整後照片</dt><dd>${r.adj.ph} 張</dd>`:''}</dl>${photos(r.ph+(r.adj?r.adj.ph:0))}${r.st=='未處理'?`<div class="act"><button type="button" data-act="r-cmp" data-id="${r.id}">轉成客訴</button><button type="button" class="gray" data-act="r-done" data-id="${r.id}">已處理</button></div>`:`<div class="done">${esc(r.st)}</div>`}</div>`}
+  return `<div class="card"><h4 class="o">現場回報 ${esc(r.id)} · ${esc(r.type)}</h4><dl><dt>客戶</dt><dd>${esc(r.cust)}</dd><dt>工地</dt><dd>${esc(r.site)}</dd><dt>車號</dt><dd>${esc(r.truck)}</dd><dt>位置</dt><dd>${esc(r.pos)}</dd>${r.sl?`<dt>現場坍度</dt><dd class="ng">${esc(r.sl)}</dd>`:''}<dt>狀況</dt><dd>${esc(r.desc)}</dd><dt>回報</dt><dd>${esc(r.by)} ${fmt(r.t)}</dd></dl>${photos(r.ph)}${r.st=='未處理'?`<div class="act">${r.type=='坍度不符'?`<button type="button" data-act="r-adj" data-id="${r.id}">申請坍度調整</button>`:''}<button type="button" data-act="r-cmp" data-id="${r.id}">轉成客訴</button><button type="button" class="gray" data-act="r-done" data-id="${r.id}">已處理</button></div>`:`<div class="done">${esc(r.st)}</div>`}</div>`}
+ if(m.c=='a'||m.c=='ax'){const a=findA(m.id);if(!a)return'';const sp=spec(a.ship),cls=a.ex?(a.ex.ok===false?'r':'g'):{待認可:'r',已認可:'o',駁回:'d'}[a.st];
+  const btn=m.c=='a'?(a.st=='待認可'?`<div class="act"><button type="button" data-act="a-ok" data-id="${a.id}">認可</button><button type="button" class="red" data-act="a-no" data-id="${a.id}">駁回</button></div>`:''):(a.st=='已認可'?`<div class="act"><button type="button" data-act="a-run" data-id="${a.id}">登錄執行結果</button></div>`:'');
+  return `<div class="card"><h4 class="${cls}">坍度調整 ${esc(a.id)} · ${esc(a.st)}</h4><dl><dt>申請人</dt><dd>${esc(a.by)}（${esc(ROLES[a.br].r)}）</dd><dt>出貨單</dt><dd>${esc(a.ship)}</dd><dt>車號</dt><dd>${esc(a.truck)}</dd><dt>工地</dt><dd>${esc(a.site)}</dd><dt>現場${sp.nm}</dt><dd class="ng">${esc(a.cur)} ${sp.u}</dd><dt>設計${sp.nm}</dt><dd>${sp.d} ${sp.u}</dd><dt>建議</dt><dd>${esc(a.how)}</dd><dt>原因</dt><dd>${esc(a.why)}</dd></dl>${photos(a.ph)}${a.dec?`<div class="done">${esc(a.dec)}</div>`:''}${a.ex?`<div class="done">${esc(exText(a))}</div>`:''}${btn}</div>`}
  if(m.c=='c'){const c=findC(m.id);if(!c)return'';const last=c.log[c.log.length-1];
   return `<div class="card"><h4 class="${c.st=='結案'?'d':'r'}">客訴 ${esc(c.id)} · ${esc(c.st)}</h4><dl><dt>提訴人</dt><dd>${esc(c.who)}</dd><dt>出貨單</dt><dd>${esc(c.ship)}（${esc(SHIP[c.ship].c)}）</dd><dt>類別</dt><dd>${esc(c.cat)}</dd><dt>問題</dt><dd>${esc(c.desc)}</dd><dt>處理人</dt><dd>${esc(c.own)}</dd>${last?`<dt>最新</dt><dd>${esc(last.x)}</dd>`:''}${c.end?`<dt>結案</dt><dd>${esc(c.end)}</dd>`:''}</dl>${c.st!='結案'?`<div class="act"><button type="button" data-act="c-open" data-id="${c.id}">開啟處理</button></div>`:''}</div>`}
  if(m.c=='m'){const r=findQ(m.id);if(!r)return'';
@@ -402,7 +432,10 @@ const STEPS=[
  {t:'拌合人員：收到退回通知，登錄調整內容',role:'mix',ok:()=>S.qc.some(r=>r.adj),go:()=>openChat('oa')},
  {t:'品管：調整後重新檢測，合格出車',role:'qc',ok:()=>S.qc.some(r=>r.res=='合格'&&r.re),go:()=>openQc({ms:19})},
  {t:'司機：回報工地要求加水（須附照片）',role:'drv',ok:()=>S.site.some(r=>r.type=='要求加水'),go:()=>openSite({type:'要求加水'})},
- {t:'司機：回報坍度不符，記錄拌合人員與調整後坍度',role:'drv',ok:()=>S.site.some(r=>r.adj),go:()=>openSite({type:'坍度不符'})},
+ {t:'司機：回報到場坍度不符',role:'drv',ok:()=>S.site.some(r=>r.type=='坍度不符'),go:()=>openSite({type:'坍度不符'})},
+ {t:'業務：提出坍度調整申請（品管人員也可申請）',role:'sales',ok:()=>S.adjs.length>0,go:()=>openAdjReq()},
+ {t:'品管主管：在群組認可坍度調整申請',role:'mgr',ok:()=>S.adjs.some(a=>a.st!='待認可'&&a.st!='駁回'),go:()=>openChat('grp')},
+ {t:'拌合人員：執行調整，登錄調整後坍度與照片',role:'mix',ok:()=>S.adjs.some(a=>a.ex),go:()=>openChat('oa')},
  {t:'業務：在群組把現場回報轉成客訴',role:'sales',ok:()=>S.cmp.length>0,go:()=>openChat('grp')},
  {t:'品管主管：指派處理人，補記處理情形後結案',role:'mgr',ok:()=>S.cmp.some(c=>c.st=='結案'),go:()=>{openChat('oa');openList()}},
  {t:'高層主管：查看重大異常通知與經營彙總',role:'exec',ok:()=>S.esum>0,go:()=>openChat('oa')},
@@ -413,7 +446,7 @@ const setRole=r=>{S.role=r;S.view='list';closeSheets();render()};
 const openChat=id=>{S.view='chat';S.chat=id;render()};
 
 /* 表單共用 */
-const sheets={qc:$('#sh-qc'),site:$('#sh-site'),cmp:$('#sh-cmp'),list:$('#sh-list')};
+const sheets={qc:$('#sh-qc'),site:$('#sh-site'),adj:$('#sh-adj'),adx:$('#sh-adx'),cmp:$('#sh-cmp'),list:$('#sh-list')};
 const closeSheets=()=>Object.values(sheets).forEach(s=>s.classList.remove('on'));
 const openSheet=k=>{closeSheets();sheets[k].classList.add('on');sheets[k].querySelector('form,.clist').scrollTop=0};
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.sheet').classList.remove('on')));
@@ -473,29 +506,63 @@ function openSite(p={}){
  if(S.view!='chat'||S.chat!='oa')openChat('oa');
  $('#st-ship').value='S-1220-0158';fillSite();$('#st-pos').value='3F 樓板';
  const t=p.type||'正常';$$('#st-type input').forEach(i=>i.checked=i.value==t);
- $('#st-desc').value=t=='要求加水'?'工地主任林先生要求每車加水約 30 公升，已告知會影響強度，對方仍堅持。':t=='坍度不符'?'到場坍度偏低，泵送困難。經拌合課同意，現場添加強塑劑後重測。':'';
- const aj=t=='坍度不符';$('#aj-how').selectedIndex=0;$('#aj-who').selectedIndex=0;$('#aj-pre').value=aj?13:'';$('#aj-dose').value=aj?2:'';$('#aj-post').value=aj?17.5:'';
- resetPick('site',aj?1:0);resetPick('adj',aj?1:0);waterHint();adjShow();openSheet('site')}
-const adjMix=()=>MIX[SHIP[$('#st-ship').value].m];
-const evalAdj=()=>{const m=adjMix(),sc=!!m.scc,d=sc?m.scc:m.ds,t=sc?75:tol(d),u=sc?'mm':'cm',nm=sc?'坍流度':'坍度';
- $('#aj-prel').textContent=`調整前${nm}（${u}）`;$('#aj-postl').textContent=`調整後${nm}（${u}）`;$('#h-adj').textContent=`設計 ${d} ${u}，允許 ${d-t}～${d+t} ${u}`;
- const v=parseFloat($('#aj-post').value);if(isNaN(v)){chip($('#c-adj'),null,'—');return {nm,u,v:null,ok:null}}
- const ok=Math.abs(v-d)<=t;chip($('#c-adj'),ok,ok?'合格':'仍超出');return {nm,u,v,ok}};
-const adjShow=()=>{$('#st-adj').hidden=stVal()!='坍度不符';evalAdj()};
-$('#st-type').addEventListener('change',adjShow);$('#st-ship').addEventListener('change',evalAdj);$('#aj-post').addEventListener('input',evalAdj);
+ $('#st-desc').value=t=='要求加水'?'工地主任林先生要求每車加水約 30 公升，已告知會影響強度，對方仍堅持。':t=='坍度不符'?'到場坍度偏低，泵送困難，工地要求調整。':'';
+ const sl=t=='坍度不符';$('#st-sl').value=sl?13:'';
+ resetPick('site',sl?1:0);waterHint();slShow();openSheet('site')}
+const slShow=()=>{$('#w-stsl').hidden=stVal()!='坍度不符'};
+$('#st-type').addEventListener('change',slShow);
 $('#f-site').addEventListener('submit',e=>{e.preventDefault();
  const t=stVal(),h=$('#h-water');if(!t)return toast('請選擇狀況類別');
  if(t=='要求加水'&&!picks.site){h.className='hint ng';h.textContent='要求加水須附照片才能送出。可按「加入示範照片」。';return}
- let adj=null;if(t=='坍度不符'){const a=evalAdj();if(a.v==null&&!picks.adj){h.className='hint ng';h.textContent='坍度不符須填寫調整後數據，或附調整後狀態照片。';return}
-  const pre=parseFloat($('#aj-pre').value),dose=parseFloat($('#aj-dose').value);adj={how:$('#aj-how').value,who:$('#aj-who').value,nm:a.nm,pre:isNaN(pre)?'':pre+' '+a.u,dose:isNaN(dose)?'':dose+' L',post:a.v==null?'':a.v+' '+a.u,ok:a.ok,ph:picks.adj||0}}
  const s=SHIP[$('#st-ship').value];tick(30);
- const r={id:'R-'+String(++S.seq.r).padStart(3,'0'),ship:$('#st-ship').value,cust:s.c,truck:s.t,site:s.s,pos:$('#st-pos').value,type:t,desc:$('#st-desc').value||'（無）',ph:picks.site||0,by:ROLES[S.role].n,t:S.t,st:t=='正常'?'正常':'未處理',adj};
+ const r={id:'R-'+String(++S.seq.r).padStart(3,'0'),ship:$('#st-ship').value,cust:s.c,truck:s.t,site:s.s,pos:$('#st-pos').value,type:t,desc:$('#st-desc').value||'（無）',ph:picks.site||0,by:ROLES[S.role].n,t:S.t,st:t=='正常'?'正常':'未處理',sl:t=='坍度不符'&&$('#st-sl').value?$('#st-sl').value+' cm':''};
  S.site.push(r);closeSheets();
  bot(S.role,t=='正常'?`已收到 ${r.id}，紀錄完成。`:`已收到 ${r.id}，已通知${TYPES.find(x=>x[0]==t)[1]}。`);
- if(adj&&adj.who.endsWith(ROLES.mix.n))bot('mix',`現場坍度調整（${r.id}，${r.truck}，${r.site}）：${adj.how}${adj.dose?' '+adj.dose:''}，調整後${adj.nm} ${adj.post||'（以照片記錄）'}，登錄您為同意調整的拌合人員。`);
- if(adj&&adj.ok===false)bot(S.role,`調整後${adj.nm} ${adj.post} 仍超出允差，請勿澆置，已通知品管主管與調度。`);
  if(t!='正常'){toGrp({k:'c',c:'r',id:r.id});toast('已推播到「品管異常通知」群組')}
  render()});
+
+/* 坍度調整申請與執行 */
+$('#aq-ship').innerHTML=opt(SHIP);
+const fillAq=()=>{const sh=$('#aq-ship').value,s=SHIP[sh],sp=spec(sh);$('#aq-truck').value=s.t;$('#aq-mix').value=s.m;$('#aq-site').value=s.s;
+ $('#aq-curl').innerHTML=`現場實測${sp.nm}（${sp.u}） <em>*</em>`;$('#aq-dsl').textContent=`設計${sp.nm}（${sp.u}）`;$('#aq-ds').value=`${sp.d}（允許 ${sp.d-sp.t}～${sp.d+sp.t}）`};
+$('#aq-ship').addEventListener('change',fillAq);
+let aqFrom=null;
+function openAdjReq(rid){
+ if(S.role!='sales'&&S.role!='qc')return toast('坍度調整申請由業務或品管人員提出');
+ const r=rid?findR(rid):[...S.site].reverse().find(x=>x.type=='坍度不符');aqFrom=r?r.id:null;
+ if(S.view!='chat'||S.chat!='oa')openChat('oa');
+ $('#aq-ship').value=r?r.ship:'S-1220-0158';fillAq();$('#aq-cur').value=r&&r.sl?parseFloat(r.sl):13;$('#aq-how').selectedIndex=0;
+ $('#aq-why').value=r?`${r.id} 現場回報：${r.desc}`:'工地反映到場坍度偏低，泵送困難，要求調整。';
+ resetPick('adr',r?r.ph:1);openSheet('adj')}
+$('#f-adj').addEventListener('submit',e=>{e.preventDefault();
+ const cur=parseFloat($('#aq-cur').value);if(isNaN(cur))return toast('請填寫現場實測坍度');if(!$('#aq-why').value.trim())return toast('請填寫申請原因');
+ const sh=$('#aq-ship').value,s=SHIP[sh];tick();
+ const a={id:'A-'+String(++S.seq.a).padStart(3,'0'),ship:sh,truck:s.t,site:s.s,cur,how:$('#aq-how').value,why:$('#aq-why').value,ph:picks.adr||0,by:ROLES[S.role].n,br:S.role,t:S.t,st:'待認可',from:aqFrom};
+ S.adjs.push(a);if(aqFrom){const r=findR(aqFrom);if(r&&r.st=='未處理')r.st=`已提出坍度調整申請 ${a.id}`}
+ closeSheets();bot(S.role,`已送出坍度調整申請 ${a.id}（${a.truck}），等待品管主管認可。`);toGrp({k:'c',c:'a',id:a.id});
+ toast('已送到群組，等待品管主管認可');render()});
+let axId=null;
+const evalAx=()=>{const a=findA(axId);if(!a)return {v:null,ok:null};const sp=spec(a.ship);
+ $('#ax-postl').textContent=`調整後${sp.nm}（${sp.u}）`;$('#h-ax').textContent=`設計 ${sp.d} ${sp.u}，允許 ${sp.d-sp.t}～${sp.d+sp.t} ${sp.u}`;
+ const v=parseFloat($('#ax-post').value);if(isNaN(v)){chip($('#c-ax'),null,'—');return {v:null,ok:null}}
+ const ok=Math.abs(v-sp.d)<=sp.t;chip($('#c-ax'),ok,ok?'合格':'仍超出');return {v,ok}};
+$('#ax-post').addEventListener('input',evalAx);
+function openAdx(id){const a=findA(id);axId=id;const sp=spec(a.ship);
+ $('#ax-sub').textContent=`${a.id} · ${a.truck}`;
+ $('#ax-info').innerHTML=[['申請人',`${a.by}（${ROLES[a.br].r}）`],['出貨單',a.ship],['工地',a.site],['現場'+sp.nm,a.cur+' '+sp.u],['建議',a.how],['認可',a.dec]].map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('');
+ $('#ax-how').value=a.how;$('#ax-dose').value=a.how=='現場加強塑劑'?2:'';$('#ax-post').value=sp.u=='mm'?sp.d+10:sp.d-0.5;
+ const h=$('#h-ax2');h.className='hint';h.textContent='調整後數據與調整後照片至少填一項。';
+ resetPick('adj',1);evalAx();openSheet('adx')}
+$('#f-adx').addEventListener('submit',e=>{e.preventDefault();
+ const a=findA(axId),r=evalAx(),h=$('#h-ax2');
+ if(r.v==null&&!picks.adj){h.className='hint ng';h.textContent='請填寫調整後坍度，或附調整後狀態照片。可按「加入示範照片」。';return}
+ const dose=parseFloat($('#ax-dose').value);tick(15);
+ a.ex={who:ROLES.mix.n,how:$('#ax-how').value,dose:isNaN(dose)?'':dose,post:r.v,ok:r.ok,ph:picks.adj||0,t:S.t};a.st='已執行';
+ closeSheets();const x=`坍度調整 ${a.id}（${a.truck}）${exText(a)}`;
+ bot('mix',`已登錄 ${a.id} 執行結果。`);bot(a.br,x);toGrp({k:'t',f:'bot',x});
+ bot('drv',r.ok===false?`${a.truck} 調整後仍超出允差，請勿澆置，等候調度指示。`:`${a.truck} 已完成坍度調整（${a.id}），可以澆置。`);
+ if(a.from){const s2=findR(a.from);if(s2)s2.st=`已調整（${a.id}，${r.ok===false?'仍超出':'完成'}）`}
+ toast(r.ok===false?'調整後仍超出，已通知群組與司機':'已通知申請人、群組與司機');render()});
 
 /* 客訴 */
 let cmpMode='new',cmpId=null,fromR=null;
@@ -552,14 +619,14 @@ $('#f-cmp').addEventListener('submit',e=>{e.preventDefault();tick();
 /* 選單回覆 */
 const REPLY={
  today:()=>{const a=S.qc;return a.length?`今日出廠檢測 ${a.length} 筆：\n`+a.map(r=>`${r.id} ${r.truck} ${r.res}`).join('\n'):'今天還沒有出廠檢測紀錄。'},
- pending:()=>{const a=S.qc.filter(r=>r.res=='待決定');return a.length?`待主管決定 ${a.length} 筆：\n`+a.map(r=>`${r.id} ${r.truck}（${r.bad.join('、')}）`).join('\n')+(S.role=='mgr'?'\n請至「品管異常通知」群組按放行或退回。':''):'目前沒有待決定的項目。'},
+ pending:()=>{const a=S.qc.filter(r=>r.res=='待決定').map(r=>`${r.id} ${r.truck}（${r.bad.join('、')}）放行或退回`).concat(S.adjs.filter(x=>x.st=='待認可').map(x=>`${x.id} ${x.truck} 坍度調整申請待認可`));return a.length?`待品管主管決定 ${a.length} 筆：\n`+a.join('\n')+(S.role=='mgr'?'\n請至「品管異常通知」群組處理。':''):'目前沒有待決定的項目。'},
  mine:()=>{const a=S.site.filter(r=>r.by==ROLES.drv.n);return a.length?a.map(r=>`${r.id} ${r.type} ${fmt(r.t)}`).join('\n'):'您今天還沒有回報紀錄。'},
  trips:()=>'今日出車（KEA-5231）：\nS-1220-0158 竹北嘉豐段新建工程 08:40\nS-1220-0172 竹北嘉豐段新建工程 10:15\nS-1220-0190 新竹關新路集合住宅 13:30',
  track:()=>S.cmp.length?S.cmp.map(c=>`${c.id} ${c.st}　${c.own}`).join('\n'):'目前沒有客訴。',
  siteq:()=>{const a=S.site.filter(r=>r.type!='正常');return a.length?a.map(r=>`${r.id} ${r.cust} ${r.type}　${r.st}`).join('\n'):'今天沒有異常的現場回報。'},
  ship:()=>'請輸入出貨單號或車號，例如 S-1220-0158。',
  rule:()=>'判定標準：\n坍度：設計值 5 cm 以下 ±1.5、5～10 cm ±2.5、10 cm 以上 ±4\n溫度：32°C 以下\n氯離子：0.15 kg/m³ 以下',
- help:()=>'點選單上的綠色按鈕開啟表單。送出後系統會自動判定，有異常時通知相關人員。',
+ help:()=>'點選單上的綠色按鈕開啟表單。送出後系統會自動判定，有異常時通知相關人員。現場坍度需要調整時，業務與品管人員可從「坍度調整」提出申請，經品管主管認可後由拌合人員執行。',
  call:()=>'調度電話：03-555-0123（示意）',
  me:()=>`${ROLES[S.role].n}　${ROLES[S.role].r}`,
  dtrips:()=>'今日出車：\n'+Object.entries(SHIP).map(([k,v])=>{const q=[...S.qc].reverse().find(x=>x.ship==k);return `${k} ${v.t} ${v.s}　${q?q.res+(q.fix?'（已改派）':''):'待檢測'}`}).join('\n'),
@@ -567,18 +634,18 @@ const REPLY={
  fleet:()=>'車輛動態（第二階段由 GPS 自動更新）：\nKEA-5231 往竹北嘉豐段，在途 25 分鐘\nKEB-2087 新竹關新路工地卸料中\nKEA-6610 廠內待命',
  calld:()=>'司機 張國華（KEA-5231）：0912-000-123（示意）',
  dhelp:()=>'調度會收到不合格與現場異常通知。品管主管退回時，請在群組卡片按「已安排補車」，系統會通知品管人員與司機。',
- madj:()=>{const a=S.qc.filter(r=>r.res=='退回'&&!r.adj);return a.length?`待調整 ${a.length} 車：\n`+a.map(r=>`${r.id} ${r.truck} ${r.mix}（${r.bad.join('、')}）`).join('\n')+'\n請在通知卡片上登錄調整內容。':'目前沒有待調整的車輛。'},
+ madj:()=>{const b=S.adjs.filter(a=>a.st=='已認可');if(b.length)return `待執行坍度調整 ${b.length} 件：\n`+b.map(a=>`${a.id} ${a.truck} ${a.site}（${a.how}）`).join('\n')+'\n請在通知卡片上按「登錄執行結果」。';const a=S.qc.filter(r=>r.res=='退回'&&!r.adj);return a.length?`待調整 ${a.length} 車：\n`+a.map(r=>`${r.id} ${r.truck} ${r.mix}（${r.bad.join('、')}）`).join('\n')+'\n請在通知卡片上登錄調整內容。':'目前沒有待調整的車輛。'},
  mixes:()=>'今日配比：\nM280-18　設計坍度 18 cm\nM210-12　設計坍度 12 cm\nM350-SCC　設計坍流度 600 mm',
- mlog:()=>{const a=S.qc.filter(r=>r.adj);return a.length?a.map(r=>r.adj+'（'+r.id+' '+r.truck+'）').join('\n'):'今天還沒有調整紀錄。'},
+ mlog:()=>{const a=S.qc.filter(r=>r.adj).map(r=>r.adj+'（'+r.id+' '+r.truck+'）').concat(S.adjs.filter(x=>x.ex).map(x=>x.id+' '+exText(x)));return a.length?a.join('\n'):'今天還沒有調整紀錄。'},
  callq:()=>'品管室：03-555-0168（示意）',
- mhelp:()=>'品管主管退回車輛時，您會收到「退回調整」通知。調整拌合後，在卡片上登錄調整內容，系統會通知品管人員重新檢測。',
+ mhelp:()=>'品管主管退回車輛時，您會收到「退回調整」通知，調整後在卡片上登錄內容。現場坍度調整申請經品管主管認可後也會通知您，執行後請按「登錄執行結果」，填寫調整後坍度或附照片。',
  week:()=>'本週品質報告（12/14～12/20）：\n出車 842 車，出廠合格率 98.6%\n退回調整 12 車，主要原因：坍度偏高\n現場異常 15 件（等候過久 9、加水要求 3）\n客訴新增 2 件、結案 3 件，平均結案 4.5 天',
  major:()=>S.major.length?`今日重大異常 ${S.major.length} 件：\n`+S.major.map(m=>fmt(m.t)+' '+m.h).join('\n'):'今日沒有重大異常。',
  trend:()=>'近 4 週出廠合格率：97.9%、98.2%、98.1%、98.6%\n坍度偏差平均：+0.8 cm（偏高）\n建議檢視 M280-18 配比的用水量。',
  ehelp:()=>'高層主管可查看全部資料，並接收重大異常通知與每週一的品質報告；日常放行與客訴處理由品管主管負責。',
 };
 $('#rm').addEventListener('click',e=>{const b=e.target.closest('[data-menu]');if(!b)return;const [k,v]=b.dataset.menu.split(':');
- if(k=='f'){({qc:openQc,site:openSite,cmp:()=>openCmpNew(),list:openList})[v]();return}
+ if(k=='f'){({qc:openQc,site:openSite,adj:()=>openAdjReq(),cmp:()=>openCmpNew(),list:openList})[v]();return}
  tick(1);mine(b.dataset.label);
  if(v=='sum')toOA(S.role,{k:'c',c:'sum'});else if(v=='esum'){S.esum++;toOA(S.role,{k:'c',c:'esum'})}else bot(S.role,REPLY[v]());render()});
 $('#rmtg').addEventListener('click',()=>{const m=$('#rm');m.hidden=!m.hidden;$('#rmtg').textContent=m.hidden?'選單 ▴':'選單 ▾'});
@@ -600,6 +667,13 @@ $('#msgs').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
   const q=findQ(id);tick();q.adj=`${ROLES.mix.n} 已調整（${fmt(S.t)}）：用水量減少 5 L/m³，預估坍度約 19 cm`;
   bot('qc',`拌合人員已調整 ${q.truck}（${q.ship}）：用水量減少 5 L/m³。\n請重新檢測，並以同一出貨單號送出。`);
   render();toast('已通知品管人員重新檢測')}
+ if(a=='r-adj')return openAdjReq(id);
+ if(a=='a-ok'||a=='a-no'){if(S.role!='mgr')return toast('坍度調整須由品管主管認可');
+  const x=findA(id);tick();x.st=a=='a-ok'?'已認可':'駁回';x.dec=`${ROLES.mgr.n} 已${x.st=='已認可'?'認可':'駁回'}（${fmt(S.t)}）`;
+  if(x.st=='已認可'){toOA('mix',{k:'c',c:'ax',id:x.id});bot(x.br,`${x.id} 已由品管主管認可，已通知拌合人員執行。`);toast('已通知拌合人員執行')}
+  else{bot(x.br,`${x.id} 未獲品管主管認可，請勿調整。`);toast('已通知申請人')}
+  render();return}
+ if(a=='a-run'){if(S.role!='mix')return toast('坍度調整由拌合人員執行');return openAdx(id)}
  if(a=='r-cmp'){if(S.role!='sales')return toast('轉成客訴由業務操作');openCmpNew(findR(id))}
  if(a=='r-done'){const r=findR(id);tick();r.st=`${ROLES[S.role].n} 已處理（${fmt(S.t)}）`;render()}
  if(a=='c-open')openCmpEdit(id);
@@ -626,7 +700,7 @@ $('#reset').addEventListener('click',()=>{S=fresh();closeSheets();gOpen(false);r
 
 /* 保存（版本更新時還原） */
 function save(){try{window.claude?.hot?.snapshot(()=>S)}catch{}}
-const start=d=>{if(d&&d.oa&&d.qc&&d.oa.exec&&d.oa.disp&&d.oa.mix)S=d;render()};
+const start=d=>{if(d&&d.oa&&d.qc&&d.oa.exec&&d.oa.disp&&d.oa.mix&&d.adjs)S=d;render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>

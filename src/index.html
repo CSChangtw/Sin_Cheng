@@ -158,9 +158,6 @@ footer img{height:30px;width:auto}
 form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction:column;gap:10px}
 .fl label,.fl .lb{display:block;font-size:13px;font-weight:700;color:#444;margin-bottom:3px}
 .fl em{font-style:normal;color:var(--ng)}
-.adj{border:1.5px solid #f2c8a4;background:#fff8f1;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:10px}
-.adj[hidden]{display:none}
-.adjh{font-size:13px;font-weight:700;color:#b4470c}
 .fl input,.fl select,.fl textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #cfd3d7;border-radius:9px;background:#fff;color:#111}
 .fl textarea{min-height:68px;resize:vertical}
 .fl input[readonly]{background:#eef0f2;color:#555}
@@ -192,7 +189,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 2.3 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 2.4 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -263,20 +260,6 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
         <div class="fl"><label for="st-pos">澆置位置 <em>*</em></label><input id="st-pos" value="3F 樓板" list="poslist"><datalist id="poslist"><option value="B1 筏基"><option value="1F 柱"><option value="3F 樓板"><option value="屋突"></datalist></div>
         <div class="fl"><span class="lb">狀況類別 <em>*</em></span><div class="pills" id="st-type"></div></div>
         <div class="fl"><label for="st-desc">狀況簡述</label><textarea id="st-desc">泵送車到場晚 40 分鐘，第二車已到現場等候。</textarea></div>
-        <div id="st-adj" class="adj" hidden>
-         <div class="adjh">坍度調整紀錄</div>
-         <div class="row2">
-          <div class="fl"><label for="aj-how">調整方式 <em>*</em></label><select id="aj-how"><option>現場加強塑劑</option><option>回廠調整</option><option>未調整，退回</option></select></div>
-          <div class="fl"><label for="aj-who">拌合人員 <em>*</em></label><select id="aj-who"><option>拌合課 吳俊賢</option><option>拌合課 蔡宗翰</option></select></div>
-         </div>
-         <div class="row2">
-          <div class="fl"><label for="aj-pre" id="aj-prel">調整前坍度（cm）</label><input id="aj-pre" value="13" inputmode="decimal"></div>
-          <div class="fl"><label for="aj-dose">藥劑添加量（L）</label><input id="aj-dose" value="2" inputmode="decimal"></div>
-         </div>
-         <div class="fl"><label for="aj-post" id="aj-postl">調整後坍度（cm）</label><input id="aj-post" value="17.5" inputmode="decimal"><div class="jd" style="margin-top:4px"><span class="hint" id="h-adj"></span><span class="chip" id="c-adj">—</span></div></div>
-         <div class="fl"><span class="lb">調整後狀態照片</span><div class="pick" data-pick="adj"><label class="cam">＋<br>拍照<input type="file" accept="image/*" capture="environment" multiple></label></div></div>
-         <div class="hint">調整後數據與調整後照片至少填一項。</div>
-        </div>
         <div class="fl"><span class="lb">照片</span><div class="pick" data-pick="site"><label class="cam">＋<br>拍照<input type="file" accept="image/*" capture="environment" multiple></label></div><div class="hint" id="h-water"></div></div>
         <button class="sub" type="submit">送出</button>
        </form>
@@ -425,12 +408,13 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>出廠不合格通知</td><td>每日約 3 次 × 群組 5 人（品管主管、調度、業務）</td><td>約 390</td></tr>
    <tr><td>放行／退回結果通知品管人員</td><td>每日約 3 則</td><td>約 80</td></tr>
    <tr><td>退回調整通知拌合人員</td><td>每日約 1～2 則</td><td>約 40</td></tr>
+   <tr><td>坍度調整申請、認可與執行結果</td><td>每日約 2 件 × 每件約 14 則（群組 5 人兩次、拌合人員、申請人、司機）</td><td>約 730</td></tr>
    <tr><td>現場異常通知</td><td>每日約 5 次 × 群組 5 人</td><td>約 650</td></tr>
    <tr><td>客訴通知與逾期提醒</td><td>每月約 100 則</td><td>約 100</td></tr>
    <tr><td>每日品管彙總</td><td>品管主管 2 位 × 26 天</td><td>約 50</td></tr>
    <tr><td>高層主管週報與重大異常</td><td>3 位 × 每週 1 次，加重大異常每月約 5 次 × 3 位</td><td>約 30</td></tr>
    <tr><td>表單送出確認</td><td>改用回覆訊息</td><td>0</td></tr>
-   <tr><td><b>合計</b></td><td></td><td><b>約 1,350</b></td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 2,100</b></td></tr>
   </tbody>
  </table>
  <p>合計超過輕用量的 200 則，<strong class="k">正式上線建議採用中用量，每月約 1,050 元（含稅），一年約 12,600 元。</strong>若異常次數明顯增加，再改為高用量。</p>
@@ -444,12 +428,12 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <table class="stack">
    <thead><tr><th>身分</th><th>選單</th><th>可查看的資料</th></tr></thead>
    <tbody>
-    <tr><td>品管人員</td><td>出廠檢測、今日紀錄、異常待辦、查詢</td><td>當日全部出廠紀錄</td></tr>
+    <tr><td>品管人員</td><td>出廠檢測、坍度調整申請、今日紀錄、異常待辦</td><td>當日全部出廠紀錄；可提出坍度調整申請</td></tr>
     <tr><td>司機、現場人員</td><td>現場回報、我的回報紀錄</td><td>本人的回報</td></tr>
-    <tr><td>拌合人員</td><td>待調整、今日配比、拌合紀錄</td><td>配比與當日出廠檢測結果；退回時登錄調整內容（用水量、摻料等）</td></tr>
+    <tr><td>拌合人員</td><td>待調整、今日配比、拌合紀錄</td><td>配比與當日出廠檢測結果；退回時登錄調整內容（用水量、摻料等）；執行經品管主管認可的坍度調整並登錄結果</td></tr>
     <tr><td>調度</td><td>今日出車、異常待辦、查詢</td><td>當日出貨、出廠檢測結果與現場回報；退回時安排補車或改派</td></tr>
-    <tr><td>業務、客服</td><td>客訴登錄、客訴追蹤、現場回報查詢</td><td>負責客戶的回報與客訴</td></tr>
-    <tr><td>品管主管</td><td>今日彙總、待決定、客訴管理、查詢</td><td>全部品管資料；可放行、退回、指派、結案</td></tr>
+    <tr><td>業務、客服</td><td>客訴登錄、坍度調整申請、客訴追蹤、現場回報查詢</td><td>負責客戶的回報與客訴；可提出坍度調整申請</td></tr>
+    <tr><td>品管主管</td><td>今日彙總、待決定、客訴管理、查詢</td><td>全部品管資料；可放行、退回、認可坍度調整、指派、結案</td></tr>
     <tr><td>高層主管（廠長、總經理）</td><td>經營彙總、週報月報、重大異常、客訴總覽、品質趨勢</td><td>全部資料（唯讀）；接收重大異常通知與每週報告，不參與日常放行</td></tr>
    </tbody>
   </table>
@@ -515,23 +499,11 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>客戶名稱、車號、工地</td><td>自動帶入</td><td>工地可同時記錄 GPS 位置</td></tr>
    <tr><td>澆置位置</td><td>文字或常用選項</td><td>例如 B1 筏基、1F 柱、3F 樓板</td></tr>
    <tr><td>狀況類別</td><td>單選</td><td>新增欄位，決定主要處理人，也便於統計</td></tr>
+   <tr><td>現場實測坍度</td><td>數字</td><td>狀況類別為「坍度不符」時填寫，供提出坍度調整申請時帶入</td></tr>
    <tr><td>狀況簡述</td><td>文字</td><td>可用手機語音輸入</td></tr>
    <tr><td>照片</td><td>拍照，可多張</td><td>自動加上時間與地點浮水印</td></tr>
   </tbody>
  </table>
- <p>狀況類別選「坍度不符」時，表單會多出一區<b class="t">坍度調整紀錄</b>，記下由哪位拌合人員同意調整、怎麼調整、調整後的結果：</p>
- <table class="stack">
-  <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
-  <tbody>
-   <tr><td>調整方式</td><td>單選</td><td>現場添加強塑劑、回廠調整、未調整退回</td></tr>
-   <tr><td>拌合人員</td><td>下拉</td><td>同意或指示調整的拌合人員，名單由後台維護；送出後該拌合人員也會收到紀錄</td></tr>
-   <tr><td>調整前坍度</td><td>數字</td><td>自充填混凝土改為坍流度（mm）</td></tr>
-   <tr><td>藥劑添加量</td><td>數字（L）</td><td>現場添加強塑劑時填寫</td></tr>
-   <tr><td>調整後坍度</td><td>數字</td><td>依該車配比的設計坍度與允差自動判定</td></tr>
-   <tr><td>調整後狀態照片</td><td>拍照，可多張</td><td>拍攝調整後的坍度試驗或混凝土狀態</td></tr>
-  </tbody>
- </table>
- <div class="box-k"><p><strong class="k">調整後坍度與調整後狀態照片至少要填一項，否則無法送出。</strong>調整後坍度仍超出允差時，系統提醒司機不得澆置，並通知品管主管與調度。現場可添加的藥劑種類與上限，須由品管主管事先訂定。</p></div>
  <table class="stack">
   <thead><tr><th>狀況類別</th><th>主要處理人</th></tr></thead>
   <tbody>
@@ -547,13 +519,29 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
  <p>業務收到異常回報後，可按「轉成客訴」，出貨單、照片與描述會帶入新的客訴單。</p>
  <div class="shots">
   <figure><img src="%%s-site%%" alt="現場回報表單，出貨單號帶出客戶、車號、工地" width="540" height="990"><figcaption>圖 5-4　現場回報表單</figcaption></figure>
-  <figure><img src="%%s-adj%%" alt="選擇坍度不符後出現坍度調整紀錄，填入拌合人員與調整後坍度" width="540" height="990"><figcaption>圖 5-5　坍度調整紀錄</figcaption></figure>
-  <figure><img src="%%s-sitepush%%" alt="群組收到現場異常通知，附轉成客訴按鈕" width="540" height="990"><figcaption>圖 5-6　現場異常通知</figcaption></figure>
+  <figure><img src="%%s-sitepush%%" alt="群組收到現場異常通知，附轉成客訴按鈕" width="540" height="990"><figcaption>圖 5-5　現場異常通知</figcaption></figure>
  </div>
 
- <h3 id="s5-3">5.3　客訴處理</h3>
+ <h3 id="s5-3">5.3　坍度調整申請</h3>
+ <p>到場坍度不符需要調整時，<strong class="k">司機只回報，不自行調整</strong>。由業務或品管人員提出<b class="t">坍度調整申請</b>，經品管主管認可後，由拌合人員執行並登錄結果。申請可以從圖文選單的「坍度調整」開啟，業務也可以在群組的現場回報卡片上按「申請坍度調整」，出貨單與現場坍度會自動帶入。</p>
+ <table class="stack">
+  <thead><tr><th>階段</th><th>負責人</th><th>填寫或操作內容</th><th>送出後通知</th></tr></thead>
+  <tbody>
+   <tr><td>1. 申請</td><td>業務、品管人員</td><td>出貨單號（帶出車號、工地、配比與設計坍度）、現場實測坍度、建議調整方式、申請原因、照片</td><td>推播到「品管異常通知」群組</td></tr>
+   <tr><td>2. 認可</td><td>品管主管</td><td>在群組卡片上按「認可」或「駁回」，系統記錄決定者與時間</td><td>認可：通知拌合人員執行；駁回：通知申請人不得調整</td></tr>
+   <tr><td>3. 執行</td><td>拌合人員</td><td>調整方式（現場加強塑劑、回廠調整、未調整退回）、藥劑添加量、調整後坍度（自動判定）、調整後狀態照片</td><td>通知申請人、群組與司機</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k"><p><strong class="k">未經品管主管認可，不得調整。</strong>拌合人員登錄時，<strong class="k">調整後坍度與調整後狀態照片至少要填一項</strong>。調整後坍度仍超出允差時，系統通知司機不得澆置，並在群組提醒品管主管與調度。現場可添加的藥劑種類與上限，須由品管主管事先訂定。</p></div>
+ <div class="shots">
+  <figure><img src="%%s-adjreq%%" alt="坍度調整申請表單，填寫現場實測坍度與申請原因" width="540" height="1135"><figcaption>圖 5-6　坍度調整申請</figcaption></figure>
+  <figure><img src="%%s-adjok%%" alt="群組收到坍度調整申請，品管主管可按認可或駁回" width="540" height="1135"><figcaption>圖 5-7　品管主管認可</figcaption></figure>
+  <figure><img src="%%s-adjrun%%" alt="拌合人員登錄調整方式、藥劑量、調整後坍度與照片" width="540" height="1135"><figcaption>圖 5-8　拌合人員登錄執行結果</figcaption></figure>
+ </div>
+
+ <h3 id="s5-4">5.4　客訴處理</h3>
  <p>客訴單選擇出貨單號後，會帶出該車出廠時的檢測數據與照片，可先判斷問題較可能出在出廠品質或現場施工。</p>
- <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 5-7　客訴處理流程</figcaption></figure>
+ <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 5-9　客訴處理流程</figcaption></figure>
  <table class="stack">
   <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
   <tbody>
@@ -574,7 +562,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <li><strong class="k">紀錄不可刪除</strong>，登錄錯誤只能作廢並註明原因，以符合 ISO 9001 對品質紀錄的要求。</li>
  </ul>
  <div class="shots">
-  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 5-8　客訴處理表單</figcaption></figure>
+  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 5-10　客訴處理表單</figcaption></figure>
  </div>
 </section>
 
@@ -587,6 +575,9 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>出廠檢測不合格</td><td>「品管異常通知」群組（品管主管、調度、業務）</td><td>群組推播，附放行／退回</td><td>是</td></tr>
    <tr><td>放行／退回結果</td><td>送檢的品管人員</td><td>個別推播</td><td>是</td></tr>
    <tr><td>退回調整</td><td>拌合人員</td><td>個別推播，附「登錄調整」</td><td>是</td></tr>
+   <tr><td>坍度調整申請</td><td>「品管異常通知」群組，由品管主管認可</td><td>群組推播，附認可／駁回</td><td>是</td></tr>
+   <tr><td>坍度調整認可結果</td><td>認可時通知拌合人員；認可或駁回都通知申請人</td><td>個別推播，拌合人員的卡片附「登錄執行結果」</td><td>是</td></tr>
+   <tr><td>坍度調整執行結果</td><td>申請人、司機、群組</td><td>個別與群組推播；仍超出允差時通知司機不得澆置</td><td>是</td></tr>
    <tr><td>現場異常回報</td><td>「品管異常通知」群組；卡片標示主要處理人（見 5.2）</td><td>群組推播</td><td>是</td></tr>
    <tr><td>新客訴、指派</td><td>處理人、品管主管</td><td>個別推播</td><td>是</td></tr>
    <tr><td>客訴逾期</td><td>處理人、品管主管</td><td>每日提醒</td><td>是</td></tr>
@@ -627,16 +618,28 @@ CREATE TABLE site_report (           -- 現場回報
   ship_no       VARCHAR(20) NOT NULL, -- 出貨單號
   pour_location VARCHAR(40),          -- 澆置位置
   category      VARCHAR(10) NOT NULL, -- 狀況類別
+  field_slump   NUMERIC(5,1),         -- 現場實測坍度（坍度不符時填寫）
   description   TEXT,
-  adj_method    VARCHAR(20),          -- 坍度調整方式
-  adj_operator  VARCHAR(20),          -- 拌合人員
-  adj_before    NUMERIC(5,1),         -- 調整前坍度（cm）或坍流度（mm）
-  adj_dose_l    NUMERIC(4,1),         -- 藥劑添加量（L）
-  adj_after     NUMERIC(5,1),         -- 調整後坍度
-  adj_result    VARCHAR(6),           -- 合格 / 仍超出
   reporter      VARCHAR(20) NOT NULL,
-  created_at    TIMESTAMPTZ DEFAULT now(),
-  CHECK (category &lt;&gt; '坍度不符' OR adj_operator IS NOT NULL)
+  created_at    TIMESTAMPTZ DEFAULT now()
+);
+CREATE TABLE slump_adjust (          -- 坍度調整申請
+  id            BIGSERIAL PRIMARY KEY,
+  ship_no       VARCHAR(20) NOT NULL,
+  site_report_id BIGINT REFERENCES site_report(id),
+  applicant     VARCHAR(20) NOT NULL, -- 申請人（業務或品管人員）
+  field_slump   NUMERIC(5,1) NOT NULL,-- 現場實測坍度（cm）或坍流度（mm）
+  reason        TEXT NOT NULL,
+  status        VARCHAR(6) NOT NULL,  -- 待認可 / 已認可 / 駁回 / 已執行
+  approved_by   VARCHAR(20),          -- 品管主管
+  approved_at   TIMESTAMPTZ,
+  operator      VARCHAR(20),          -- 執行的拌合人員
+  method        VARCHAR(20),          -- 調整方式
+  dose_l        NUMERIC(4,1),         -- 藥劑添加量（L）
+  after_slump   NUMERIC(5,1),         -- 調整後坍度
+  result        VARCHAR(6),           -- 合格 / 仍超出
+  executed_at   TIMESTAMPTZ,
+  CHECK (status &lt;&gt; '已執行' OR approved_by IS NOT NULL)
 );
 CREATE TABLE complaint (...);        -- 客訴
 CREATE TABLE photo (record_type VARCHAR(10), record_id BIGINT, path TEXT);</code></pre></div>
@@ -891,7 +894,7 @@ function judgeSlump(design, actual) {
   <p>企劃書網址：<a href="https://cschangtw.github.io/Sin_Cheng/">https://cschangtw.github.io/Sin_Cheng/</a></p>
   <p>兩個網頁都放在 GitHub Pages（原始檔在 <a href="https://github.com/CSChangtw/Sin_Cheng">https://github.com/CSChangtw/Sin_Cheng</a>），也可下載 <code>index.html</code>、<code>demo.html</code> 後用瀏覽器直接開啟，不需網路。</p>
  </div>
- <p>示範頁左側的「示範腳本」共十個步驟，依序為：</p>
+ <p>示範頁左側的「示範腳本」共十三個步驟，依序為：</p>
  <ol class="plain">
   <li>品管：出廠檢測，實測坍度超出允差</li>
   <li>品管主管：在群組按「退回」</li>
@@ -899,7 +902,10 @@ function judgeSlump(design, actual) {
   <li>拌合人員：收到退回通知，登錄調整內容</li>
   <li>品管：調整後重新檢測，合格出車</li>
   <li>司機：回報工地要求加水（須附照片）</li>
-  <li>司機：回報坍度不符，記錄拌合人員與調整後坍度</li>
+  <li>司機：回報到場坍度不符</li>
+  <li>業務：提出坍度調整申請（品管人員也可申請）</li>
+  <li>品管主管：在群組認可坍度調整申請</li>
+  <li>拌合人員：執行調整，登錄調整後坍度與照片</li>
   <li>業務：把現場回報轉成客訴</li>
   <li>品管主管：指派處理人並結案</li>
   <li>高層主管：查看經營彙總與重大異常通知</li>
@@ -1001,23 +1007,16 @@ $('#st-type').innerHTML=stypes.map((t,i)=>`<input type="radio" name="sttype" id=
 const fillSite=()=>{const s=ships[$('#st-ship').value];$('#st-cust').value=s.c;$('#st-truck').value=s.t;$('#st-site').value=s.s};
 const stVal=()=>($('#st-type input:checked')||{}).value;
 $('#st-ship').addEventListener('change',fillSite);
-const evalAdj=()=>{const m=mixes[ships[$('#st-ship').value].m],sc=!!m.scc,d=sc?m.scc:m.ds,t=sc?75:tol(d),u=sc?'mm':'cm',nm=sc?'坍流度':'坍度';
- $('#aj-prel').textContent=`調整前${nm}（${u}）`;$('#aj-postl').textContent=`調整後${nm}（${u}）`;$('#h-adj').textContent=`設計 ${d} ${u}，允許 ${d-t}～${d+t} ${u}`;
- const v=parseFloat($('#aj-post').value);if(isNaN(v)){setChip($('#c-adj'),null,'—');return {nm,u,v:null,ok:null}}
- const ok=Math.abs(v-d)<=t;setChip($('#c-adj'),ok,ok?'合格':'仍超出');return {nm,u,v,ok}};
-$('#st-type').addEventListener('change',()=>{const h=$('#h-water');h.style.color='';h.textContent=stVal()=='要求加水'?'要求加水須拍照，並在簡述寫明要求人。':'';$('#st-adj').hidden=stVal()!='坍度不符';evalAdj()});
-$('#st-ship').addEventListener('change',evalAdj);$('#aj-post').addEventListener('input',evalAdj);
+$('#st-type').addEventListener('change',()=>{const h=$('#h-water');h.style.color='';h.textContent=stVal()=='要求加水'?'要求加水須拍照，並在簡述寫明要求人。':''});
 const nPick=k=>$(`[data-pick=${k}]`).querySelectorAll('img').length;
 $('#f-site').addEventListener('submit',e=>{
  e.preventDefault();const t=stVal(),h=$('#h-water');
  if(t=='要求加水'&&!nPick('site')){h.textContent='要求加水須附照片才能送出。';h.style.color='var(--ng)';return}
- const a=t=='坍度不符'?evalAdj():null;if(a&&a.v==null&&!nPick('adj')){h.textContent='坍度不符須填寫調整後數據，或附調整後狀態照片。';h.style.color='var(--ng)';return}
- const adjRows=a?`<dt>調整方式</dt><dd>${esc($('#aj-how').value)}</dd><dt>拌合人員</dt><dd>${esc($('#aj-who').value)}</dd><dt>調整前</dt><dd>${esc($('#aj-pre').value)} ${a.u}</dd><dt>藥劑</dt><dd>${esc($('#aj-dose').value)} L</dd>${a.v!=null?`<dt>調整後</dt><dd style="color:${a.ok?'inherit':'var(--ng)'}">${a.v} ${a.u}${a.ok?' ✓':' ✕'}</dd>`:''}<dt>調整後照片</dt><dd>${nPick('adj')} 張</dd>`:'';
  h.style.color='';const sh=$('#st-ship').value,s=ships[sh];sheets.site.classList.remove('on');
  say(chatA,'已送出現場回報 '+esc(sh),1);
  setTimeout(()=>{
   say(chatA,t=='正常'?'已收到，紀錄完成。':'已收到，已通知'+esc(stypes.find(x=>x[0]==t)[1])+'。');
-  if(t!='正常')pushCard(`<h4 class="o">現場回報 · ${esc(t)}</h4><dl><dt>客戶</dt><dd>${esc(s.c)}</dd><dt>工地</dt><dd>${esc(s.s)}</dd><dt>車號</dt><dd>${esc(s.t)}</dd><dt>位置</dt><dd>${esc($('#st-pos').value)}</dd><dt>狀況</dt><dd>${esc($('#st-desc').value)}</dd><dt>照片</dt><dd>${nPick('site')} 張</dd>${adjRows}</dl><div class="act"><button type="button">轉成客訴</button><button type="button" style="color:#555">已處理</button></div>`,
+  if(t!='正常')pushCard(`<h4 class="o">現場回報 · ${esc(t)}</h4><dl><dt>客戶</dt><dd>${esc(s.c)}</dd><dt>工地</dt><dd>${esc(s.s)}</dd><dt>車號</dt><dd>${esc(s.t)}</dd><dt>位置</dt><dd>${esc($('#st-pos').value)}</dd><dt>狀況</dt><dd>${esc($('#st-desc').value)}</dd><dt>照片</dt><dd>${nPick('site')} 張</dd></dl><div class="act"><button type="button">轉成客訴</button><button type="button" style="color:#555">已處理</button></div>`,
    (b,c)=>doneLine(c,b.textContent=='轉成客訴'?`已轉成客訴 C-20261220-002（${now()}）`:`調度 李明德 已處理（${now()}）`));
  },350);
 });

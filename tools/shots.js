@@ -15,11 +15,18 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'assets/shots');
  await p.fill('#qc-ms','24');await scrollForm('#f-qc',260);await snap(A,'s-qcng');
  await p.click('#f-qc .sub');await p.waitForTimeout(600);await snap(B,'s-push');
  await p.click('[data-open=site]');await scrollForm('#f-site',0);await snap(A,'s-site');
- await p.click('label[for=sty3]');await p.evaluate(()=>{const f=document.querySelector('#f-site');f.scrollTop=document.querySelector('#st-adj').offsetTop-f.offsetTop-60});await snap(A,'s-adj');
- await p.click('label[for=sty1]');
  await p.click('#f-site .sub');await p.waitForTimeout(600);await snap(B,'s-sitepush');
  await p.click('[data-open=cmp]');await p.selectOption('#cm-own','品管課 黃建宏');await p.selectOption('#cm-st','處理中');
  await p.fill('#cm-act','12/20 派員至工地勘查，裂縫寬度約 0.2 mm，已鑽心取樣送驗。');await scrollForm('#f-cmp',0);await snap(A,'s-cmp');
+ // 坍度調整流程（取自示範頁）
+ const d=await b.newPage({viewport:{width:1440,height:900},deviceScaleFactor:2});
+ await d.goto('file://'+path.join(root,'demo.html'));await d.addStyleTag({content:'#toast{display:none!important}'});await d.waitForTimeout(800);
+ const P=d.locator('.phone'),st=async i=>{await d.click(`[data-step="${i}"]`);await d.waitForTimeout(500)};
+ const ds=async n=>{await d.waitForTimeout(450);await P.screenshot({path:`${out}/${n}.png`})};
+ await st(6);await d.click('#sh-site [data-pick=site] .dm');await d.click('#f-site .sub');await d.waitForTimeout(400);
+ await st(7);await ds('s-adjreq');await d.click('#f-adj .sub');await d.waitForTimeout(400);
+ await st(8);await d.evaluate(()=>{const m=document.querySelector('#msgs');m.scrollTop=m.scrollHeight});await ds('s-adjok');await d.click('[data-act=a-ok]');await d.waitForTimeout(400);
+ await st(9);await d.click('[data-act=a-run]');await ds('s-adjrun');
  await b.close();
  execFileSync('python3',['-c',`
 import glob,os
