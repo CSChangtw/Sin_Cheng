@@ -1,5 +1,7 @@
 -- 示意資料（開發與教育訓練用）。人名、車號、客戶、工地皆為虛構，正式環境請勿匯入。
 BEGIN;
+-- 以台灣時間計算「今天」（Cloud SQL 預設為 UTC，凌晨 0～8 點會差一天）
+SET LOCAL TIME ZONE 'Asia/Taipei';
 INSERT INTO employee(emp_no, name, role, is_admin, phone) VALUES
   ('Q001', '陳志明', 'qc', false, NULL),
   ('Q002', '黃建宏', 'qc', false, NULL),

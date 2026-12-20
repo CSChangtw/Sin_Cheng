@@ -27,7 +27,7 @@ async function create(user, b) {
   const ship = await getShipment(b.ship_no);
   let siteReportId = null;
   if (b.site_report_id) {
-    const sr = await db.one('SELECT id, ship_no FROM site_report WHERE id = $1', [b.site_report_id]);
+    const sr = await db.one('SELECT id, ship_no FROM site_report WHERE id = $1 AND NOT voided', [b.site_report_id]);
     if (!sr || sr.ship_no !== ship.ship_no) throw httpError(400, '現場回報與出貨單號不符');
     siteReportId = sr.id;
   }
@@ -52,6 +52,7 @@ async function decide(user, id, value, rejectReason) {
   const rec = await db.tx(async (q) => {
     const before = (await q.query('SELECT * FROM slump_adjust WHERE id = $1 FOR UPDATE', [id])).rows[0];
     if (!before) throw httpError(404, '查無申請');
+    if (before.voided) throw httpError(409, '此申請已作廢');
     if (before.status !== '待認可') {
       throw httpError(409, `此申請已由 ${await empName(before.approved_by)} 處理（${before.status}）`);
     }
@@ -71,9 +72,10 @@ async function execute(user, id, b) {
   if (user.role !== 'mixer') throw httpError(403, '只有拌合人員可以登錄執行結果');
   if (!METHODS.includes(b.method)) throw httpError(400, '請選擇調整方式');
   const s = await settings.all();
-  const dose = num(b.dose_l);
+  // 藥劑添加量只在現場加強塑劑時記錄（改選其他方式時，表單上殘留的數字不存）
+  const dose = b.method === '現場加強塑劑' ? num(b.dose_l) : null;
   if (b.method === '現場加強塑劑') {
-    if (dose == null) throw httpError(400, '請填寫藥劑添加量');
+    if (dose == null || isNaN(dose) || dose <= 0) throw httpError(400, '請填寫藥劑添加量');
     if (dose > s.doseLimitL) {
       throw httpError(400, `藥劑添加量超過上限 ${s.doseLimitL} L，不得在現場調整，請改為回廠調整或退回`);
     }
@@ -85,6 +87,7 @@ async function execute(user, id, b) {
   const rec = await db.tx(async (q) => {
     const before = (await q.query('SELECT * FROM slump_adjust WHERE id = $1 FOR UPDATE', [id])).rows[0];
     if (!before) throw httpError(404, '查無申請');
+    if (before.voided) throw httpError(409, '此申請已作廢');
     if (before.status !== '已認可') throw httpError(409, `此申請目前為「${before.status}」，未經認可不得調整`);
     const r = (await q.query(
       `UPDATE slump_adjust SET status = '已執行', operator = $2, method = $3, dose_l = $4, after_slump = $5,

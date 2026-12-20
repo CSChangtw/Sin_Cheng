@@ -1,7 +1,7 @@
 // 彙總與統計
 const db = require('../db');
 const settings = require('../settings');
-const { ymd, shiftOf } = require('../util');
+const { ymd, hourOf, shiftOf } = require('../util');
 
 async function daily(date = ymd()) {
   const r = await db.one(`
@@ -75,7 +75,7 @@ async function stats({ from, to }) {
 
   const byHour = new Map();
   for (const r of rows) {
-    const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', hour12: false }).format(r.created_at));
+    const h = hourOf(r.created_at);
     const g = byHour.get(h) || { hour: h, n: 0, tempSum: 0, fail: 0 };
     g.n++; g.tempSum += r.temp_c; if (r.result !== '合格') g.fail++;
     byHour.set(h, g);

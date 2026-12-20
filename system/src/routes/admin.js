@@ -116,7 +116,14 @@ function fkMessage(detail) {
 async function upsertShipment(q, r, actor) {
   const missing = SHIP_COLS.slice(0, 6).filter(([k]) => !r[k]).map(([, h]) => h);
   if (missing.length) throw new Error(`缺少 ${missing.join('、')}`);
-  r.ship_date = String(r.ship_date).replace(/\//g, '-');
+  // 接受 2026-12-20、2026/12/20、2026/1/5；其他格式（如 12/20）回報中文錯誤，不讓資料庫訊息直接顯示
+  const dm = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(String(r.ship_date).trim());
+  const iso = dm && `${dm[1]}-${dm[2].padStart(2, '0')}-${dm[3].padStart(2, '0')}`;
+  if (!iso || isNaN(Date.parse(iso)) || new Date(iso).toISOString().slice(0, 10) !== iso) {
+    throw new Error(`日期「${r.ship_date}」格式不正確，請填 YYYY-MM-DD`);
+  }
+  r.ship_date = iso;
+  if (r.volume_m3 != null && r.volume_m3 !== '' && isNaN(Number(r.volume_m3))) throw new Error(`方量「${r.volume_m3}」不是數字`);
   await q.query(
     `INSERT INTO shipment(ship_no, ship_date, truck_no, mix_code, customer_code, site_code, volume_m3, created_by)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
