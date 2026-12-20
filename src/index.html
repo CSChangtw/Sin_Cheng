@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>新晟水泥品管 LINE 企劃書</title>
-<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
+<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估、預期效益，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
 <link rel="icon" type="image/png" href="%%fav%%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -182,7 +182,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 1.7 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 1.8 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -726,8 +726,46 @@ function judgeSlump(design, actual) {
  </table>
 </section>
 
+<section id="s-ben">
+ <h2>十一、預期效益</h2>
+ <p>效益分為可量化與不易量化兩類。<strong class="k">可量化的指標，建議在試辦前一個月先統計現況作為基準</strong>，上線 3 個月後再比較，以實際數字評估成效。</p>
+
+ <h3 id="s11-1">11.1　各面向的效益</h3>
+ <table class="stack">
+  <thead><tr><th>面向</th><th>效益</th></tr></thead>
+  <tbody>
+   <tr><td>品質管控</td><td>不合格車輛一定經主管決定才出車；坍度、溫度、氯離子由系統自動判定，減少人為判讀錯誤；每車都有照片佐證</td></tr>
+   <tr><td>作業效率</td><td>取消紙本登打與彙整；報表自動產生；查詢一車的紀錄只要輸入出貨單號，不必翻找紙本</td></tr>
+   <tr><td>異常反應</td><td>不合格與現場異常即時通知主管與調度；客訴有指定處理人，逾期自動提醒，不會漏辦</td></tr>
+   <tr><td>責任釐清</td><td>現場加水、等候過久都有照片與時間紀錄；第二階段起由車輛 GPS 提供客觀的到場、離場時間</td></tr>
+   <tr><td>管理決策</td><td>合格率、坍度偏差趨勢與客訴類別統計，可找出需要改善的配比、班別或工地；第三階段可計算品質成本</td></tr>
+   <tr><td>稽核與客戶信任</td><td>紀錄不可刪除、保留修改歷程，符合 ISO 9001 對品質紀錄的要求；業主或監造索取資料時，可快速提供附照片的品管紀錄</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s11-2">11.2　衡量指標</h3>
+ <table class="stack">
+  <thead><tr><th>指標</th><th>計算方式</th><th>現況</th><th>建議目標</th></tr></thead>
+  <tbody>
+   <tr><td>出廠檢測電子化比率</td><td>系統紀錄筆數 ÷ 出車數</td><td>試辦前統計</td><td>100%</td></tr>
+   <tr><td>不合格車輛經主管決定比率</td><td>有放行或退回紀錄的筆數 ÷ 不合格筆數</td><td>試辦前統計</td><td>100%</td></tr>
+   <tr><td>異常通知時間</td><td>從現場回報到主管收到通知</td><td>試辦前統計</td><td>5 分鐘內</td></tr>
+   <tr><td>客訴平均結案天數</td><td>結案日期 − 登錄日期</td><td>試辦前統計</td><td>較現況縮短 30%</td></tr>
+   <tr><td>客訴逾期件數</td><td>指派後 3 天未更新的件數</td><td>試辦前統計</td><td>每月 0 件</td></tr>
+   <tr><td>單車紀錄查詢時間</td><td>從接到詢問到找到紀錄與照片</td><td>試辦前統計</td><td>1 分鐘內</td></tr>
+   <tr><td>月報表製作工時</td><td>每月整理品管報表所需時間</td><td>試辦前統計</td><td>系統自動產生</td></tr>
+  </tbody>
+ </table>
+ <p style="font-size:14px;color:var(--mut)">建議目標為初步建議，可依試辦前統計的現況調整。</p>
+
+ <h3 id="s11-3">11.3　費用與效益比較</h3>
+ <p>第一階段每月經常費用約 2,000～3,600 元（見 8.3）。以人工整理時間試算：</p>
+ <div class="box-k"><p><strong class="k">試算（假設值）：</strong>若目前每筆出廠紀錄的登打與彙整約需 1 分鐘，每日 150 車、每月 26 個工作天，每月約需 65 小時。系統上線後這部分工作改由系統處理。實際工時請以試辦前的統計為準。</p></div>
+ <p>此外，強度或加水爭議若因紀錄不足而無法釐清責任，可能面臨折讓、試驗或敲除重做的費用，通常遠高於系統一年的經常費用。完整的出廠數據、現場照片與時間紀錄，是降低這類風險的主要依據。</p>
+</section>
+
 <section id="s9">
- <h2>十一、待決事項</h2>
+ <h2>十二、待決事項</h2>
  <table class="stack">
   <thead><tr><th>項目</th><th>說明</th><th>建議</th></tr></thead>
   <tbody>
