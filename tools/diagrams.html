@@ -34,6 +34,20 @@ body{margin:0;background:#fff;font:16px/1.5 "Noto Sans TC",sans-serif;color:#1b1
 .warn{grid-column:3/5;border:2px solid #e0461b;border-radius:10px;padding:8px 12px;color:#b8300d;background:#fff1ec}
 .back{grid-column:2/5;border:1.5px dashed #8a929b;border-radius:10px;padding:8px 12px;color:#444;margin-top:0}
 
+/* slump */
+.sl-top{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.sl-top .st{flex:0 0 330px}
+.dec{width:250px;height:96px;display:grid;place-items:center;background:#e8861e;color:#fff;font-weight:900;font-size:17px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);text-align:center;line-height:1.3}
+.brn{margin-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}.brn span{border-left:4px solid #24272b;padding:2px 10px}.brn .r{border-color:#e0461b;color:#b8300d}
+.dec small{display:block;font-weight:400;font-size:12px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;border:1.5px solid #c9cdd2;border-radius:14px;padding:14px;margin-top:12px}
+.lane.b{border-color:#e0461b;background:#fff8f5}
+.ln{font-weight:900;font-size:16px;line-height:1.35}.ln small{display:block;font-weight:400;font-size:12.5px;color:#555;margin-top:4px}
+.lane .st{font-size:16px;padding:12px 4px}
+.st.k{background:#fff1e6;border-color:#e8861e}
+.lane.b .st.e{background:#b8300d;border-color:#b8300d}
+.sub3{grid-column:2;display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;font-size:13px;margin-top:-4px}
+.sub3 .back{grid-column:3/6;padding:6px 10px;text-align:center}
 /* phase */
 .ph3{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
 .pc{border-radius:14px;padding:16px 16px 14px;border:2px solid #c9cdd2;background:#fff;display:flex;flex-direction:column;gap:8px}
@@ -97,6 +111,21 @@ body{margin:0;background:#fff;font:16px/1.5 "Noto Sans TC",sans-serif;color:#1b1
   <div class="warn">指派後 3 天未更新：每日早上提醒處理人與主管</div>
  </div>
  <div class="sub2"><div class="back">覆核未通過：退回「處理中」，並註明需補充的事項</div></div>
+</div>
+<div class="d" id="d-slump">
+ <div class="sl-top"><div class="st">現場坍度需要調整<small>坍度損失，或施工需要放大坍度</small></div><div class="fa">→</div><div class="dec"><div>誰提出要求？</div></div><div class="brn"><span>本公司人員判斷 → 坍度調整申請</span><span class="r">買方人員要求 → 客訴處理</span></div></div>
+ <div class="lane"><div class="ln">本公司人員判斷<small>司機回報後，由業務或品管人員確認</small></div><div class="fl">
+  <div class="st">1 申請<small>業務、品管人員<br>填目標坍度與原因</small></div><div class="fa">→</div>
+  <div class="st k">2 核准<small>品管主管<br>在群組認可或駁回</small></div><div class="fa">→</div>
+  <div class="st">3 執行<small>拌合人員<br>依目標坍度調整</small></div><div class="fa">→</div>
+  <div class="st e">4 登錄結果<small>調整後坍度、照片<br>通知申請人、群組、司機</small></div></div>
+  <div class="sub3"><div class="back">駁回：通知申請人，不得調整</div></div>
+ </div>
+ <div class="lane b"><div class="ln">買方要求<small>工程人員、工地主任、監造</small></div><div class="fl">
+  <div class="st">業務登錄客訴<small>類別：坍度調整要求</small></div><div class="fa">→</div>
+  <div class="st k">品管主管指派<small>依客訴處理流程（5.4）</small></div><div class="fa">→</div>
+  <div class="st e">依處理結果辦理<small>處理情形記錄於客訴單</small></div></div>
+ </div>
 </div>
 <div class="d" id="d-phase">
  <div class="ph3">

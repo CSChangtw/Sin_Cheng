@@ -189,7 +189,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 2.4 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 2.5 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -523,32 +523,45 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
  </div>
 
  <h3 id="s5-3">5.3　坍度調整申請</h3>
- <p>到場坍度不符需要調整時，<strong class="k">司機只回報，不自行調整</strong>。由業務或品管人員提出<b class="t">坍度調整申請</b>，經品管主管認可後，由拌合人員執行並登錄結果。申請可以從圖文選單的「坍度調整」開啟，業務也可以在群組的現場回報卡片上按「申請坍度調整」，出貨單與現場坍度會自動帶入。</p>
+ <p><b class="t">坍度調整</b>是因應運送、等候造成的<b class="t">坍度損失</b>，或施工需要放大坍度所採取的措施，<strong class="k">調整後的坍度不受出廠檢測允差的限制</strong>，以申請時填寫的目標坍度為準，系統只記錄結果，不做合格判定。</p>
+ <p>調整由本公司人員判斷提出：司機只回報現場坍度，不自行調整；由業務或品管人員提出申請，經品管主管核准後，由拌合人員執行並登錄結果。<strong class="k">若是買方工程人員、工地主任或監造要求調整，須走客訴處理管道</strong>，由業務登錄客訴（類別「坍度調整要求」），依 5.4 的流程處理。</p>
+ <figure class="diag"><img src="%%d-slump%%" alt="坍度調整流程圖：本公司人員判斷時，依申請、品管主管核准、拌合人員執行、登錄結果辦理，駁回則不得調整；買方工程人員、工地主任或監造要求時，由業務登錄客訴，依客訴流程處理" width="1000" height="432"><figcaption>圖 5-6　坍度調整流程</figcaption></figure>
  <table class="stack">
   <thead><tr><th>階段</th><th>負責人</th><th>填寫或操作內容</th><th>送出後通知</th></tr></thead>
   <tbody>
-   <tr><td>1. 申請</td><td>業務、品管人員</td><td>出貨單號（帶出車號、工地、配比與設計坍度）、現場實測坍度、建議調整方式、申請原因、照片</td><td>推播到「品管異常通知」群組</td></tr>
-   <tr><td>2. 認可</td><td>品管主管</td><td>在群組卡片上按「認可」或「駁回」，系統記錄決定者與時間</td><td>認可：通知拌合人員執行；駁回：通知申請人不得調整</td></tr>
-   <tr><td>3. 執行</td><td>拌合人員</td><td>調整方式（現場加強塑劑、回廠調整、未調整退回）、藥劑添加量、調整後坍度（自動判定）、調整後狀態照片</td><td>通知申請人、群組與司機</td></tr>
+   <tr><td>1. 申請</td><td>業務、品管人員</td><td>出貨單號（帶出車號、工地、配比與設計坍度）、現場實測坍度、要求來源、調整原因（坍度損失或放大坍度）、目標坍度、建議調整方式、說明、照片</td><td>推播到「品管異常通知」群組</td></tr>
+   <tr><td>2. 核准</td><td>品管主管</td><td>在群組卡片上按「認可」或「駁回」，系統記錄決定者與時間</td><td>認可：通知拌合人員執行；駁回：通知申請人不得調整</td></tr>
+   <tr><td>3. 執行</td><td>拌合人員</td><td>調整方式（現場加強塑劑、回廠調整、未調整退回）、藥劑添加量、調整後坍度、調整後狀態照片</td><td>通知申請人、群組與司機</td></tr>
   </tbody>
  </table>
- <div class="box-k"><p><strong class="k">未經品管主管認可，不得調整。</strong>拌合人員登錄時，<strong class="k">調整後坍度與調整後狀態照片至少要填一項</strong>。調整後坍度仍超出允差時，系統通知司機不得澆置，並在群組提醒品管主管與調度。現場可添加的藥劑種類與上限，須由品管主管事先訂定。</p></div>
+ <p>核准權限如下：</p>
+ <table class="stack">
+  <thead><tr><th>情況</th><th>提出</th><th>核准</th><th>執行</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td>坍度損失，回復到設計坍度</td><td>業務、品管人員</td><td>品管主管</td><td>拌合人員</td><td>目標坍度一般等於設計坍度</td></tr>
+   <tr><td>施工需要放大坍度</td><td>業務、品管人員</td><td>品管主管</td><td>拌合人員</td><td>目標坍度可高於設計坍度，不受出廠允差限制</td></tr>
+   <tr><td>品管主管不在</td><td>業務、品管人員</td><td>品管主管指定的代理人</td><td>拌合人員</td><td>代理人名單由廠長核定，系統依名單開放核准按鈕</td></tr>
+   <tr><td>藥劑添加量超過上限</td><td>—</td><td>不得在現場調整</td><td>—</td><td>上限由品管主管事先訂定；超過時改為回廠調整或退回</td></tr>
+   <tr><td>買方工程人員、工地主任、監造要求</td><td>業務登錄客訴</td><td>依客訴流程，由品管主管指派處理</td><td>依處理結果</td><td>不走坍度調整申請；申請表單選擇買方來源時，系統會改為開啟客訴登錄</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k"><p><strong class="k">未經品管主管（或代理人）核准，不得調整。</strong>拌合人員登錄時，<strong class="k">調整後坍度與調整後狀態照片至少要填一項</strong>。代理人名單與藥劑上限是本文件的建議做法，須由品管主管與廠長確認後設定。</p></div>
  <div class="shots">
-  <figure><img src="%%s-adjreq%%" alt="坍度調整申請表單，填寫現場實測坍度與申請原因" width="540" height="1135"><figcaption>圖 5-6　坍度調整申請</figcaption></figure>
-  <figure><img src="%%s-adjok%%" alt="群組收到坍度調整申請，品管主管可按認可或駁回" width="540" height="1135"><figcaption>圖 5-7　品管主管認可</figcaption></figure>
-  <figure><img src="%%s-adjrun%%" alt="拌合人員登錄調整方式、藥劑量、調整後坍度與照片" width="540" height="1135"><figcaption>圖 5-8　拌合人員登錄執行結果</figcaption></figure>
+  <figure><img src="%%s-adjreq%%" alt="坍度調整申請表單，填寫現場實測坍度與申請原因" width="540" height="1135"><figcaption>圖 5-7　坍度調整申請</figcaption></figure>
+  <figure><img src="%%s-adjok%%" alt="群組收到坍度調整申請，品管主管可按認可或駁回" width="540" height="1135"><figcaption>圖 5-8　品管主管核准</figcaption></figure>
+  <figure><img src="%%s-adjrun%%" alt="拌合人員登錄調整方式、藥劑量、調整後坍度與照片" width="540" height="1135"><figcaption>圖 5-9　拌合人員登錄執行結果</figcaption></figure>
  </div>
 
  <h3 id="s5-4">5.4　客訴處理</h3>
  <p>客訴單選擇出貨單號後，會帶出該車出廠時的檢測數據與照片，可先判斷問題較可能出在出廠品質或現場施工。</p>
- <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 5-9　客訴處理流程</figcaption></figure>
+ <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 5-10　客訴處理流程</figcaption></figure>
  <table class="stack">
   <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
   <tbody>
    <tr><td>客訴編號</td><td>自動</td><td>格式 C-年月日-流水號</td></tr>
    <tr><td>提訴人</td><td>文字</td><td>另加聯絡電話與所屬客戶</td></tr>
    <tr><td>關聯出貨單號</td><td>下拉，可多筆</td><td>新增欄位，帶出當時出廠紀錄</td></tr>
-   <tr><td>問題類別</td><td>下拉</td><td>新增欄位，供統計</td></tr>
+   <tr><td>問題類別</td><td>下拉</td><td>新增欄位，供統計；買方人員要求調整坍度時選「坍度調整要求」</td></tr>
    <tr><td>問題簡述</td><td>文字</td><td></td></tr>
    <tr><td>照片</td><td>拍照，可多張</td><td></td></tr>
    <tr><td>處理情形</td><td>文字，可多次補記</td><td>每次自動加上時間與補記人</td></tr>
@@ -562,7 +575,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <li><strong class="k">紀錄不可刪除</strong>，登錄錯誤只能作廢並註明原因，以符合 ISO 9001 對品質紀錄的要求。</li>
  </ul>
  <div class="shots">
-  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 5-10　客訴處理表單</figcaption></figure>
+  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 5-11　客訴處理表單</figcaption></figure>
  </div>
 </section>
 
@@ -577,7 +590,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>退回調整</td><td>拌合人員</td><td>個別推播，附「登錄調整」</td><td>是</td></tr>
    <tr><td>坍度調整申請</td><td>「品管異常通知」群組，由品管主管認可</td><td>群組推播，附認可／駁回</td><td>是</td></tr>
    <tr><td>坍度調整認可結果</td><td>認可時通知拌合人員；認可或駁回都通知申請人</td><td>個別推播，拌合人員的卡片附「登錄執行結果」</td><td>是</td></tr>
-   <tr><td>坍度調整執行結果</td><td>申請人、司機、群組</td><td>個別與群組推播；仍超出允差時通知司機不得澆置</td><td>是</td></tr>
+   <tr><td>坍度調整執行結果</td><td>申請人、司機、群組</td><td>個別與群組推播</td><td>是</td></tr>
    <tr><td>現場異常回報</td><td>「品管異常通知」群組；卡片標示主要處理人（見 5.2）</td><td>群組推播</td><td>是</td></tr>
    <tr><td>新客訴、指派</td><td>處理人、品管主管</td><td>個別推播</td><td>是</td></tr>
    <tr><td>客訴逾期</td><td>處理人、品管主管</td><td>每日提醒</td><td>是</td></tr>
@@ -629,15 +642,16 @@ CREATE TABLE slump_adjust (          -- 坍度調整申請
   site_report_id BIGINT REFERENCES site_report(id),
   applicant     VARCHAR(20) NOT NULL, -- 申請人（業務或品管人員）
   field_slump   NUMERIC(5,1) NOT NULL,-- 現場實測坍度（cm）或坍流度（mm）
-  reason        TEXT NOT NULL,
+  reason        VARCHAR(12) NOT NULL, -- 坍度損失 / 施工需要放大坍度
+  target_slump  NUMERIC(5,1) NOT NULL,-- 目標坍度，不受出廠允差限制
+  note          TEXT NOT NULL,
   status        VARCHAR(6) NOT NULL,  -- 待認可 / 已認可 / 駁回 / 已執行
-  approved_by   VARCHAR(20),          -- 品管主管
+  approved_by   VARCHAR(20),          -- 品管主管或代理人
   approved_at   TIMESTAMPTZ,
   operator      VARCHAR(20),          -- 執行的拌合人員
   method        VARCHAR(20),          -- 調整方式
   dose_l        NUMERIC(4,1),         -- 藥劑添加量（L）
   after_slump   NUMERIC(5,1),         -- 調整後坍度
-  result        VARCHAR(6),           -- 合格 / 仍超出
   executed_at   TIMESTAMPTZ,
   CHECK (status &lt;&gt; '已執行' OR approved_by IS NOT NULL)
 );
@@ -875,6 +889,7 @@ function judgeSlump(design, actual) {
   <thead><tr><th>項目</th><th>說明</th><th>建議</th></tr></thead>
   <tbody>
    <tr><td>官方帳號是否與客戶共用</td><td>客戶查詢或客訴與內部作業的權限需求不同</td><td>第一階段僅供內部使用，第二階段再評估推播到場時間給客戶</td></tr>
+   <tr><td>坍度調整的代理人與藥劑上限</td><td>品管主管不在時由誰核准；現場可添加的藥劑種類與上限</td><td>品管主管提出，廠長核定</td></tr>
    <tr><td>是否申請認證帳號</td><td>認證帳號可避免員工加到假冒帳號，需提交公司資料審核</td><td>建議申請，與試辦同時進行</td></tr>
    <tr><td>Google Cloud 帳務與管理人</td><td>建立 Google Cloud 帳單帳戶，決定付款方式與帳號管理人</td><td>由資訊或品管課指定兩位管理者，並設定每月預算警示</td></tr>
    <tr><td>判定標準是否依工地設定</td><td>各工程契約的坍度、溫度上限可能不同</td><td>如需要，開發量略增</td></tr>
