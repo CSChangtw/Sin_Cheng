@@ -1,0 +1,30 @@
+{
+  "name": "sincheng-qc-line",
+  "version": "1.0.0",
+  "description": "新晟水泥 品管 LINE 系統（第一階段）",
+  "main": "src/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "DEV_MODE=1 LINE_DRY_RUN=1 node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "db:init": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/schema.sql",
+    "db:seed-demo": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/seed-demo.sql",
+    "richmenu:images": "node scripts/build-richmenu-images.js",
+    "richmenu:setup": "node scripts/setup-richmenus.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@google-cloud/storage": "^9.1.0",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
