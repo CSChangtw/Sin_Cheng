@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>新晟水泥品管 LINE 企劃書</title>
-<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估、預期效益，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
+<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估、預期效益、風險評估與因應對策，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
 <link rel="icon" type="image/png" href="%%fav%%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -103,6 +103,13 @@ figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 .diag img{min-width:560px;width:100%}
 .box-k{border:1.5px solid var(--key);border-radius:8px;padding:12px 16px;margin:14px 0}
 .box-k p:last-child{margin:0}
+.rmx{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 6px;font-size:14px}
+.rmx .ax{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center}
+.rmx .c{border-radius:8px;padding:8px;min-height:84px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+.rmx .lo{background:var(--pan)}.rmx .md{background:light-dark(#fff3d6,#3a3020)}.rmx .hi{background:light-dark(#ffe1d6,#47261c)}
+.rmx span.r{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;line-height:1.4}
+@media(max-width:600px){.rmx{grid-template-columns:2.4em repeat(3,minmax(0,1fr));gap:4px}.rmx .c{padding:5px;min-height:64px;gap:4px}.rmx span.r{font-size:12px;padding:2px 5px}}
+.rmx .yl{writing-mode:vertical-rl;letter-spacing:.2em}
 .gantt{display:grid;gap:12px;margin-top:16px}
 .gr{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;align-items:center}
 .gt{position:relative;height:38px;background:var(--pan);border-radius:6px}
@@ -182,7 +189,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 1.8 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 1.9 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -764,8 +771,44 @@ function judgeSlump(design, actual) {
  <p>此外，強度或加水爭議若因紀錄不足而無法釐清責任，可能面臨折讓、試驗或敲除重做的費用，通常遠高於系統一年的經常費用。完整的出廠數據、現場照片與時間紀錄，是降低這類風險的主要依據。</p>
 </section>
 
+<section id="s-risk">
+ <h2>十二、風險評估與因應對策</h2>
+ <p>以下依「發生可能性」與「影響程度」評估本案的主要風險。<strong class="k">右上角（可能性高或影響大）的項目須在上線前先完成因應措施</strong>，其餘在試辦期間持續追蹤。</p>
+
+ <h3 id="s12-1">12.1　風險矩陣</h3>
+ <p style="font-size:14px;color:var(--mut);margin-bottom:0">縱軸為發生可能性（高、中、低），橫軸為影響程度。</p>
+ <div class="rmx"><div class="ax">高</div><div class="c md"></div><div class="c hi"><span class="r">R1 人員不願使用</span></div><div class="c hi"></div><div class="ax">中</div><div class="c lo"><span class="r">R5 推播費用增加</span><span class="r">R11 私人手機混用爭議</span></div><div class="c md"><span class="r">R2 工地訊號不佳</span><span class="r">R4 LINE 平台調整</span><span class="r">R7 管理人異動</span><span class="r">R9 外部系統介接困難</span><span class="r">R10 開發延誤</span></div><div class="c hi"></div><div class="ax">低</div><div class="c lo"></div><div class="c lo"></div><div class="c md"><span class="r">R3 系統或雲端中斷</span><span class="r">R6 資料外洩、個資</span><span class="r">R8 判定標準設錯</span></div><div class="ax"></div><div class="ax">影響低</div><div class="ax">影響中</div><div class="ax">影響高</div></div>
+ <p style="font-size:14px;color:var(--mut)">橙紅底：優先處理　黃底：須事前防範　灰底：持續追蹤</p>
+
+ <h3 id="s12-2">12.2　風險項目與因應對策</h3>
+ <table class="stack">
+  <thead><tr><th>編號</th><th>風險</th><th>可能性／影響</th><th>因應對策</th></tr></thead>
+  <tbody>
+   <tr><td>R1</td><td>現場人員不願使用或填寫不完整（如不熟悉手機操作的司機）</td><td>高／中</td><td>表單以下拉選擇與自動帶入為主，可用語音輸入；試辦先選意願高的班組；提供操作卡與現場教學；主管每週檢視填寫完成率</td></tr>
+   <tr><td>R2</td><td>工地或地下室訊號不佳，無法送出</td><td>中／中</td><td>表單內容暫存在手機，恢復連線後再送出；照片先壓縮再上傳；允許事後補登，系統記錄補登時間</td></tr>
+   <tr><td>R3</td><td>系統故障或雲端服務中斷</td><td>低／高</td><td>Cloud SQL 每日自動備份，必要時啟用高可用設定；設定監控與故障告警；<strong class="k">備妥紙本表單與緊急作業程序</strong>，不合格車輛改以電話請主管決定，事後補登</td></tr>
+   <tr><td>R4</td><td>LINE 調整價格、政策或服務暫停</td><td>中／中</td><td>資料存在本公司資料庫；表單是一般網頁，必要時可改用瀏覽器直接開啟；每年檢視方案費用</td></tr>
+   <tr><td>R5</td><td>推播量超出方案，費用增加</td><td>中／低</td><td>確認訊息使用不計費的回覆訊息；每月檢視使用則數；每日彙總可改為點選單查詢；Google Cloud 設定預算警示</td></tr>
+   <tr><td>R6</td><td>資料外洩或違反個資法</td><td>低／高</td><td>權限分級、綁定須後台核准、離職即解除；照片值區不公開，以限時網址開啟；全程 HTTPS、驗證 Webhook 簽章；保留操作紀錄；<strong class="k">事先告知員工蒐集個資的目的與範圍</strong></td></tr>
+   <tr><td>R7</td><td>帳號管理人離職或異動，無法管理帳號</td><td>中／中</td><td>LINE 官方帳號與 Google Cloud 各設至少兩位管理者，使用公司信箱註冊；建立交接清單</td></tr>
+   <tr><td>R8</td><td>判定標準設定錯誤，造成誤判合格或不合格</td><td>低／高</td><td><strong class="k">上線前由品管主管逐項確認標準</strong>；標準變更須主管核准並留紀錄；試辦期間與紙本判定比對</td></tr>
+   <tr><td>R9</td><td>第二、三階段的 GPS 或 ERP 介接困難</td><td>中／中</td><td>第一階段期間先洽詢介接方式與報價；第一階段已預留出貨單號與主檔代號，介接延後不影響現有功能</td></tr>
+   <tr><td>R10</td><td>開發延誤或委外品質不佳</td><td>中／中</td><td>分期驗收；以本企劃書與模擬示範頁作為需求依據；<strong class="k">原始碼、LINE 與 Google Cloud 帳號歸本公司所有</strong>；合約訂明維護與交接責任</td></tr>
+   <tr><td>R11</td><td>員工以私人手機處理公務的爭議（如下班時間收到通知）</td><td>中／低</td><td>訂定使用規範；非緊急通知只在上班時段推播；必要時提供公務手機或通訊補助</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s12-3">12.3　試辦期間的控管</h3>
+ <ol class="plain">
+  <li>試辦範圍：選定一個班別或一條生產線，為期 4 週。</li>
+  <li>前 2 週紙本與系統並行，比對兩邊的紀錄與判定結果是否一致。</li>
+  <li>每週召開一次檢討會，記錄問題並調整表單與流程。</li>
+  <li>正式上線條件：出廠檢測電子化比率達 95% 以上、試辦期間無重大故障、判定結果與紙本一致。<strong class="k">未達條件則延長試辦，不直接全面上線。</strong></li>
+ </ol>
+</section>
+
 <section id="s9">
- <h2>十二、待決事項</h2>
+ <h2>十三、待決事項</h2>
  <table class="stack">
   <thead><tr><th>項目</th><th>說明</th><th>建議</th></tr></thead>
   <tbody>
