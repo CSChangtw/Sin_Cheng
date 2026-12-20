@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>新晟水泥品管 LINE 企劃書</title>
-<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與執行時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
+<meta name="claude:search" content="新晟水泥預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
 <link rel="icon" type="image/png" href="%%fav%%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -183,7 +183,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 
 <header class="top">
  <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>企劃書</span></a>
- <span class="ver">第 1.3 版　2026 年 12 月 20 日</span>
+ <span class="ver">第 1.4 版　2026 年 12 月 20 日</span>
 </header>
 
 <div class="cover" id="top">
@@ -198,6 +198,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
     <tr><th>適用範圍</th><td>廠內品管、調度、司機、業務、主管</td></tr>
     <tr><th>發展階段</th><td>一、品管 LINE　二、訂單、調度與車輛 GPS　三、公司 ERP</td></tr>
     <tr><th>第一階段期程</th><td>約 10 週</td></tr>
+    <tr><th>每月經常費用</th><td>約 2,000～3,600 元（估，第一階段）</td></tr>
    </table>
   </div>
   <div>
@@ -331,11 +332,89 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   </tbody>
  </table>
  <p>車號、配比、客戶、工地一律從主檔下拉選擇，或由出貨單號自動帶入，不讓使用者自行輸入，以免同一工地出現多種寫法，影響統計。</p>
- <p>第一階段的出貨單與主檔由後台匯入及維護；第二階段串接訂單、調度與車輛 GPS，第三階段串接公司 ERP，詳見「八、分階段發展計畫」。</p>
+ <p>第一階段的出貨單與主檔由後台匯入及維護；第二階段串接訂單、調度與車輛 GPS，第三階段串接公司 ERP，詳見「十、分階段發展計畫」。</p>
+</section>
+
+<section id="s-line">
+ <h2>三、LINE 官方帳號：優點、申設手續與費用</h2>
+
+ <h3 id="s3-1">3.1　選用 LINE 官方帳號的優點</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>方式</th><th>優點</th><th>缺點</th></tr></thead>
+  <tbody>
+   <tr><td>紙本紀錄</td><td>不需任何設備</td><td>查詢、統計靠人工；照片與紀錄分開保存；異常無法即時通知</td></tr>
+   <tr><td>一般 LINE 群組</td><td>大家已在使用</td><td>照片與訊息散落在聊天中，無法查詢統計；人員離職後資料仍在其手機上</td></tr>
+   <tr><td>自行開發手機 App</td><td>功能不受限制</td><td>開發與維護成本高；須上架審核；員工須另外安裝並記帳號密碼</td></tr>
+   <tr><td><b>LINE 官方帳號＋LIFF（本案）</b></td><td>不需安裝 App；資料存入本公司資料庫；即時通知</td><td>依賴 LINE 平台；主動推播須付費</td></tr>
+  </tbody>
+ </table></div>
+ <ol class="plain">
+  <li><b>不必安裝 App。</b>表單是在 LINE 內開啟的網頁，不需上架審核，修改後立即生效。</li>
+  <li><b>身分由 LINE 帳號識別。</b>員工不用另記帳號密碼；綁定後依身分顯示不同選單與權限。</li>
+  <li><b>通知即時送到手機。</b>主管可直接在通知卡片上按放行或退回，不必回到電腦前。</li>
+  <li><b>起步成本低。</b>帳號免費開設；第一階段每月訊息費約新台幣 1,000 元（中用量，未稅）。</li>
+  <li><b>資料歸公司所有。</b>與一般 LINE 群組不同，紀錄存在本公司資料庫，可查詢、統計、稽核；員工離職時解除綁定即無法再存取。</li>
+  <li><b>可延伸給客戶使用。</b>日後可評估讓客戶查詢出廠紀錄、接收到場時間或線上提出客訴。</li>
+ </ol>
+ <div class="box-k">
+  <p><strong class="k">限制與因應：</strong></p>
+  <ul class="plain">
+   <li>LINE 可能調整價格或政策（例如 2026 年 11 月的方案調價）。本案資料存在自有資料庫，必要時可改用其他介面，資料不受影響。</li>
+   <li>員工以私人 LINE 帳號使用。須訂定使用規範：工作資料只在表單中填寫、離職當天解除綁定。</li>
+   <li>主動推播要計費。表單送出後的確認訊息改用不計費的回覆訊息（做法見 3.3）。</li>
+  </ul>
+ </div>
+
+ <h3 id="s3-2">3.2　申設手續</h3>
+ <table class="stack">
+  <thead><tr><th>步驟</th><th>作業內容</th><th>負責</th><th>所需時間</th></tr></thead>
+  <tbody>
+   <tr><td>1. 準備資料</td><td>公司登記資料（統一編號、登記證明）、管理者的 LINE 帳號、公司電子郵件</td><td>行政</td><td>1 天</td></tr>
+   <tr><td>2. 建立官方帳號</td><td>以 <b class="t">LINE Business ID</b> 登入 <b class="t">LINE Official Account Manager</b>，建立「新晟水泥 品管系統」，上傳大頭貼</td><td>品管課</td><td>當天</td></tr>
+   <tr><td>3. 申請認證帳號（建議）</td><td>在管理後台提交公司資料，審核通過後帳號名稱旁顯示藍色盾牌，員工可辨識不是假冒帳號</td><td>行政</td><td>依 LINE 審核，約數個工作天以上</td></tr>
+   <tr><td>4. 啟用 Messaging API</td><td>管理後台「設定 → Messaging API」啟用並建立 <b class="t">Provider</b>；在 <b class="t">LINE Developers</b> 主控台取得 <code>Channel secret</code> 與 <code>Channel access token</code></td><td>開發人員</td><td>當天</td></tr>
+   <tr><td>5. 建立 LIFF</td><td>在同一個 Provider 下建立 <b class="t">LINE Login</b> 頻道，新增 LIFF 應用程式並設定表單網址</td><td>開發人員</td><td>當天</td></tr>
+   <tr><td>6. 設定 Webhook</td><td>填入伺服器的 HTTPS 網址並啟用；關閉管理後台的「自動回應訊息」，以免與系統回覆衝突</td><td>開發人員</td><td>當天</td></tr>
+   <tr><td>7. 建立圖文選單</td><td>以 API 建立四種身分的圖文選單，並依綁定身分指派給員工</td><td>開發人員</td><td>1～2 天</td></tr>
+   <tr><td>8. 選擇方案與付款</td><td>試辦期用輕用量；正式上線改中用量，於管理後台以信用卡付款</td><td>行政</td><td>當天</td></tr>
+   <tr><td>9. 員工加入與綁定</td><td>張貼 QR Code，員工加入好友後輸入員工編號，由後台核准</td><td>各單位</td><td>試辦約 1 週</td></tr>
+  </tbody>
+ </table>
+ <div class="box-k">
+  <p><strong class="k">Messaging API 頻道與 LIFF 必須建在同一個 Provider 下。</strong>同一位員工在不同 Provider 下的使用者代碼（userId）不同，系統會無法對應身分。</p>
+  <p><strong class="k">管理後台至少設定兩位管理者</strong>，避免人員異動後無人能管理帳號。</p>
+ </div>
+
+ <h3 id="s3-3">3.3　費用</h3>
+ <p>官方帳號開設與認證申請都不收費，費用來自每月方案。2026 年 11 月 1 日起的方案如下（未稅）：</p>
+ <table class="stack">
+  <thead><tr><th>方案</th><th>月費</th><th>每月內含則數</th><th>超量加購</th></tr></thead>
+  <tbody>
+   <tr><td>輕用量</td><td>0 元</td><td>200 則</td><td>不可加購</td></tr>
+   <tr><td>中用量</td><td>1,000 元（含稅 1,050 元）</td><td>3,000 則</td><td>不可加購</td></tr>
+   <tr><td>高用量</td><td>1,400 元（含稅 1,470 元）</td><td>6,000 則</td><td>每則 0.2 元（第 50,001 則起 0.15 元）</td></tr>
+  </tbody>
+ </table>
+ <p><strong class="k">網路上的價格資料說法不一，簽約前請以 LINE 官方帳號管理後台顯示的價格為準</strong>（<a href="https://tw.linebiz.com/">https://tw.linebiz.com/</a>）。</p>
+ <p>則數計算方式：<b class="t">回覆訊息</b>不計費；<b class="t">推播訊息</b>每送給一位使用者計 1 則，送到群組時依群組人數計算。第一階段的推播量估算如下（每日出車 150 車、每月 26 個工作天）：</p>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>估算方式</th><th>每月則數</th></tr></thead>
+  <tbody>
+   <tr><td>出廠不合格通知</td><td>每日約 3 次 × 群組 5 人</td><td>約 390</td></tr>
+   <tr><td>放行／退回結果通知品管人員</td><td>每日約 3 則</td><td>約 80</td></tr>
+   <tr><td>現場異常通知</td><td>每日約 5 次 × 群組 5 人</td><td>約 650</td></tr>
+   <tr><td>客訴通知與逾期提醒</td><td>每月約 100 則</td><td>約 100</td></tr>
+   <tr><td>每日品管彙總</td><td>5 位主管 × 26 天</td><td>約 130</td></tr>
+   <tr><td>表單送出確認</td><td>改用回覆訊息</td><td>0</td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 1,350</b></td></tr>
+  </tbody>
+ </table>
+ <p>合計超過輕用量的 200 則，<strong class="k">正式上線建議採用中用量，每月約 1,050 元（含稅），一年約 12,600 元。</strong>若異常次數明顯增加，再改為高用量。</p>
+ <p>表單送出確認不計費的做法：表單送出時以 <code>liff.sendMessages()</code> 由使用者端送出一則文字（例如「已送出出廠檢測 S-1220-0158」），系統收到後用回覆訊息回應判定結果。若改用推播，每月會多出約 3,900～7,800 則，必須改用高用量並加購。</p>
 </section>
 
 <section id="s3">
- <h2>三、使用者與權限</h2>
+ <h2>四、使用者與權限</h2>
  <p>員工第一次加入官方帳號時，須輸入員工編號，經後台核准後才完成綁定。<strong class="k">未綁定的帳號看不到任何功能。</strong></p>
  <div class="g">
   <table class="stack">
@@ -349,14 +428,14 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   </table>
  </div>
  <div class="shots">
-  <figure><img src="%%s-menu%%" alt="品管人員的官方帳號畫面，下方為六格圖文選單" width="540" height="990"><figcaption>圖 3-1　品管人員的圖文選單</figcaption></figure>
+  <figure><img src="%%s-menu%%" alt="品管人員的官方帳號畫面，下方為六格圖文選單" width="540" height="990"><figcaption>圖 4-1　品管人員的圖文選單</figcaption></figure>
  </div>
 </section>
 
 <section id="s4">
- <h2>四、功能規劃</h2>
+ <h2>五、功能規劃</h2>
 
- <h3 id="s4-1">4.1　出廠檢測</h3>
+ <h3 id="s5-1">5.1　出廠檢測</h3>
  <p>品管人員於試驗區以手機填寫。選擇配比後系統自動帶出設計<b class="t">坍度</b>，輸入實測值後立即顯示判定結果。</p>
  <table class="stack">
   <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
@@ -394,12 +473,12 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <li>退回的車輛調整後重新檢測，新紀錄會連結到原紀錄。</li>
  </ol>
  <div class="shots">
-  <figure><img src="%%s-qc%%" alt="出廠檢測表單，數值均在範圍內，顯示合格" width="540" height="990"><figcaption>圖 4-1　出廠檢測表單（合格）</figcaption></figure>
-  <figure><img src="%%s-qcng%%" alt="出廠檢測表單，實測坍度超出範圍，顯示不合格" width="540" height="990"><figcaption>圖 4-2　實測坍度超出允差</figcaption></figure>
-  <figure><img src="%%s-push%%" alt="主管群組收到不合格通知卡片，附放行與退回按鈕" width="540" height="990"><figcaption>圖 4-3　主管收到的不合格通知</figcaption></figure>
+  <figure><img src="%%s-qc%%" alt="出廠檢測表單，數值均在範圍內，顯示合格" width="540" height="990"><figcaption>圖 5-1　出廠檢測表單（合格）</figcaption></figure>
+  <figure><img src="%%s-qcng%%" alt="出廠檢測表單，實測坍度超出範圍，顯示不合格" width="540" height="990"><figcaption>圖 5-2　實測坍度超出允差</figcaption></figure>
+  <figure><img src="%%s-push%%" alt="主管群組收到不合格通知卡片，附放行與退回按鈕" width="540" height="990"><figcaption>圖 5-3　主管收到的不合格通知</figcaption></figure>
  </div>
 
- <h3 id="s4-2">4.2　現場回報</h3>
+ <h3 id="s5-2">5.2　現場回報</h3>
  <p>司機或現場人員選擇出貨單號後，客戶、車號、工地自動帶入，只需填寫澆置位置、選擇狀況類別並拍照。</p>
  <table class="stack">
   <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
@@ -427,13 +506,13 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
  <div class="box-k"><p><strong class="k">現場要求加水時必須拍照，並在簡述中寫明要求人，否則無法送出。</strong>日後若有強度爭議，這筆紀錄是判斷責任的主要依據。</p></div>
  <p>業務收到異常回報後，可按「轉成客訴」，出貨單、照片與描述會帶入新的客訴單。</p>
  <div class="shots">
-  <figure><img src="%%s-site%%" alt="現場回報表單，出貨單號帶出客戶、車號、工地" width="540" height="990"><figcaption>圖 4-4　現場回報表單</figcaption></figure>
-  <figure><img src="%%s-sitepush%%" alt="群組收到現場異常通知，附轉成客訴按鈕" width="540" height="990"><figcaption>圖 4-5　現場異常通知</figcaption></figure>
+  <figure><img src="%%s-site%%" alt="現場回報表單，出貨單號帶出客戶、車號、工地" width="540" height="990"><figcaption>圖 5-4　現場回報表單</figcaption></figure>
+  <figure><img src="%%s-sitepush%%" alt="群組收到現場異常通知，附轉成客訴按鈕" width="540" height="990"><figcaption>圖 5-5　現場異常通知</figcaption></figure>
  </div>
 
- <h3 id="s4-3">4.3　客訴處理</h3>
+ <h3 id="s5-3">5.3　客訴處理</h3>
  <p>客訴單選擇出貨單號後，會帶出該車出廠時的檢測數據與照片，可先判斷問題較可能出在出廠品質或現場施工。</p>
- <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 4-6　客訴處理流程</figcaption></figure>
+ <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="242"><figcaption>圖 5-6　客訴處理流程</figcaption></figure>
  <table class="stack">
   <thead><tr><th>欄位</th><th>輸入方式</th><th>說明</th></tr></thead>
   <tbody>
@@ -454,12 +533,12 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
   <li><strong class="k">紀錄不可刪除</strong>，登錄錯誤只能作廢並註明原因，以符合 ISO 9001 對品質紀錄的要求。</li>
  </ul>
  <div class="shots">
-  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 4-7　客訴處理表單</figcaption></figure>
+  <figure><img src="%%s-cmp%%" alt="客訴處理表單，上方顯示處理階段" width="540" height="990"><figcaption>圖 5-7　客訴處理表單</figcaption></figure>
  </div>
 </section>
 
 <section id="s5">
- <h2>五、通知機制與訊息費用</h2>
+ <h2>六、通知機制</h2>
  <p>LINE 官方帳號的<b class="t">回覆訊息</b>（使用者操作後系統的回應）不計費；系統主動發出的<b class="t">推播訊息</b>計入方案的訊息量。因此只有需要有人處理的事件才主動推播，一般查詢由使用者點選單後再回覆。</p>
  <table class="stack">
   <thead><tr><th>事件</th><th>通知對象</th><th>方式</th><th>計入推播量</th></tr></thead>
@@ -469,15 +548,15 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
    <tr><td>新客訴、指派</td><td>處理人、主管</td><td>個別推播</td><td>是</td></tr>
    <tr><td>客訴逾期</td><td>處理人、主管</td><td>每日提醒</td><td>是</td></tr>
    <tr><td>每日品管彙總</td><td>主管</td><td>17:00 推播，或改為點選單查詢</td><td>推播時計入</td></tr>
-   <tr><td>表單送出確認</td><td>填寫者</td><td>回覆訊息</td><td>否</td></tr>
+   <tr><td>表單送出確認</td><td>填寫者</td><td>回覆訊息（以 <code>liff.sendMessages()</code> 觸發）</td><td>否</td></tr>
   </tbody>
  </table>
- <p><strong class="k">各方案的免費則數與價格以 LINE 官方公告為準</strong>，請參考 <a href="https://tw.linebiz.com/">https://tw.linebiz.com/</a>。建議以試辦期間的實際推播量決定方案。</p>
+ <p>方案選擇與推播量估算見「三、LINE 官方帳號：優點、申設手續與費用」的 3.3 節。</p>
 </section>
 
 <section id="s6">
- <h2>六、資料串接與技術規格</h2>
- <figure class="diag"><img src="%%d-link%%" alt="資料串接圖：車輛、配比、客戶工地主檔與出廠檢測、現場回報、客訴單三種紀錄，都以出貨單號串接" width="1000" height="336"><figcaption>圖 6-1　以出貨單號串接主檔與作業紀錄</figcaption></figure>
+ <h2>七、資料串接與技術規格</h2>
+ <figure class="diag"><img src="%%d-link%%" alt="資料串接圖：車輛、配比、客戶工地主檔與出廠檢測、現場回報、客訴單三種紀錄，都以出貨單號串接" width="1000" height="336"><figcaption>圖 7-1　以出貨單號串接主檔與作業紀錄</figcaption></figure>
  <p>主要資料表如下。照片另存於儲存空間，資料表只記錄檔案路徑。</p>
  <div class="codebox"><div class="codehd"><span>資料表結構（SQL）</span><button type="button" data-copy="sql">複製</button></div>
 <pre><code id="sql">CREATE TABLE qc_inspection (       -- 出廠檢測
@@ -519,8 +598,74 @@ function judgeSlump(design, actual) {
  </ul>
 </section>
 
+<section id="s-db">
+ <h2>八、資料庫設置方案評估</h2>
+ <p>系統需要的資料庫條件：關聯式資料（以出貨單號串接、產出報表）、照片儲存、提供 HTTPS 網址給 LINE Webhook、每日備份，並能在第二、三階段串接 GPS 與 ERP。</p>
+ <p>資料量估算：出廠檢測每年約 4 萬筆，文字資料每年不到 1 GB；照片每車 2～3 張，壓縮後每張約 300 KB，<b>每年約 40～50 GB</b>。資料量不大，主要考量是維護負擔與資安。</p>
+
+ <h3 id="s8-1">8.1　方案比較</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>方案</th><th>說明</th><th>初期費用</th><th>每月費用（估）</th></tr></thead>
+  <tbody>
+   <tr><td>A. 廠內自建伺服器</td><td>購置伺服器，資料庫與網站放在廠內</td><td>硬體約 8～15 萬元（含 UPS、備份硬碟）</td><td>電費、固定 IP、維護人力</td></tr>
+   <tr><td>B. 雲端虛擬主機</td><td>租用雲端主機，自行安裝資料庫與網站</td><td>無</td><td>約 500～1,500 元</td></tr>
+   <tr><td><b>C. 雲端託管資料庫（建議）</b></td><td>雲端業者代管的 <b class="t">PostgreSQL</b>，照片放<b class="t">物件儲存</b>，後端程式放<b class="t">無伺服器</b>執行環境</td><td>無</td><td>約 1,000～2,500 元</td></tr>
+   <tr><td>D. 後端即服務平台</td><td>如 Supabase、Firebase，內建資料庫、登入、檔案儲存</td><td>無</td><td>免費～約 800 元起</td></tr>
+   <tr><td>E. 試算表</td><td>以 Google 試算表等存放資料</td><td>無</td><td>免費</td></tr>
+  </tbody>
+ </table></div>
+ <div class="scroll"><table>
+  <thead><tr><th>評估項目</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+  <tbody>
+   <tr><td>初期成本</td><td>✕</td><td>◎</td><td>◎</td><td>◎</td><td>◎</td></tr>
+   <tr><td>每月成本</td><td>○</td><td>◎</td><td>○</td><td>◎</td><td>◎</td></tr>
+   <tr><td>維護負擔（更新、備份、故障）</td><td>✕</td><td>△</td><td>◎</td><td>◎</td><td>○</td></tr>
+   <tr><td>資安（對外開放的風險）</td><td>✕</td><td>△</td><td>◎</td><td>○</td><td>△</td></tr>
+   <tr><td>資料可存放在台灣</td><td>◎</td><td>◎</td><td>◎</td><td>✕</td><td>✕</td></tr>
+   <tr><td>報表統計與 ERP 串接</td><td>◎</td><td>◎</td><td>◎</td><td>△</td><td>✕</td></tr>
+   <tr><td>擴充至第二、三階段</td><td>△</td><td>○</td><td>◎</td><td>△</td><td>✕</td></tr>
+  </tbody>
+ </table></div>
+ <p style="font-size:14px;color:var(--mut)">◎ 佳　○ 可　△ 需另外處理　✕ 不適合</p>
+ <ul class="plain">
+  <li><b>A 廠內自建</b>：資料留在廠內、與廠內 ERP 連線容易；但必須開放對外連線給 LINE 伺服器，<strong class="k">資安風險最高</strong>，備份、系統更新、硬體故障都要自行處理。</li>
+  <li><b>B 雲端虛擬主機</b>：費用低，但系統更新、備份與資安設定仍要有人負責。</li>
+  <li><b>C 雲端託管資料庫</b>：備份、更新由業者處理，可選台灣機房，用量小時費用低，日後擴充只需調整規格。缺點是依賴雲端業者，須有人管理雲端帳號與權限。</li>
+  <li><b>D 後端即服務</b>：開發最快，但機房多在國外；Firebase 屬非關聯式資料庫，不利報表與 ERP 串接。</li>
+  <li><b>E 試算表</b>：可快速試作畫面與流程，但資料量、權限、修改歷程都不足，<strong class="k">不適合正式使用</strong>。</li>
+ </ul>
+
+ <h3 id="s8-2">8.2　建議配置（方案 C）</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>規格</th><th>每月費用（估）</th></tr></thead>
+  <tbody>
+   <tr><td>資料庫</td><td>託管 PostgreSQL，1 vCPU、約 4 GB 記憶體，台灣機房，每日自動備份保留 7～30 天</td><td>約 1,600 元（試辦期可用共用核心規格，約 300～900 元）</td></tr>
+   <tr><td>照片儲存</td><td>物件儲存標準級，第一年累計約 40～50 GB</td><td>50 元以下</td></tr>
+   <tr><td>後端程式</td><td>無伺服器容器，依用量計費，本案用量大多在免費額度內</td><td>0～300 元</td></tr>
+   <tr><td>網域與憑證</td><td>使用公司網域的子網域，搭配免費 SSL 憑證</td><td>網域既有則免費</td></tr>
+   <tr><td><b>合計</b></td><td></td><td><b>約 1,000～2,500 元</b></td></tr>
+  </tbody>
+ </table>
+ <p>以 Google Cloud 為例，其台灣（彰化）機房可提供上述服務，其他雲端業者可比照評估。以上依 1 美元約 32 元估算，<strong class="k">實際費用請以業者的計價工具試算</strong>：<a href="https://cloud.google.com/sql/pricing?hl=zh-tw">https://cloud.google.com/sql/pricing?hl=zh-tw</a>、<a href="https://cloud.google.com/products/calculator">https://cloud.google.com/products/calculator</a>。</p>
+ <ul class="plain">
+  <li>第三階段若 ERP 在廠內，可透過 VPN 或廠內的同步程式定時交換資料，ERP 不必直接對外開放。</li>
+  <li>員工姓名、LINE 使用者代碼屬個人資料，須依個資法管理：權限分級、保留操作紀錄、離職即停用。</li>
+ </ul>
+
+ <h3 id="s8-3">8.3　第一階段每月經常費用</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>每月費用（估，含稅）</th></tr></thead>
+  <tbody>
+   <tr><td>LINE 官方帳號（中用量）</td><td>1,050 元</td></tr>
+   <tr><td>雲端資料庫、照片儲存、後端程式</td><td>1,000～2,500 元</td></tr>
+   <tr><td><b>合計</b></td><td><b>約 2,000～3,600 元，一年約 2.4～4.3 萬元</b></td></tr>
+  </tbody>
+ </table>
+ <p>系統開發費用依開發方式（委外或自行開發）另行估價，不含在上表內。</p>
+</section>
+
 <section id="s7">
- <h2>七、後台與報表</h2>
+ <h2>九、後台與報表</h2>
  <table class="stack">
   <thead><tr><th>功能</th><th>內容</th></tr></thead>
   <tbody>
@@ -533,9 +678,9 @@ function judgeSlump(design, actual) {
 </section>
 
 <section id="s8">
- <h2>八、分階段發展計畫</h2>
+ <h2>十、分階段發展計畫</h2>
  <p>本案分三個階段發展。第一階段只動品管作業，不需更改現有的訂單、調度與會計流程，可以最快上線；第二、三階段再逐步把資料來源改為系統自動串接。</p>
- <figure class="diag"><img src="%%d-phase%%" alt="三階段發展藍圖：第一階段品管 LINE，第二階段連結訂單、調度與車輛 GPS，第三階段連結公司 ERP" width="1000" height="246"><figcaption>圖 8-1　三階段發展藍圖</figcaption></figure>
+ <figure class="diag"><img src="%%d-phase%%" alt="三階段發展藍圖：第一階段品管 LINE，第二階段連結訂單、調度與車輛 GPS，第三階段連結公司 ERP" width="1000" height="246"><figcaption>圖 10-1　三階段發展藍圖</figcaption></figure>
  <div class="gantt">
   <div class="gr"><b>第一階段</b><div class="gt"><div class="gb o" style="left:0;width:27.8%">第 0～10 週</div></div></div>
   <div class="gr"><b>第二階段</b><div class="gt"><div class="gb" style="left:27.8%;width:33.3%">第 10～22 週</div></div></div>
@@ -544,7 +689,7 @@ function judgeSlump(design, actual) {
  <div class="gax"><span></span><div><span>0</span><span>12</span><span>24</span><span>36 週</span></div></div>
  <p style="margin-top:12px">以上週數為暫估。<strong class="k">第二、三階段的期程取決於 GPS 供應商與 ERP 廠商能提供的介接方式，須洽談後再確定。</strong></p>
 
- <h3 id="s8-1">8.1　第一階段：品管 LINE</h3>
+ <h3 id="s10-1">10.1　第一階段：品管 LINE</h3>
  <table class="stack">
   <thead><tr><th>項目</th><th>內容</th></tr></thead>
   <tbody>
@@ -555,7 +700,7 @@ function judgeSlump(design, actual) {
   </tbody>
  </table>
 
- <h3 id="s8-2">8.2　第二階段：連結訂單、調度與車輛 GPS</h3>
+ <h3 id="s10-2">10.2　第二階段：連結訂單、調度與車輛 GPS</h3>
  <table class="stack">
   <thead><tr><th>項目</th><th>內容</th></tr></thead>
   <tbody>
@@ -568,7 +713,7 @@ function judgeSlump(design, actual) {
   </tbody>
  </table>
 
- <h3 id="s8-3">8.3　第三階段：連結公司 ERP</h3>
+ <h3 id="s10-3">10.3　第三階段：連結公司 ERP</h3>
  <table class="stack">
   <thead><tr><th>項目</th><th>內容</th></tr></thead>
   <tbody>
@@ -583,11 +728,13 @@ function judgeSlump(design, actual) {
 </section>
 
 <section id="s9">
- <h2>九、待決事項</h2>
+ <h2>十一、待決事項</h2>
  <table class="stack">
   <thead><tr><th>項目</th><th>說明</th><th>建議</th></tr></thead>
   <tbody>
    <tr><td>官方帳號是否與客戶共用</td><td>客戶查詢或客訴與內部作業的權限需求不同</td><td>第一階段僅供內部使用，第二階段再評估推播到場時間給客戶</td></tr>
+   <tr><td>是否申請認證帳號</td><td>認證帳號可避免員工加到假冒帳號，需提交公司資料審核</td><td>建議申請，與試辦同時進行</td></tr>
+   <tr><td>雲端業者與帳務</td><td>決定資料庫所在業者、付款方式與帳號管理人</td><td>採方案 C，由資訊或品管課指定兩位管理者</td></tr>
    <tr><td>判定標準是否依工地設定</td><td>各工程契約的坍度、溫度上限可能不同</td><td>如需要，開發量略增</td></tr>
    <tr><td>照片保存年限</td><td>照片佔大部分儲存空間，影響雲端費用</td><td>配合保固期訂定</td></tr>
    <tr><td>第一階段出貨清單格式</td><td>每日匯入的 Excel 欄位須固定</td><td>由調度與品管共同訂定範本</td></tr>
