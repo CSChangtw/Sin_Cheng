@@ -8,10 +8,11 @@
 
 線上瀏覽（GitHub Pages）：
 
-- 企劃書：https://cschangtw.github.io/Sin_Cheng/
+- 首頁（各文件入口）：https://cschangtw.github.io/Sin_Cheng/
+- 企劃書：https://cschangtw.github.io/Sin_Cheng/proposal.html
 - LINE 模擬示範：https://cschangtw.github.io/Sin_Cheng/demo.html
 
-也可以直接用瀏覽器開啟 `index.html`。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
+也可以直接用瀏覽器開啟 `index.html`（首頁）或 `proposal.html`（企劃書）。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
 
 ## 品管 LINE 系統程式（system/）
 

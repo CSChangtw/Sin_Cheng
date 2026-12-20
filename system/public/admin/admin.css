@@ -30,7 +30,7 @@ tr.void td { color: #aaa; text-decoration: line-through; }
 .tag.待決定, .tag.退回, .tag.駁回, .tag.rejected, .tag.revoked { background: #fdecea; color: #b3261e; }
 .tag.pending, .tag.待認可, .tag.待覆核, .tag.登錄 { background: #fef3e0; color: #8a4b00; }
 .muted { color: var(--text-secondary); }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; }
 .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .hero div { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px #0001; }
 .hero b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
@@ -51,6 +51,16 @@ details.tv { margin-top: 8px; } details.tv summary { cursor: pointer; color: var
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; align-items: end; }
 .form-grid label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); }
 .photos img { width: 160px; height: 120px; object-fit: cover; border-radius: 4px; margin: 4px; }
+/* 手機（由 LINE 圖文選單開啟時）：分頁改為單列橫向捲動 */
+@media (max-width: 720px) {
+  .top { gap: 6px 12px; padding: 8px 12px; }
+  .top strong { font-size: 14px; }
+  #who { margin-left: auto; font-size: 11px; }
+  .top nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { white-space: nowrap; flex: none; }
+  main { padding: 12px; }
+}
 /* 列印（附照片的 PDF 品管紀錄）：瀏覽器「列印 → 另存為 PDF」 */
 @media print {
   .top, .noprint, #toast { display: none !important; }
