@@ -35,4 +35,26 @@ router.post('/cron/weekly-report', asyncH(async (req, res) => {
   res.json({ sent: n, report: w });
 }));
 
+// 建立第一位系統管理者（部署時用，帶 X-Cron-Secret）：
+// 1. 建立員工（品管主管＋系統管理者）；2. 若此員工已在官方帳號送出綁定申請，直接核准
+router.post('/cron/bootstrap-admin', express.json(), asyncH(async (req, res) => {
+  const db = require('../db');
+  const line = require('../line');
+  const { emp_no: empNo, name } = req.body || {};
+  if (!empNo || !name) return res.status(400).json({ error: '請提供 emp_no 與 name' });
+  await db.query(
+    `INSERT INTO employee(emp_no, name, role, is_admin) VALUES ($1, $2, 'qc_manager', true)
+     ON CONFLICT (emp_no) DO UPDATE SET is_admin = true, active = true`, [empNo, name]);
+  const b = await db.one(
+    `SELECT line_user_id FROM line_binding WHERE emp_no = $1 AND status IN ('pending','active')
+      ORDER BY requested_at DESC LIMIT 1`, [empNo]);
+  if (!b) return res.json({ employee: empNo, binding: '尚未申請：請用 LINE 加入官方帳號並輸入員工編號後，再執行一次' });
+  await db.query(`UPDATE line_binding SET status = 'active', approved_by = 'bootstrap', approved_at = now() WHERE line_user_id = $1`, [b.line_user_id]);
+  await db.query(`INSERT INTO audit_log(table_name, record_id, action, actor, after_data) VALUES ('line_binding', $1, 'approve', 'bootstrap', $2)`,
+    [b.line_user_id, JSON.stringify({ emp_no: empNo })]);
+  await line.linkRoleMenu(b.line_user_id, 'qc_manager');
+  await line.push(b.line_user_id, { type: 'text', text: `${name} 您好，您已是系統管理者（品管主管）。請點下方選單開始作業。` }, { event: 'bind_approved' });
+  res.json({ employee: empNo, binding: '已核准' });
+}));
+
 module.exports = router;

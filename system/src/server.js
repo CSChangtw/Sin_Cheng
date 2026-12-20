@@ -40,6 +40,9 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(config.port, () => console.log(`品管系統啟動 :${config.port}${config.devMode ? '（開發模式）' : ''}`));
+  (async () => {
+    if (process.env.AUTO_MIGRATE === '1') await require('./migrate')();
+    app.listen(config.port, () => console.log(`品管系統啟動 :${config.port}${config.devMode ? '（開發模式）' : ''}`));
+  })().catch((e) => { console.error('啟動失敗', e); process.exit(1); });
 }
 module.exports = app;
