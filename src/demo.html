@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>新晟水泥 LINE 示範</title>
-<meta name="claude:search" content="新晟水泥品管系統的 LINE 官方帳號模擬示範。可切換品管人員、司機、業務、品管主管、高層主管五種身分，在仿 LINE 的聊天畫面中點圖文選單、填寫出廠檢測、現場回報、客訴處理表單，並在群組通知卡片上按放行、退回、轉成客訴。左側有示範腳本與第二階段車輛 GPS 自動警示模擬。">
+<meta name="claude:search" content="新晟水泥品管系統的 LINE 官方帳號模擬示範。可切換品管人員、司機、調度、業務、品管主管、高層主管六種身分，在仿 LINE 的聊天畫面中點圖文選單、填寫出廠檢測、現場回報、客訴處理表單，並在群組通知卡片上按放行、退回、轉成客訴。左側有示範腳本與第二階段車輛 GPS 自動警示模擬。">
 <link rel="icon" type="image/png" href="%%fav%%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -297,31 +297,32 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* 示意主檔 */
-const ROLES={qc:{n:'陳志明',r:'品管人員',a:'陳'},drv:{n:'張國華',r:'司機',a:'張'},sales:{n:'劉怡君',r:'業務',a:'劉'},mgr:{n:'王經理',r:'品管主管',a:'王'},exec:{n:'林總經理',r:'高層主管',a:'林'}};
+const ROLES={qc:{n:'陳志明',r:'品管人員',a:'陳'},drv:{n:'張國華',r:'司機',a:'張'},disp:{n:'李明德',r:'調度',a:'李'},sales:{n:'劉怡君',r:'業務',a:'劉'},mgr:{n:'王經理',r:'品管主管',a:'王'},exec:{n:'林總經理',r:'高層主管',a:'林'}};
 const MIX={'M280-18':{ds:18,scc:0},'M210-12':{ds:12,scc:0},'M350-SCC':{ds:0,scc:600}};
 const SHIP={'S-1220-0158':{c:'宏築營造',t:'KEA-5231',s:'竹北嘉豐段新建工程',m:'M280-18'},'S-1220-0161':{c:'立群建設',t:'KEB-2087',s:'新竹關新路集合住宅',m:'M350-SCC'},'S-1220-0164':{c:'宏築營造',t:'KEA-6610',s:'竹北嘉豐段新建工程',m:'M210-12'}};
-const TYPES=[['正常','只存檔'],['等候過久','調度'],['要求加水','品管、業務'],['坍度不符','品管、調度'],['泵送問題','調度'],['其他','調度、業務']];
+const TYPES=[['正常','只存檔'],['等候過久','調度'],['要求加水','品管主管、業務'],['坍度不符','品管主管、調度'],['泵送問題','調度'],['其他','調度、業務']];
 const STAGES=['登錄','指派','處理中','待覆核','結案'];
 const MENU={
  qc:[['出廠檢測','f:qc'],['今日紀錄','r:today'],['異常待辦','r:pending'],['查詢出貨','r:ship',1],['判定標準','r:rule',1],['使用說明','r:help',1]],
  drv:[['現場回報','f:site'],['我的回報','r:mine'],['今日出車','r:trips'],['聯絡調度','r:call',1],['使用說明','r:help',1],['個人資料','r:me',1]],
+ disp:[['今日出車','r:dtrips'],['異常待辦','r:dpend'],['車輛動態','r:fleet'],['查詢出貨','r:ship',1],['聯絡司機','r:calld',1],['使用說明','r:dhelp',1]],
  sales:[['客訴登錄','f:cmp'],['客訴追蹤','r:track'],['現場回報','r:siteq'],['客戶查詢','r:ship',1],['使用說明','r:help',1],['個人資料','r:me',1]],
  mgr:[['今日彙總','r:sum'],['待決定','r:pending'],['客訴管理','f:list'],['查詢','r:ship',1],['判定標準','r:rule',1],['使用說明','r:help',1]],
  exec:[['經營彙總','r:esum'],['本週報告','r:week'],['重大異常','r:major'],['客訴總覽','r:track',1],['品質趨勢','r:trend',1],['使用說明','r:ehelp',1]]};
-const IN_GROUP=r=>r=='sales'||r=='mgr';
+const IN_GROUP=r=>r=='disp'||r=='sales'||r=='mgr';
 
 /* 狀態 */
 const fresh=()=>({t:485,role:'qc',view:'list',chat:'oa',seq:{q:0,r:0,c:0},qc:[],site:[],cmp:[],gps:0,
  oa:Object.fromEntries(Object.keys(ROLES).map(k=>[k,[{k:'t',f:'bot',x:`${ROLES[k].n} 您好，您已完成身分綁定（${ROLES[k].r}）。\n請點下方選單開始作業。`,t:480}]])),
  grp:[{k:'c',c:'y',t:1025},{k:'t',f:'王經理',x:'明天氣溫偏高，出廠溫度請多注意。',t:1027}],
- un:{qc:{oa:1},drv:{oa:1},sales:{oa:1,grp:2},mgr:{oa:1,grp:2},exec:{oa:1}},major:[],esum:0});
+ un:{qc:{oa:1},drv:{oa:1},disp:{oa:1,grp:2},sales:{oa:1,grp:2},mgr:{oa:1,grp:2},exec:{oa:1}},major:[],esum:0});
 let S=fresh();
 const fmt=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const tick=n=>{S.t+=n||Math.floor(2+Math.random()*4)};
 const today=()=>{const d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')};
 const viewing=(role,chat)=>S.role==role&&S.view=='chat'&&S.chat==chat;
 const toOA=(role,m)=>{m.t=S.t;S.oa[role].push(m);if(!viewing(role,'oa'))S.un[role].oa=(S.un[role].oa||0)+1};
-const toGrp=m=>{m.t=S.t;S.grp.push(m);for(const r of['sales','mgr'])if(!viewing(r,'grp'))S.un[r].grp=(S.un[r].grp||0)+1};
+const toGrp=m=>{m.t=S.t;S.grp.push(m);for(const r of['disp','sales','mgr'])if(!viewing(r,'grp'))S.un[r].grp=(S.un[r].grp||0)+1};
 const bot=(role,x)=>toOA(role,{k:'t',f:'bot',x});
 const mine=(x)=>toOA(S.role,{k:'t',f:'me',x});
 const major=(h,d)=>{S.major.push({h,t:S.t});toOA('exec',{k:'c',c:'g',lv:'r',h:'重大異常 · '+h,d})};
@@ -338,7 +339,7 @@ const card=m=>{
  if(m.c=='esum'){const ng=S.qc.filter(r=>r.bad.length).length,ret=S.qc.filter(r=>r.res=='退回').length,op=S.cmp.filter(c=>c.st!='結案').length,rate=S.qc.length?Math.round((S.qc.length-ng)/S.qc.length*1000)/10+'%':'—';
   return `<div class="card"><h4 class="d">經營彙總 · 今日即時</h4><dl><dt>出廠檢測</dt><dd>${S.qc.length} 筆</dd><dt>合格率</dt><dd>${rate}</dd><dt>退回調整</dt><dd>${ret} 車</dd><dt>現場異常</dt><dd>${S.site.filter(r=>r.type!='正常').length} 件</dd><dt>客訴未結案</dt><dd>${op} 件</dd><dt>重大異常</dt><dd>${S.major.length} 件</dd></dl></div>`}
  if(m.c=='q'){const r=findQ(m.id);if(!r)return'';const cls={待決定:'r',退回:'d',放行:'o',合格:'g'}[r.res];
-  return `<div class="card"><h4 class="${cls}">出廠檢測 ${esc(r.id)} · ${esc(r.res)}</h4><dl><dt>出貨單</dt><dd>${esc(r.ship)}</dd><dt>車號</dt><dd>${esc(r.truck)}</dd><dt>配比</dt><dd>${esc(r.mix)}</dd>${r.vals.map(v=>`<dt>${v[0]}</dt><dd class="${v[1]?'':'ng'}">${esc(v[2])}${v[1]?'':' ✕'}</dd>`).join('')}${r.re?`<dt>備註</dt><dd>重新檢測（原 ${esc(r.re)}）</dd>`:''}<dt>檢測</dt><dd>${esc(r.by)} ${fmt(r.t)}</dd></dl>${photos(r.ph)}${r.res=='待決定'?`<div class="act"><button type="button" data-act="q-ok" data-id="${r.id}">放行</button><button type="button" class="red" data-act="q-back" data-id="${r.id}">退回</button></div>`:r.dec?`<div class="done">${esc(r.dec)}</div>`:''}</div>`}
+  return `<div class="card"><h4 class="${cls}">出廠檢測 ${esc(r.id)} · ${esc(r.res)}</h4><dl><dt>出貨單</dt><dd>${esc(r.ship)}</dd><dt>車號</dt><dd>${esc(r.truck)}</dd><dt>配比</dt><dd>${esc(r.mix)}</dd>${r.vals.map(v=>`<dt>${v[0]}</dt><dd class="${v[1]?'':'ng'}">${esc(v[2])}${v[1]?'':' ✕'}</dd>`).join('')}${r.re?`<dt>備註</dt><dd>重新檢測（原 ${esc(r.re)}）</dd>`:''}<dt>檢測</dt><dd>${esc(r.by)} ${fmt(r.t)}</dd></dl>${photos(r.ph)}${r.res=='待決定'?`<div class="act"><button type="button" data-act="q-ok" data-id="${r.id}">放行</button><button type="button" class="red" data-act="q-back" data-id="${r.id}">退回</button></div>`:r.dec?`<div class="done">${esc(r.dec)}</div>`+(r.res=='退回'?r.fix?`<div class="done">${esc(r.fix)}</div>`:`<div class="act"><button type="button" data-act="q-fix" data-id="${r.id}">已安排補車</button></div>`:''):''}</div>`}
  if(m.c=='r'){const r=findR(m.id);if(!r)return'';
   return `<div class="card"><h4 class="o">現場回報 ${esc(r.id)} · ${esc(r.type)}</h4><dl><dt>客戶</dt><dd>${esc(r.cust)}</dd><dt>工地</dt><dd>${esc(r.site)}</dd><dt>車號</dt><dd>${esc(r.truck)}</dd><dt>位置</dt><dd>${esc(r.pos)}</dd><dt>狀況</dt><dd>${esc(r.desc)}</dd><dt>回報</dt><dd>${esc(r.by)} ${fmt(r.t)}</dd></dl>${photos(r.ph)}${r.st=='未處理'?`<div class="act"><button type="button" data-act="r-cmp" data-id="${r.id}">轉成客訴</button><button type="button" class="gray" data-act="r-done" data-id="${r.id}">已處理</button></div>`:`<div class="done">${esc(r.st)}</div>`}</div>`}
  if(m.c=='c'){const c=findC(m.id);if(!c)return'';const last=c.log[c.log.length-1];
@@ -376,11 +377,12 @@ const render=()=>{
 /* 示範腳本 */
 const STEPS=[
  {t:'品管：出廠檢測，實測坍度 24 cm 超出允差',role:'qc',ok:()=>S.qc.some(r=>r.bad.length),go:()=>openQc({ms:24})},
- {t:'主管：在群組看到通知，按「退回」',role:'mgr',ok:()=>S.qc.some(r=>r.res=='退回'),go:()=>openChat('grp')},
+ {t:'品管主管：在群組看到通知，按「退回」',role:'mgr',ok:()=>S.qc.some(r=>r.res=='退回'),go:()=>openChat('grp')},
+ {t:'調度：收到退回通知，安排補車',role:'disp',ok:()=>S.qc.some(r=>r.fix),go:()=>openChat('grp')},
  {t:'品管：調整後重新檢測，合格出車',role:'qc',ok:()=>S.qc.some(r=>r.res=='合格'&&r.re),go:()=>openQc({ms:19})},
  {t:'司機：回報工地要求加水（須附照片）',role:'drv',ok:()=>S.site.some(r=>r.type=='要求加水'),go:()=>openSite({type:'要求加水'})},
  {t:'業務：在群組把現場回報轉成客訴',role:'sales',ok:()=>S.cmp.length>0,go:()=>openChat('grp')},
- {t:'主管：指派處理人，補記處理情形後結案',role:'mgr',ok:()=>S.cmp.some(c=>c.st=='結案'),go:()=>{openChat('oa');openList()}},
+ {t:'品管主管：指派處理人，補記處理情形後結案',role:'mgr',ok:()=>S.cmp.some(c=>c.st=='結案'),go:()=>{openChat('oa');openList()}},
  {t:'高層主管：查看重大異常通知與經營彙總',role:'exec',ok:()=>S.esum>0,go:()=>openChat('oa')},
 ];
 const renderSteps=()=>{const cur=STEPS.findIndex(s=>!s.ok());
@@ -526,6 +528,11 @@ const REPLY={
  help:()=>'點選單上的綠色按鈕開啟表單。送出後系統會自動判定，有異常時通知相關人員。',
  call:()=>'調度電話：03-555-0123（示意）',
  me:()=>`${ROLES[S.role].n}　${ROLES[S.role].r}`,
+ dtrips:()=>'今日出車：\n'+Object.entries(SHIP).map(([k,v])=>{const q=[...S.qc].reverse().find(x=>x.ship==k);return `${k} ${v.t} ${v.s}　${q?q.res+(q.fix?'（已改派）':''):'待檢測'}`}).join('\n'),
+ dpend:()=>{const a=S.qc.filter(r=>r.res=='待決定').map(r=>`${r.id} ${r.truck} 待品管主管決定`).concat(S.qc.filter(r=>r.res=='退回'&&!r.fix).map(r=>`${r.id} ${r.truck} 已退回，尚未安排補車`),S.site.filter(r=>r.st=='未處理'&&r.type!='正常'&&r.type!='要求加水').map(r=>`${r.id} ${r.cust} ${r.type}`));return a.length?`待處理 ${a.length} 件：\n`+a.join('\n')+'\n請至「品管異常通知」群組處理。':'目前沒有待處理的項目。'},
+ fleet:()=>'車輛動態（第二階段由 GPS 自動更新）：\nKEA-5231 往竹北嘉豐段，在途 25 分鐘\nKEB-2087 新竹關新路工地卸料中\nKEA-6610 廠內待命',
+ calld:()=>'司機 張國華（KEA-5231）：0912-000-123（示意）',
+ dhelp:()=>'調度會收到不合格與現場異常通知。品管主管退回時，請在群組卡片按「已安排補車」，系統會通知品管人員與司機。',
  week:()=>'本週品質報告（12/14～12/20）：\n出車 842 車，出廠合格率 98.6%\n退回調整 12 車，主要原因：坍度偏高\n現場異常 15 件（等候過久 9、加水要求 3）\n客訴新增 2 件、結案 3 件，平均結案 4.5 天',
  major:()=>S.major.length?`今日重大異常 ${S.major.length} 件：\n`+S.major.map(m=>fmt(m.t)+' '+m.h).join('\n'):'今日沒有重大異常。',
  trend:()=>'近 4 週出廠合格率：97.9%、98.2%、98.1%、98.6%\n坍度偏差平均：+0.8 cm（偏高）\n建議檢視 M280-18 配比的用水量。',
@@ -543,6 +550,12 @@ $('#msgs').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
   const q=findQ(id);tick();q.res=a=='q-ok'?'放行':'退回';q.dec=`${ROLES.mgr.n} 已${q.res}（${fmt(S.t)}），已通知調度`;
   bot('qc',`${q.id}（${q.truck}）主管決定：${q.res}。`+(q.res=='退回'?'\n請調整後重新檢測，並以同一出貨單號送出。':'\n可以出車。'));
   toGrp({k:'t',f:'bot',x:`${q.id} 已由 ${ROLES.mgr.n} ${q.res}，調度已收到通知。`});render();toast('已通知品管人員與調度')}
+ if(a=='q-fix'){if(S.role!='disp')return toast('補車與改派由調度安排');
+  const q=findQ(id);tick();const s=SHIP[q.ship];q.fix=`${ROLES.disp.n} 已安排（${fmt(S.t)}）：改派 KEA-6610 先送 ${s.s}，${q.truck} 回廠調整`;
+  toGrp({k:'t',f:ROLES.disp.n,x:`${q.ship} 已改派 KEA-6610 先送工地，${q.truck} 回廠調整後再出車。`});
+  bot('qc',`調度已安排：${q.truck} 回廠調整，調整後請以同一出貨單號重新檢測。`);
+  bot('drv',`改派通知：${q.ship}（${s.s}）改由 KEA-6610 先送，請留意下一趟派車。`);
+  render();toast('已通知品管人員與司機')}
  if(a=='r-cmp'){if(S.role!='sales')return toast('轉成客訴由業務操作');openCmpNew(findR(id))}
  if(a=='r-done'){const r=findR(id);tick();r.st=`${ROLES[S.role].n} 已處理（${fmt(S.t)}）`;render()}
  if(a=='c-open')openCmpEdit(id);
@@ -553,7 +566,7 @@ $$('[data-gps]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.gp
  if(k=='arrive'){tick(37);toGrp({k:'c',c:'g',h:'車輛 GPS · 到達工地',d:[['車號','KEA-5231'],['出貨單','S-1220-0158'],['工地','竹北嘉豐段新建工程'],['到場',fmt(S.t)],['在途','37 分鐘']]})}
  if(k=='wait'){tick(31);const s=SHIP['S-1220-0158'];const r={id:'R-'+String(++S.seq.r).padStart(3,'0'),ship:'S-1220-0158',cust:s.c,truck:s.t,site:s.s,pos:'（GPS 自動判斷）',type:'等候過久',desc:'進入工地電子圍籬已 31 分鐘，尚未開始卸料。',ph:0,by:'系統（GPS）',t:S.t,st:'未處理'};S.site.push(r);toGrp({k:'c',c:'r',id:r.id})}
  if(k=='late'){tick(20);toGrp({k:'c',c:'g',lv:'r',h:'自動警示 · 出廠超過 90 分鐘',d:[['車號','KEA-5231'],['出貨單','S-1220-0158'],['出廠','08:12'],['已經過','93 分鐘'],['狀態','尚未卸料']]});bot('qc','自動警示：KEA-5231（S-1220-0158）出廠已超過 90 分鐘尚未卸料，請與調度確認是否需要退回。');major('出廠超過 90 分鐘未卸料',[['車號','KEA-5231'],['出貨單','S-1220-0158'],['已經過','93 分鐘']])}
- if(!IN_GROUP(S.role)){toast('通知已送到群組，切換到主管或業務即可看到')}else toast('已推播到「品管異常通知」群組');
+ if(!IN_GROUP(S.role)){toast('通知已送到群組，切換到調度、業務或品管主管即可看到')}else toast('已推播到「品管異常通知」群組');
  render()}));
 
 /* 事件 */
@@ -569,7 +582,7 @@ $('#reset').addEventListener('click',()=>{S=fresh();closeSheets();gOpen(false);r
 
 /* 保存（版本更新時還原） */
 function save(){try{window.claude?.hot?.snapshot(()=>S)}catch{}}
-const start=d=>{if(d&&d.oa&&d.qc&&d.oa.exec)S=d;render()};
+const start=d=>{if(d&&d.oa&&d.qc&&d.oa.exec&&d.oa.disp)S=d;render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
