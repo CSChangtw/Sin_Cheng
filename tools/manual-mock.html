@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>操作手冊示意畫面（截圖來源）</title>
+<style>
+body{margin:0;padding:30px;background:#e9e8e4;font:15px/1.6 "Noto Sans CJK TC","Noto Sans TC","WenQuanYi Zen Hei",sans-serif;color:#1b1d20}
+.blk{display:inline-block;vertical-align:top;margin:0 30px 30px 0;background:#fff}
+/* 流程圖、架構圖 */
+.dg{padding:26px 28px;width:1000px;border-radius:0}
+.dg h4{margin:0 0 16px;font-size:18px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 26px}
+.st{position:relative;border:2px solid #c9c6bf;border-radius:10px;padding:10px 12px;min-height:92px;background:#faf9f6}
+.st b{display:block;font-size:13px;color:#e8861e}
+.st span{font-weight:700;font-size:15px}
+.st small{display:block;color:#5b6068;font-size:12.5px;line-height:1.45;margin-top:3px}
+.st.g{border-color:#1f4fd1;background:#eef2ff}.st.l{border-color:#06c755;background:#ecfaf1}.st.k{border-color:#d9400f;background:#fff1ea}
+.st:not(.end)::after{content:"";position:absolute;right:-21px;top:40px;border:8px solid transparent;border-left:12px solid #9a978f}
+.st.wrap::after{display:none}
+.leg{display:flex;gap:18px;margin-top:16px;font-size:13px;color:#5b6068}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:2px solid}
+.arch{position:relative;height:470px}
+.nd{position:absolute;border:2px solid #9a978f;border-radius:10px;background:#fff;padding:9px 12px;text-align:center;font-size:14px}
+.nd b{display:block;font-size:15px}.nd small{color:#5b6068;font-size:12.5px;line-height:1.4;display:block}
+.zone{position:absolute;border:2px dashed #1f4fd1;border-radius:14px;background:#f3f6ff}
+.zone>em{position:absolute;left:14px;top:8px;font-style:normal;font-weight:700;color:#1f4fd1;font-size:14px}
+.zl{border-color:#06c755;background:#f0fbf4}.zl>em{color:#079a43}
+svg.ar{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.ar text{font-size:12.5px;fill:#5b6068}
+/* 主控台與終端機 */
+.con{width:980px;border:1px solid #c9c6bf;border-radius:8px;overflow:hidden}
+.con .tb{display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid #ddd;padding:10px 14px;font-size:14px}
+.con .ham{width:20px;height:14px;border-top:2px solid #555;border-bottom:2px solid #555;position:relative}.con .ham::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #555}
+.con .pj{border:1px solid #ccc;border-radius:6px;padding:4px 10px;display:flex;gap:6px;align-items:center}
+.con .sr{flex:1;background:#f1f3f4;border-radius:8px;padding:6px 12px;color:#777}
+.con .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#444;font-size:15px;font-weight:700}
+.con .ic.hi{outline:3px solid #d9400f;outline-offset:2px;background:#fff1ea}
+.con .body{display:grid;grid-template-columns:200px 1fr;min-height:180px;background:#fafafa}
+.con .nav{border-right:1px solid #e3e3e3;padding:10px 0;font-size:13.5px;color:#444}.con .nav div{padding:6px 16px}
+.con .main{padding:16px 20px;font-size:14px;color:#555}
+.con .card{background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.term{background:#1e1f22;color:#d6d6d6;font:13.5px/1.55 "Noto Sans Mono","DejaVu Sans Mono",monospace;padding:14px 16px;white-space:pre;border-top:1px solid #333}
+.term .p{color:#7fd17f}.term .c{color:#f0c674}.term .g{color:#6fcf6f;font-weight:700}.term .m{color:#8a8f98}.term .w{color:#ffffff}.term .y{color:#e5c07b}
+.term .hl{background:#3a3020}
+.tlab{background:#2b2d31;color:#bbb;font-size:12.5px;padding:6px 14px;display:flex;justify-content:space-between}
+.callout{position:absolute;background:#d9400f;color:#fff;font-weight:700;font-size:13px;border-radius:14px;padding:3px 10px}
+/* LINE 設定頁（示意） */
+.ld{width:900px;border:1px solid #c9c6bf;border-radius:8px;overflow:hidden;font-size:14px}
+.ld .hd{background:#fff;border-bottom:1px solid #e3e3e3;padding:12px 18px;display:flex;justify-content:space-between}
+.ld .hd b{font-size:15px}.ld .crumb{color:#777;font-size:13px}
+.ld .tabs{display:flex;gap:2px;background:#fff;border-bottom:1px solid #e3e3e3;padding:0 14px}
+.ld .tabs span{padding:10px 14px;color:#666}.ld .tabs span.on{color:#079a43;border-bottom:3px solid #06c755;font-weight:700}
+.ld .bd{background:#f7f7f7;padding:18px}
+.ld .row{background:#fff;border:1px solid #e6e6e6;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.ld .row h5{margin:0 0 8px;font-size:14px}
+.ld .row .v{font-family:"Noto Sans Mono",monospace;background:#f3f3f3;border:1px solid #ddd;border-radius:6px;padding:7px 10px;color:#333}
+.ld .row .f{display:flex;gap:10px;align-items:center}
+.ld .btn{border:1px solid #bbb;border-radius:6px;padding:6px 14px;background:#fff;font-size:13px;white-space:nowrap}
+.ld .btn.g{background:#06c755;border-color:#06c755;color:#fff;font-weight:700}
+.tg{display:inline-block;width:40px;height:22px;border-radius:11px;background:#ccc;position:relative;vertical-align:middle}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.on{background:#06c755}.tg.on::after{left:21px}
+.mk{outline:3px solid #d9400f;outline-offset:3px;border-radius:6px}
+.ok{color:#079a43;font-weight:700}
+.rad span{display:inline-flex;align-items:center;gap:6px;margin-right:16px}
+.rad i{width:14px;height:14px;border:2px solid #999;border-radius:50%;display:inline-block}.rad i.on{border:5px solid #06c755}
+.chk i{width:14px;height:14px;border:2px solid #999;border-radius:3px;display:inline-block;vertical-align:-2px;margin-right:5px}.chk i.on{background:#06c755;border-color:#06c755}
+.chk span{margin-right:16px}
+/* 手機聊天 */
+.ph{width:360px;height:700px;border-radius:34px;background:#0c0d0e;padding:9px;display:inline-block}
+.scr{width:100%;height:100%;border-radius:26px;overflow:hidden;background:#8fa6c4;display:flex;flex-direction:column}
+.bar{background:#2b3442;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.bar .av{width:34px;height:34px;border-radius:50%;background:#e8861e;display:grid;place-items:center;font-weight:900;font-size:13px}
+.bar b{font-size:14px}.bar small{display:block;font-size:11px;color:#c7cbd1}
+.chat{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:9px;overflow:hidden;font-size:13.5px}
+.msg{max-width:78%;background:#fff;border-radius:14px;padding:8px 11px;line-height:1.5;align-self:flex-start;position:relative}
+.msg.me{align-self:flex-end;background:#8de055}
+.msg time{display:block;font-size:10px;color:#888;text-align:right;margin-top:2px}
+.sysn{align-self:center;background:rgba(0,0,0,.25);color:#fff;font-size:11.5px;border-radius:10px;padding:2px 10px}
+.fc{align-self:flex-start;width:80%;background:#fff;border-radius:14px;overflow:hidden;font-size:12.5px}
+.fc .h{background:#d93025;color:#fff;padding:8px 10px;font-weight:700}.fc .h small{display:block;font-weight:400;opacity:.85;font-size:11px}
+.fc .r{display:grid;grid-template-columns:4.5em 1fr;padding:2px 10px}.fc .r:first-of-type{padding-top:8px}
+.fc .r span:first-child{color:#888}.fc .r .ng{color:#d93025;font-weight:700}
+.fc .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 10px}
+.fc .bt span{border-radius:7px;text-align:center;padding:6px;color:#fff;font-weight:700}
+.inp{background:#fff;padding:9px 12px;color:#999;font-size:13px;border-top:1px solid #ddd}
+.rm{display:grid;grid-template-columns:repeat(3,1fr);background:#f1f3f5;gap:3px;padding:3px}
+.rm div{background:#fff;border-radius:6px;text-align:center;padding:9px 2px;font-size:12px;font-weight:700}
+.rm div.p{background:#06c755;color:#fff}
+.rm div i{display:block;font-style:normal;font-size:17px}
+</style></head><body>
+
+<!-- 部署流程 -->
+<div class="blk dg" id="d-deploy-flow">
+ <h4>部署流程（約 1～2 個工作天，不含 LINE 認證審核）</h4>
+ <div class="flow">
+  <div class="st"><b>步驟 1</b><span>事前準備</span><small>Google 帳號與帳單、公司登記資料、兩位管理者</small></div>
+  <div class="st l"><b>步驟 2</b><span>LINE 官方帳號</span><small>建立帳號、啟用 Messaging API、建立 LINE Login 與 LIFF</small></div>
+  <div class="st g"><b>步驟 3</b><span>Google Cloud 專案</span><small>建立專案、連結帳單、開啟 Cloud Shell</small></div>
+  <div class="st g"><b>步驟 4</b><span>第一次部署</span><small>執行 deploy-gcp.sh，取得服務網址</small></div>
+  <div class="st l wrap"><b>步驟 5</b><span>回填網址到 LINE</span><small>Webhook URL、LIFF Endpoint URL</small></div>
+  <div class="st g"><b>步驟 6</b><span>第二次部署</span><small>帶入 LINE 金鑰與 LIFF ID 重新執行</small></div>
+  <div class="st l"><b>步驟 7</b><span>圖文選單</span><small>setup-line.sh 建立七種身分選單</small></div>
+  <div class="st k"><b>步驟 8</b><span>第一位管理者</span><small>bootstrap-admin.sh，本人在 LINE 輸入員編</small></div>
+  <div class="st l"><b>步驟 9</b><span>通知群組與主檔</span><small>設定群組、建立員工、車輛、配比、客戶、工地</small></div>
+  <div class="st k end"><b>步驟 10</b><span>上線驗收</span><small>依驗收清單走一輪，再開始試辦</small></div>
+ </div>
+ <div class="leg"><span><i style="border-color:#06c755;background:#ecfaf1"></i>LINE 平台操作</span><span><i style="border-color:#1f4fd1;background:#eef2ff"></i>Google Cloud 操作</span><span><i style="border-color:#d9400f;background:#fff1ea"></i>系統內操作與驗收</span></div>
+</div>
+
+<!-- 部署架構 -->
+<div class="blk dg" id="d-deploy-arch">
+ <h4>部署後的系統架構</h4>
+ <div class="arch">
+  <div class="zone zl" style="left:0;top:20px;width:250px;height:420px"><em>LINE 平台</em></div>
+  <div class="nd" style="left:30px;top:70px;width:190px"><b>員工手機</b><small>LINE App：官方帳號、圖文選單、LIFF 表單</small></div>
+  <div class="nd" style="left:30px;top:200px;width:190px"><b>LINE 官方帳號</b><small>Messaging API 頻道<br>推播、回覆、Webhook</small></div>
+  <div class="nd" style="left:30px;top:330px;width:190px"><b>LINE Login 頻道</b><small>LIFF 登入、ID Token</small></div>
+  <div class="zone" style="left:330px;top:20px;width:660px;height:420px"><em>Google Cloud 台灣區域 asia-east1（彰化）</em></div>
+  <div class="nd" style="left:370px;top:170px;width:220px;border-color:#1f4fd1"><b>Cloud Run</b><small>服務 sincheng-qc<br>後端程式、LIFF 表單、網頁後台</small></div>
+  <div class="nd" style="left:700px;top:60px;width:250px"><b>Cloud SQL</b><small>PostgreSQL 16　每日備份 30 天<br>資料庫 sincheng_qc</small></div>
+  <div class="nd" style="left:700px;top:170px;width:250px"><b>Cloud Storage</b><small>照片值區（不公開）<br>以限時網址開啟</small></div>
+  <div class="nd" style="left:700px;top:280px;width:250px"><b>Secret Manager</b><small>資料庫連線、LINE 金鑰<br>定時工作密鑰</small></div>
+  <div class="nd" style="left:370px;top:340px;width:220px"><b>Cloud Scheduler</b><small>17:00 彙總　08:00 逾期提醒<br>週一 08:00 週報</small></div>
+  <svg class="ar" viewBox="0 0 990 470"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#77746d"/></marker></defs>
+   <g stroke="#77746d" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M125 135 V192"/><path d="M222 235 H366"/><path d="M366 250 H222"/><path d="M222 105 C300 105 300 190 366 200"/><path d="M222 360 C300 360 320 260 380 255"/>
+    <path d="M594 200 C650 200 650 105 696 105"/><path d="M594 215 H696"/><path d="M594 235 C650 235 650 320 696 320"/><path d="M480 336 V272"/>
+   </g>
+   <text x="262" y="226">Webhook</text><text x="258" y="270">推播／回覆</text><text x="262" y="130">開啟表單</text><text x="262" y="332">驗證身分</text><text x="488" y="310">定時呼叫</text>
+  </svg>
+ </div>
+</div>
+
+<!-- 主控台：開啟 Cloud Shell -->
+<div class="blk con" id="m-console" style="position:relative">
+ <div class="tb"><div class="ham"></div><b>Google Cloud</b><div class="pj">▾ sincheng-qc-prod</div><div class="sr">搜尋資源、文件、產品</div>
+  <div class="ic hi" title="啟用 Cloud Shell">&gt;_</div><div class="ic">?</div><div class="ic">⋮</div><div class="ic" style="background:#e8861e;color:#fff">王</div></div>
+ <div class="body"><div class="nav"><div>Cloud 總覽</div><div>IAM 與管理</div><div>帳單</div><div>Cloud Run</div><div>SQL</div><div>Cloud Storage</div></div>
+  <div class="main"><div class="card"><b>專案資訊</b><br>專案名稱　新晟水泥 品管系統<br>專案 ID　<span class="mk" style="padding:1px 4px">sincheng-qc-prod</span></div></div></div>
+ <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-prod)</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">gcloud config set project sincheng-qc-prod</span>
+Updated property [core/project].
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">git clone https://github.com/CSChangtw/Sin_Cheng &amp;&amp; cd Sin_Cheng/system</span>
+Cloning into 'Sin_Cheng'...
+<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-prod)$ █</div>
+ <span class="callout" style="right:136px;top:48px">① 點這裡開啟 Cloud Shell</span>
+ <span class="callout" style="left:470px;top:118px">② 確認專案 ID</span>
+</div>
+
+<!-- 第一次部署輸出 -->
+<div class="blk con" id="m-shell-run" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-prod)</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+
+<span class="g">▶ 專案 sincheng-qc-prod：啟用所需服務（第一次約 1～2 分鐘）</span>
+Operation "operations/acf.p2-…" finished successfully.
+
+<span class="g">▶ 服務帳戶 sincheng-qc-run@sincheng-qc-prod.iam.gserviceaccount.com</span>
+Created service account [sincheng-qc-run].
+
+<span class="g">▶ 照片值區 gs://sincheng-qc-prod-qc-photos（台灣、不公開）</span>
+Creating gs://sincheng-qc-prod-qc-photos/...
+
+<span class="g">▶ 資料庫 Cloud SQL sincheng-qc（第一次建立約 5～10 分鐘）</span>
+Creating Cloud SQL instance for POSTGRES_16...<span class="m">⠼</span>
+
+<span class="m">（等待約 8 分鐘，期間不要關閉瀏覽器分頁）</span>
+
+<span class="g">▶ 部署 Cloud Run 服務 sincheng-qc（建置約 3～5 分鐘）</span>
+Building using Dockerfile and deploying container to Cloud Run service [sincheng-qc]
+  ✓ Building and deploying... Done.
+Service URL: <span class="y">https://sincheng-qc-123456789012.asia-east1.run.app</span>
+
+<span class="g">▶ 定時工作（Cloud Scheduler，台北時間）</span>
+  ✔ qc-daily-summary     0 17 * * 1-6  /cron/daily-summary
+  ✔ qc-complaint-overdue 0 8 * * 1-6   /cron/complaint-overdue
+  ✔ qc-weekly-report     0 8 * * 1     /cron/weekly-report
+
+<span class="g">▶ 檢查</span>
+  ✔ 服務正常：https://sincheng-qc-123456789012.asia-east1.run.app</div>
+</div>
+
+<!-- 部署完成訊息 -->
+<div class="blk con" id="m-shell-done" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
+ <div class="term">════════════════════ 部署完成 ════════════════════
+服務網址      <span class="y">https://sincheng-qc-123456789012.asia-east1.run.app</span>
+網頁後台      https://sincheng-qc-123456789012.asia-east1.run.app/app/admin
+
+【到 LINE Developers 設定】
+<span class="hl">  Messaging API → Webhook URL： https://sincheng-qc-123456789012.asia-east1.run.app/webhook/line</span>
+<span class="hl">  LINE Login → LIFF Endpoint URL： https://sincheng-qc-123456789012.asia-east1.run.app/app</span>
+
+【尚未填入的 LINE 設定】
+  取得後再執行一次（會沿用已建立的資源）：
+  LINE_CHANNEL_SECRET=... LINE_CHANNEL_ACCESS_TOKEN=... LINE_LOGIN_CHANNEL_ID=... LIFF_ID=... bash deploy/deploy-gcp.sh
+
+【接著】
+  1. 建立圖文選單：bash deploy/setup-line.sh
+  2. 建立第一位管理者：bash deploy/bootstrap-admin.sh &lt;員工編號&gt; &lt;姓名&gt;
+  3. 在 Billing → Budgets &amp; alerts 設定每月預算警示（建議 4,000 元）
+══════════════════════════════════════════════════</div>
+</div>
+
+<!-- 安全輸入金鑰 -->
+<div class="blk con" id="m-shell-keys" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">read -rsp 'Channel secret：' LINE_CHANNEL_SECRET; echo</span>
+Channel secret：<span class="m">（輸入時不會顯示）</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">read -rsp 'Channel access token：' LINE_CHANNEL_ACCESS_TOKEN; echo</span>
+Channel access token：<span class="m">（輸入時不會顯示）</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">export LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN LINE_LOGIN_CHANNEL_ID=2006543210 LIFF_ID=2006543210-AbCdEfGh</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+…
+<span class="g">▶ 密鑰（Secret Manager）</span>
+…
+  ✔ 服務正常：https://sincheng-qc-123456789012.asia-east1.run.app
+<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">bash deploy/setup-line.sh</span>
+✔ qc → richmenu-5a1c…（alias role-qc）
+✔ driver → richmenu-8b02…（alias role-driver）
+✔ mixer → richmenu-0e7d…（alias role-mixer）
+✔ dispatch → richmenu-61f4…（alias role-dispatch）
+✔ sales → richmenu-c3a9…（alias role-sales）
+✔ qc_manager → richmenu-27be…（alias role-qc-manager）
+✔ executive → richmenu-9d55…（alias role-executive）</div>
+</div>
+
+<!-- LINE：Messaging API Webhook -->
+<div class="blk ld" id="m-line-webhook">
+ <div class="hd"><div><span class="crumb">Provider：新晟水泥　›　</span><b>新晟水泥 品管系統</b>（Messaging API）</div><span class="crumb">LINE Developers（示意）</span></div>
+ <div class="tabs"><span>Basic settings</span><span class="on">Messaging API</span><span>Statistics</span><span>Roles</span></div>
+ <div class="bd">
+  <div class="row"><h5>Webhook URL</h5><div class="f"><div class="v mk" style="flex:1">https://sincheng-qc-123456789012.asia-east1.run.app/webhook/line</div><span class="btn">Edit</span><span class="btn g">Verify</span></div>
+   <div style="margin-top:8px" class="ok">✔ Success</div></div>
+  <div class="row"><div class="f" style="justify-content:space-between"><b>Use webhook</b><span class="tg on mk"></span></div></div>
+  <div class="row"><div class="f" style="justify-content:space-between"><b>Allow bot to join group chats</b><span class="tg on"></span></div><small style="color:#777">在官方帳號管理後台設定，見 9.1</small></div>
+  <div class="row"><h5>Channel access token (long-lived)</h5><div class="f"><div class="v" style="flex:1">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</div><span class="btn">Issue</span></div></div>
+ </div>
+</div>
+
+<!-- LINE：新增 LIFF -->
+<div class="blk ld" id="m-line-liff">
+ <div class="hd"><div><span class="crumb">Provider：新晟水泥　›　</span><b>新晟水泥 品管登入</b>（LINE Login）　›　Add LIFF app</div><span class="crumb">LINE Developers（示意）</span></div>
+ <div class="bd">
+  <div class="row"><h5>LIFF app name</h5><div class="v">品管表單</div></div>
+  <div class="row"><h5>Size</h5><div class="rad"><span><i></i>Compact</span><span><i></i>Tall</span><span class="mk" style="padding:2px 6px"><i class="on"></i>Full</span></div></div>
+  <div class="row"><h5>Endpoint URL</h5><div class="v mk">https://sincheng-qc-123456789012.asia-east1.run.app/app</div></div>
+  <div class="row"><h5>Scopes</h5><div class="chk mk" style="display:inline-block;padding:2px 6px"><span><i class="on"></i>chat_message.write</span><span><i class="on"></i>openid</span><span><i class="on"></i>profile</span></div></div>
+  <div class="row"><h5>Add friend option</h5><div class="rad"><span><i></i>Off</span><span><i class="on"></i>On (Aggressive)</span></div></div>
+  <div class="row"><h5>Scan QR</h5><div class="f"><span class="tg on mk"></span>送貨單條碼掃描</div></div>
+  <div class="row"><h5>LIFF ID</h5><div class="v">2006543210-AbCdEfGh</div></div>
+ </div>
+</div>
+
+<!-- 官方帳號管理後台：回應設定 -->
+<div class="blk ld" id="m-oa-response" style="width:760px">
+ <div class="hd"><div><b>新晟水泥 品管系統</b>　›　設定　›　回應設定</div><span class="crumb">LINE Official Account Manager（示意）</span></div>
+ <div class="bd">
+  <div class="row"><h5>回應功能</h5>
+   <div class="f" style="justify-content:space-between;padding:6px 0"><span>聊天（手動聊天）</span><span class="tg"></span></div>
+   <div class="f" style="justify-content:space-between;padding:6px 0"><span>加入好友的歡迎訊息</span><span class="tg mk"></span></div></div>
+  <div class="row"><h5>進階設定</h5>
+   <div class="f" style="justify-content:space-between;padding:6px 0"><span>自動回應訊息</span><span class="tg mk"></span></div>
+   <div class="f" style="justify-content:space-between;padding:6px 0"><span>Webhook</span><span class="tg on mk"></span></div></div>
+  <div class="row"><h5>帳號設定　›　功能切換</h5>
+   <div class="f" style="justify-content:space-between;padding:6px 0"><span>加入群組或多人聊天室</span><span class="tg on mk"></span></div></div>
+ </div>
+</div>
+
+<!-- 手機：身分綁定 -->
+<div class="blk ph" id="m-chat-bind"><div class="scr">
+ <div class="bar"><div class="av">晟</div><div><b>新晟水泥 品管系統</b><small>官方帳號</small></div></div>
+ <div class="chat">
+  <div class="sysn">您已將新晟水泥 品管系統加入好友</div>
+  <div class="msg">歡迎使用「新晟水泥 品管系統」。<br>請輸入您的員工編號（例如 A1023）完成身分綁定，經後台核准後即可使用。<time>08:01</time></div>
+  <div class="msg me">M001<time>08:01</time></div>
+  <div class="msg">已送出綁定申請（員工編號 M001），待後台核准後會通知您。<time>08:01</time></div>
+  <div class="msg">王經理 您好，您已是系統管理者（品管主管）。請點下方選單開始作業。<time>08:03</time></div>
+ </div>
+ <div class="rm"><div><i>📊</i>今日彙總</div><div class="p"><i>⚠️</i>待決定</div><div><i>📂</i>客訴管理</div><div><i>🔍</i>查詢</div><div><i>📈</i>品質統計</div><div><i>🖥️</i>網頁後台</div></div>
+</div></div>
+
+<!-- 手機：群組設定 -->
+<div class="blk ph" id="m-chat-group"><div class="scr">
+ <div class="bar"><div class="av" style="background:#5a6068">群</div><div><b>品管異常通知</b><small>品管主管、調度、業務（5）</small></div></div>
+ <div class="chat">
+  <div class="msg">「新晟水泥 品管系統」已加入群組。<br>請品管主管在此群組輸入「設定為品管異常通知群組」，系統的不合格與現場異常通知就會送到這裡。<time>08:10</time></div>
+  <div class="msg me">設定為品管異常通知群組<time>08:11</time></div>
+  <div class="msg">✔ 已將本群組設定為「品管異常通知」群組。<time>08:11</time></div>
+  <div class="fc"><div class="h">⚠ 出廠檢測不合格，待決定<small>09:42 · 檢測：陳志明</small></div>
+   <div class="r"><span>出貨單號</span><span>S-1220-0150</span></div><div class="r"><span>車號</span><span>KLA-1234</span></div>
+   <div class="r"><span>坍度</span><span class="ng">21 cm（15 ± 4 cm）✕</span></div><div class="r"><span>溫度</span><span>28 °C（≤ 32 °C）</span></div>
+   <div class="bt"><span style="background:#06c755">放行</span><span style="background:#d93025">退回</span></div></div>
+ </div>
+ <div class="inp">輸入訊息</div>
+</div></div>
+
+</body></html>
