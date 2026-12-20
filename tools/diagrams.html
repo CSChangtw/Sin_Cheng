@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;font:16px/1.5 "Noto Sans TC",sans-serif;color:#1b1d20}
+.d{width:1000px;padding:32px;background:#fff}
+.cols{display:grid;grid-template-columns:1fr 60px 1.1fr 60px 1.2fr;align-items:stretch}
+.col{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.col h4{margin:0 0 4px;font-size:15px;color:#555;font-weight:700}
+.c1{background:#f1f2f4}.c2{background:#e7f8ee}.c3{background:#fff1e6}
+.bx{background:#fff;border:1.5px solid #c9cdd2;border-radius:10px;padding:10px 12px;font-weight:700;font-size:16px}
+.bx small{display:block;font-weight:400;font-size:13px;color:#666}
+.c2 .bx{border-color:#06c755}.c3 .bx{border-color:#e8861e}
+.c3 .bx.main{background:#24272b;color:#fff;border-color:#24272b}.c3 .bx.main small{color:#c9ccd0}
+.ar{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:40px;font-size:12px;color:#555;text-align:center}
+.ar span{display:block;font-size:26px;line-height:1;color:#24272b}
+/* link */
+.lk{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:28px;align-items:center}
+.mid{background:#24272b;color:#fff;border-radius:16px;padding:26px;text-align:center}
+.mid b{display:block;font-size:28px;color:#ffb066;letter-spacing:.02em}
+.stack{display:flex;flex-direction:column;gap:12px}
+.rec{border:2px solid #e8861e;border-radius:12px;padding:12px 14px;background:#fff8f1}
+.rec b{display:block;font-size:17px}.rec span{font-size:13px;color:#555}
+.ms{border:1.5px dashed #8a929b;border-radius:12px;padding:12px 14px;background:#f6f7f8}
+.ms b{display:block}.ms span{font-size:13px;color:#555}
+.lbl{font-size:13px;color:#555;margin:0 0 4px}
+/* flow */
+.fl{display:flex;align-items:center;gap:0}
+.st{flex:1;text-align:center;border-radius:12px;padding:16px 6px;background:#f1f2f4;font-weight:900;font-size:18px;border:2px solid #c9cdd2}
+.st small{display:block;font-weight:400;font-size:12.5px;color:#555;margin-top:4px}
+.st.e{background:#24272b;color:#fff;border-color:#24272b}.st.e small{color:#c9ccd0}
+.fa{width:34px;text-align:center;font-size:24px;color:#24272b}
+.sub2{display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;gap:10px;font-size:13.5px}
+.warn{grid-column:3/5;border:2px solid #e0461b;border-radius:10px;padding:8px 12px;color:#b8300d;background:#fff1ec}
+.back{grid-column:2/5;border:1.5px dashed #8a929b;border-radius:10px;padding:8px 12px;color:#444;margin-top:0}
+</style></head><body>
+
+<div class="d" id="d-arch">
+ <div class="cols">
+  <div class="col c1"><h4>使用者（手機 LINE）</h4>
+   <div class="bx">品管人員<small>出廠檢測</small></div>
+   <div class="bx">司機／現場人員<small>現場回報</small></div>
+   <div class="bx">業務／客服<small>客訴登錄、追蹤</small></div>
+   <div class="bx">主管、調度<small>接收通知、放行或退回</small></div>
+  </div>
+  <div class="ar"><div><span>→</span>點選單<br>開表單</div><div><span>←</span>推播<br>通知</div></div>
+  <div class="col c2"><h4>LINE 平台</h4>
+   <div class="bx">LINE 官方帳號<small>依身分顯示圖文選單</small></div>
+   <div class="bx">LIFF 表單<small>在 LINE 內開啟的網頁表單</small></div>
+   <div class="bx">Messaging API<small>Webhook 接收、推播送出</small></div>
+  </div>
+  <div class="ar"><div><span>→</span>送出資料<br>Webhook</div><div><span>←</span>判定結果<br>通知內容</div></div>
+  <div class="col c3"><h4>新晟水泥自有系統</h4>
+   <div class="bx main">後端伺服器<small>判定規則、權限、操作紀錄</small></div>
+   <div class="bx">資料庫<small>三張主表與車輛、配比、客戶、工地主檔</small></div>
+   <div class="bx">照片儲存空間<small>資料庫只存連結</small></div>
+   <div class="bx">網頁後台<small>查詢、統計、匯出 Excel／PDF</small></div>
+  </div>
+ </div>
+</div>
+
+<div class="d" id="d-link">
+ <div class="lk">
+  <div class="stack"><p class="lbl">主檔（由後台維護）</p>
+   <div class="ms"><b>車輛主檔</b><span>車號、司機</span></div>
+   <div class="ms"><b>配比主檔</b><span>配比編號、設計坍度／坍流度、強度</span></div>
+   <div class="ms"><b>客戶與工地主檔</b><span>客戶名稱、工地、負責業務、判定標準</span></div>
+  </div>
+  <div class="mid">同一車混凝土<b>出貨單號</b>S-1220-0158<br><span style="font-size:13px;color:#c9ccd0">由調度系統或 ERP 產生</span></div>
+  <div class="stack"><p class="lbl">作業紀錄（由 LINE 表單產生）</p>
+   <div class="rec"><b>出廠檢測紀錄</b><span>坍度、溫度、氯離子、照片、判定</span></div>
+   <div class="rec"><b>現場回報</b><span>澆置位置、狀況類別、照片</span></div>
+   <div class="rec"><b>客訴單</b><span>可關聯多筆出貨單，帶出當時出廠紀錄</span></div>
+  </div>
+ </div>
+</div>
+
+<div class="d" id="d-flow">
+ <div class="fl">
+  <div class="st">登錄<small>業務或客服填寫</small></div><div class="fa">→</div>
+  <div class="st">指派<small>主管指定處理人</small></div><div class="fa">→</div>
+  <div class="st">處理中<small>勘查、取樣、試驗</small></div><div class="fa">→</div>
+  <div class="st">待覆核<small>處理人送出</small></div><div class="fa">→</div>
+  <div class="st e">結案<small>主管確認，帶入日期</small></div>
+ </div>
+ <div class="sub2">
+  <div class="warn">指派後 3 天未更新：每日早上提醒處理人與主管</div>
+ </div>
+ <div class="sub2"><div class="back">覆核未通過：退回「處理中」，並註明需補充的事項</div></div>
+</div>
+</body></html>
