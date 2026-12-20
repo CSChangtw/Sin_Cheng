@@ -72,6 +72,8 @@ TEST_DATABASE_URL=postgres://localhost/qc_test npm test
 
 ### 1. LINE（企劃書 3.2 節）
 
+`<網域>` 在第一次部署（第 2 部分）完成後才會知道。可以先做步驟 1～3，等部署完成、取得網址後再填 Endpoint 與 Webhook。
+
 1. 以 LINE Business ID 建立官方帳號「新晟水泥 品管系統」，並申請認證帳號。
 2. 在管理後台啟用 Messaging API，建立 Provider。到 LINE Developers 取得 **Channel secret** 與 **Channel access token**。
 3. 在**同一個 Provider** 下建立 LINE Login 頻道，新增 LIFF：
@@ -80,59 +82,48 @@ TEST_DATABASE_URL=postgres://localhost/qc_test npm test
    - Scope：`openid`、`profile`、`chat_message.write`（送出確認訊息用）
    - 開啟 Scan QR（掃描送貨單條碼用）
 4. Webhook URL 填 `https://<網域>/webhook/line`，啟用 Use webhook。到管理後台關閉「自動回應訊息」與「加入好友的歡迎訊息」。
-5. 建立圖文選單（先完成第 2 部分的部署，取得網址後再做）：
-   ```bash
-   LINE_CHANNEL_ACCESS_TOKEN=... LIFF_ID=... BASE_URL=https://<網域> npm run richmenu:setup
-   ```
+5. 建立圖文選單：先完成第 2 部分的部署並填入 LINE 金鑰，再執行 `bash deploy/setup-line.sh`。
 6. 建立 LINE 群組「品管異常通知」（成員：品管主管、調度、業務），把官方帳號邀請進群組。由品管主管在群組輸入「**設定為品管異常通知群組**」。
    - 須先到官方帳號管理後台「設定 → 帳號設定 → 功能切換」，允許官方帳號加入群組或多人聊天室。
 
-### 2. Google Cloud（企劃書 8.2 節，所有區域都選 `asia-east1`）
+### 2. Google Cloud：一鍵部署（建議）
+
+在 Google Cloud 主控台開啟 **Cloud Shell**（右上角的終端機圖示，已自動登入），執行：
 
 ```bash
-gcloud config set project <專案>
-# 資料庫
-gcloud sql instances create sincheng-qc --database-version=POSTGRES_16 --region=asia-east1 \
-  --tier=db-custom-1-3840 --backup-start-time=18:00 --retained-backups-count=30
-gcloud sql databases create sincheng_qc --instance=sincheng-qc
-gcloud sql users create qc_app --instance=sincheng-qc --password=<密碼>
-# 以 Cloud SQL Auth Proxy 連線後執行 db/schema.sql
-# 照片值區（不公開）
-gcloud storage buckets create gs://sincheng-qc-photos --location=asia-east1 --uniform-bucket-level-access --public-access-prevention
-# 部署
-gcloud run deploy sincheng-qc --source . --region=asia-east1 --allow-unauthenticated \
-  --add-cloudsql-instances=<專案>:asia-east1:sincheng-qc \
-  --set-env-vars=BASE_URL=https://<網域>,GCS_BUCKET=sincheng-qc-photos,LIFF_ID=...,LINE_LOGIN_CHANNEL_ID=... \
-  --set-secrets=DATABASE_URL=qc-db-url:latest,LINE_CHANNEL_SECRET=line-secret:latest,LINE_CHANNEL_ACCESS_TOKEN=line-token:latest,CRON_SECRET=cron-secret:latest
+gcloud config set project <專案 ID>          # 專案須已連結帳單帳戶
+git clone https://github.com/CSChangtw/Sin_Cheng && cd Sin_Cheng/system
+bash deploy/deploy-gcp.sh
 ```
 
-- Cloud Run 的服務帳戶需要「Storage Object Admin」（限這個值區）和「Service Account Token Creator」（產生 Signed URL 用）兩個權限。
-- 定時工作（Cloud Scheduler，時區設 Asia/Taipei，帶標頭 `X-Cron-Secret`）：
+`deploy/deploy-gcp.sh` 會在台灣區域（asia-east1）建立或更新下列資源。可以重複執行，已建立的資源會沿用：
 
-| 工作 | 排程 | 網址 |
-|---|---|---|
-| 每日品管彙總 | `0 17 * * 1-6` | `POST /cron/daily-summary` |
-| 客訴逾期提醒 | `0 8 * * 1-6` | `POST /cron/complaint-overdue` |
-| 每週品質報告 | `0 8 * * 1` | `POST /cron/weekly-report` |
+| 資源 | 內容 |
+|---|---|
+| Cloud SQL | PostgreSQL 16，預設 1 vCPU／3.75 GB；每日備份保留 30 天。試辦期可用 `SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh` 省費用 |
+| Cloud Storage | 照片值區 `<專案>-qc-photos`，不公開，只能用限時網址開啟 |
+| Secret Manager | 資料庫連線（密碼隨機產生）、LINE 金鑰、定時工作密鑰，皆存放在台灣 |
+| Cloud Run | 服務 `sincheng-qc`；啟動時自動建立或更新資料表 |
+| Cloud Scheduler | 每日 17:00 彙總、每日 08:00 客訴逾期提醒、每週一 08:00 週報 |
 
-- 設定預算警示（風險 R5）。
-- 在 Cloud Run 上**不可**設定 `DEV_MODE=1`，程式偵測到時會拒絕啟動。
+第一次可以先不帶 LINE 金鑰部署，取得網址後再到 LINE Developers 設定 Webhook 與 LIFF。拿到金鑰後，用下面的指令再執行一次：
+
+```bash
+LINE_CHANNEL_SECRET=... LINE_CHANNEL_ACCESS_TOKEN=... LINE_LOGIN_CHANNEL_ID=... LIFF_ID=... bash deploy/deploy-gcp.sh
+bash deploy/setup-line.sh                     # 建立七種身分的圖文選單
+```
+
+要使用公司網域時，在 Cloud Run 設定網域對應，再以 `BASE_URL=https://qc.公司網域.com.tw` 重新執行。也請到「帳單 → 預算與快訊」設定每月預算警示（風險 R5）。在 Cloud Run 上**不可**設定 `DEV_MODE=1`，程式偵測到時會拒絕啟動。
 
 ### 3. 第一位管理者
 
-正式資料庫沒有示意資料。請先用 SQL 建立第一位系統管理者（品管主管）：
-
-```sql
-INSERT INTO employee(emp_no, name, role, is_admin) VALUES ('M001', '王經理', 'qc_manager', true);
+```bash
+bash deploy/bootstrap-admin.sh M001 王經理      # 建立員工（品管主管＋系統管理者）
+# 本人用 LINE 加入官方帳號，輸入員工編號 M001
+bash deploy/bootstrap-admin.sh M001 王經理      # 再執行一次，完成綁定核准
 ```
 
-這位管理者加入官方帳號並輸入員工編號後，用 SQL 把這筆綁定直接改成 `active`：
-
-```sql
-UPDATE line_binding SET status = 'active' WHERE emp_no = 'M001';
-```
-
-之後的員工、車輛、配比、客戶、工地主檔，以及其他人的綁定核准，都在網頁後台操作。依企劃書，管理者至少要設定兩位。
+之後的員工、車輛、配比、客戶、工地主檔，以及其他人的綁定核准，都在網頁後台 `/app/admin` 操作。依企劃書，管理者至少要設定兩位。
 
 ## 上線前須確認（企劃書「十三、待決事項」）
 

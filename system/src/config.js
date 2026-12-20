@@ -11,7 +11,7 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const env = process.env;
+const env = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, v === 'PENDING' ? '' : v])); // 部署時尚未取得的值以 PENDING 代表
 // 安全：在 Cloud Run（K_SERVICE）上禁止開發模式，避免以 X-Dev-User 冒用身分
 if (env.K_SERVICE && env.DEV_MODE === '1') {
   console.error('Cloud Run 上不可設定 DEV_MODE=1');
