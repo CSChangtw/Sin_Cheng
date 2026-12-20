@@ -8,10 +8,20 @@
 
 直接用瀏覽器開啟 `index.html` 即可瀏覽。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
 
+## LINE 模擬示範（demo.html）
+
+用瀏覽器開啟 `demo.html`，可以模擬 LINE 官方帳號的實際操作：
+
+- 切換品管人員、司機、業務、品管主管四種身分，各有自己的聊天列表與圖文選單
+- 填寫出廠檢測、現場回報、客訴表單，在群組通知卡片上按放行、退回、轉成客訴
+- 左側「示範腳本」六個步驟依序帶你走完一輪：不合格退回、重新檢測、現場加水、轉客訴、指派、結案
+- 第二階段車輛 GPS 自動警示模擬：到場、等候過久、出廠超過 90 分鐘
+- 手機開啟時，右上角「腳本」按鈕可開啟示範腳本
+
 ## 修改與重新產生
 
-- 內容請改 `src/index.html`（圖片以 `%%名稱%%` 代表）。
-- `python3 tools/build.py`：把 `assets/shots/` 的圖片轉成 base64，輸出 `index.html`。
+- 內容請改 `src/index.html`、`src/demo.html`（圖片以 `%%名稱%%` 代表）。
+- `python3 tools/build.py`：把 `assets/shots/` 的圖片轉成 base64，輸出 `index.html` 與 `demo.html`。
 - `node tools/shots.js`：重新拍攝手機畫面截圖與解說圖（需 Playwright），之後再執行一次 build。
 - 文字標示：專業名詞 `<b class="t">`（寶藍粗體）、重點與注意事項 `<strong class="k">`（橙紅粗體）、連結為紫色、程式碼 `<code>` 為棕色。
 
