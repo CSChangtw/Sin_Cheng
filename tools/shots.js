@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'assets/shots');
  const b=await chromium.launch();
  const p=await b.newPage({viewport:{width:1400,height:1000},deviceScaleFactor:2});
  await p.goto('file://'+path.join(root,'tools/diagrams.html'));await p.waitForTimeout(1500);
- for(const id of ['d-arch','d-link','d-flow'])await p.locator('#'+id).screenshot({path:`${out}/${id}.png`});
+ for(const id of ['d-arch','d-link','d-flow','d-phase'])await p.locator('#'+id).screenshot({path:`${out}/${id}.png`});
  await p.goto('file://'+path.join(root,'index.html'));await p.waitForTimeout(1500);
  const A=p.locator('#phA'),B=p.locator('#phB');
  const snap=async(loc,name)=>{await p.waitForTimeout(450);await loc.screenshot({path:`${out}/${name}.png`})};

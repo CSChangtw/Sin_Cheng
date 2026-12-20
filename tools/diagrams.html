@@ -33,6 +33,16 @@ body{margin:0;background:#fff;font:16px/1.5 "Noto Sans TC",sans-serif;color:#1b1
 .sub2{display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;gap:10px;font-size:13.5px}
 .warn{grid-column:3/5;border:2px solid #e0461b;border-radius:10px;padding:8px 12px;color:#b8300d;background:#fff1ec}
 .back{grid-column:2/5;border:1.5px dashed #8a929b;border-radius:10px;padding:8px 12px;color:#444;margin-top:0}
+
+/* phase */
+.ph3{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
+.pc{border-radius:14px;padding:16px 16px 14px;border:2px solid #c9cdd2;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pc .n{font-size:13px;font-weight:700;color:#666}
+.pc h5{margin:0;font-size:21px;line-height:1.3}
+.pc ul{margin:0;padding-left:1.2em;font-size:14px;color:#333}
+.pc .out{margin-top:auto;font-size:13px;border-top:1px solid #e2e2e2;padding-top:8px;color:#555}
+.pc.p1{border-color:#06c755;background:#f2fbf5}.pc.p2{border-color:#e8861e;background:#fff8f1}.pc.p3{border-color:#24272b;background:#f3f4f5}
+.pa{display:flex;align-items:center;justify-content:center;font-size:26px;color:#24272b}
 </style></head><body>
 
 <div class="d" id="d-arch">
@@ -66,7 +76,7 @@ body{margin:0;background:#fff;font:16px/1.5 "Noto Sans TC",sans-serif;color:#1b1
    <div class="ms"><b>配比主檔</b><span>配比編號、設計坍度／坍流度、強度</span></div>
    <div class="ms"><b>客戶與工地主檔</b><span>客戶名稱、工地、負責業務、判定標準</span></div>
   </div>
-  <div class="mid">同一車混凝土<b>出貨單號</b>S-1220-0158<br><span style="font-size:13px;color:#c9ccd0">由調度系統或 ERP 產生</span></div>
+  <div class="mid">同一車混凝土<b>出貨單號</b>S-1220-0158<br><span style="font-size:13px;color:#c9ccd0">第一階段：每日匯入出貨清單<br>第二階段起：由訂單調度系統產生</span></div>
   <div class="stack"><p class="lbl">作業紀錄（由 LINE 表單產生）</p>
    <div class="rec"><b>出廠檢測紀錄</b><span>坍度、溫度、氯離子、照片、判定</span></div>
    <div class="rec"><b>現場回報</b><span>澆置位置、狀況類別、照片</span></div>
@@ -87,5 +97,14 @@ body{margin:0;background:#fff;font:16px/1.5 "Noto Sans TC",sans-serif;color:#1b1
   <div class="warn">指派後 3 天未更新：每日早上提醒處理人與主管</div>
  </div>
  <div class="sub2"><div class="back">覆核未通過：退回「處理中」，並註明需補充的事項</div></div>
+</div>
+<div class="d" id="d-phase">
+ <div class="ph3">
+  <div class="pc p1"><span class="n">第一階段</span><h5>品管 LINE</h5><ul><li>出廠檢測、現場回報、客訴處理</li><li>自動判定、異常推播</li><li>出貨清單每日匯入</li></ul><div class="out">成果：品管紀錄全面電子化</div></div>
+  <div class="pa">→</div>
+  <div class="pc p2"><span class="n">第二階段</span><h5>訂單、調度與車輛 GPS</h5><ul><li>訂單、派車自動產生出貨單</li><li>表單自動帶入車號、配比、工地</li><li>GPS 記錄出廠、到場、離場時間</li></ul><div class="out">成果：每車從接單到卸料全程可查</div></div>
+  <div class="pa">→</div>
+  <div class="pc p3"><span class="n">第三階段</span><h5>連結公司 ERP</h5><ul><li>客戶、工地、配比主檔同步</li><li>出貨方量與對帳、客訴折讓連結</li><li>材料批號追溯、品質成本報表</li></ul><div class="out">成果：品質資料納入經營管理</div></div>
+ </div>
 </div>
 </body></html>
