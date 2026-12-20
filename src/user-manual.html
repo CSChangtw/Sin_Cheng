@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>預拌廠品管 LINE 系統 使用者操作手冊</title>
+<meta name="description" content="預拌廠品管 LINE 系統（第一階段）使用者操作手冊：依品管人員、司機、拌合人員、調度、業務、品管主管、高層主管分章說明出廠檢測、現場回報、坍度調整、客訴處理與通知。">
+<link rel="icon" type="image/png" href="%%fav%%">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1b1d20,#eceae6);--mut:light-dark(#5b6068,#a5a9ae);--line:light-dark(#dcdad5,#33373c);--pan:light-dark(#f3f2ee,#1d2023);--deep:#24272b;--brand:#e8861e;
+ --term:light-dark(#1f4fd1,#8eabff);--key:light-dark(#d9400f,#ff8a5c);--link:light-dark(#7b2fbe,#c9a2ff);--code:light-dark(#8a4b14,#e0a96d);--codebg:light-dark(#faf4ec,#2a221a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto}
+p{margin:0 0 12px;max-width:72ch}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.2;font-weight:900;margin:0 0 16px}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.3;font-weight:900;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h3{font-size:19px;line-height:1.4;margin:28px 0 10px}
+a{color:var(--link);overflow-wrap:anywhere}
+b.t{color:var(--term);font-weight:700}
+strong.k{color:var(--key);font-weight:700}
+code{color:var(--code);background:var(--codebg);font-family:"Cascadia Code",Consolas,"Noto Sans Mono",monospace;font-size:.92em;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--codebg);border-radius:8px;padding:14px 16px;margin:0;line-height:1.6}
+pre code{padding:0;background:none;font-size:14px;overflow-wrap:normal;white-space:pre}
+.codebox{margin:12px 0 18px}
+.codehd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:6px;gap:10px}
+.codehd button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--pan);white-space:nowrap}
+td.nw{white-space:nowrap}
+ol.plain,ul.plain{margin:0 0 12px;padding-left:1.5em}
+ol.plain li,ul.plain li{margin-bottom:6px}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;text-decoration:none;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
+.logo img{height:26px;width:auto}
+.logo i{font-style:normal;color:var(--brand)}
+.ver{font-size:13px;color:var(--mut);white-space:nowrap}
+@media(max-width:560px){.ver{display:none}.logo{font-size:16px}}
+
+.cover{background:var(--deep);color:#f2f1ee;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.cv{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:1100px){.cv{grid-template-columns:minmax(0,1fr)}}
+.cover p{color:#d6d7d9}
+.cover b.t{color:#9fb8ff}.cover strong.k{color:#ff9a6e}.cover a{color:#d2b4ff}
+.cover code{background:#3a3128;color:#f0c28a}
+.meta{border-collapse:collapse;font-size:15px;margin:18px 0 0;width:auto}
+.meta th,.meta td{border:0;border-top:1px solid #44484d;padding:7px 14px 7px 0;background:none;color:#d6d7d9;white-space:normal}
+.meta th{color:#9ea2a7;font-weight:500;white-space:nowrap}
+.cover figure img{border:0}
+.cover figcaption{color:#a9acb0}
+
+.layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:0 max(4vw,16px)}
+aside.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-y:auto;padding:28px 0}
+.toc p{font-size:13px;color:var(--mut);margin:0 0 8px}
+.toc a{display:block;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4;padding:8px 10px;border-radius:6px;border-left:3px solid transparent}
+.toc a.lv2{font-size:14px;padding-left:26px;color:var(--mut)}
+.toc a:hover{background:var(--pan)}
+.toc a.on{border-left-color:var(--brand);background:var(--pan);font-weight:700;color:var(--ink)}
+main{padding:28px 0 40px;max-width:980px}
+main section{padding:26px 0 18px}
+@media(max-width:1023px){.layout{grid-template-columns:minmax(0,1fr)}aside.toc{display:none}}
+
+#tocbtn{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;border:0;border-radius:28px;background:var(--deep);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:0 20px;height:52px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;align-items:center;gap:8px}
+#tocbtn svg{width:18px;height:18px}
+@media(max-width:1023px){#tocbtn{display:flex}}
+#tocpanel{position:fixed;inset:0;z-index:40;display:none}
+#tocpanel.on{display:block}
+#tocpanel .shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#tocpanel .box{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom))}
+#tocpanel .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
+#tocpanel .hd button{border:0;background:var(--pan);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+#tocpanel a{display:block;padding:11px 8px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#tocpanel a.lv2{padding-left:26px;color:var(--mut);font-size:15px}
+#tocpanel a.on{color:var(--brand);font-weight:700}
+
+figure{margin:14px 0 18px}
+figure img{display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.diag{overflow-x:auto}
+.diag img{min-width:620px;width:100%}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:14px 0 18px}
+@media(max-width:480px){.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.shots figure{margin:0}
+.shots img{border-radius:18px;border:1px solid var(--line)}
+.wide img{width:100%}
+.box-k{border:1.5px solid var(--key);border-radius:8px;padding:12px 16px;margin:14px 0}
+.box-k p:last-child,.box-i p:last-child{margin:0}
+.box-i{border-left:4px solid var(--term);background:var(--pan);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 14px}
+.steps>li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;border-left:2px solid var(--line)}
+.ck{list-style:none;padding:0;margin:0 0 12px}
+.ck li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.ck li::before{content:"";position:absolute;left:2px;top:11px;width:16px;height:16px;border:2px solid var(--mut);border-radius:3px}
+.tag{display:inline-block;font-size:12.5px;border-radius:10px;padding:0 8px;background:var(--pan);color:var(--mut);margin-left:4px;vertical-align:1px}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,16px) 90px;font-size:14px;color:var(--mut)}
+footer .in{max-width:1320px;margin:0 auto;display:flex;gap:14px;align-items:center}
+footer img{height:30px;width:auto}
+@media print{header.top,#tocbtn,aside.toc,.codehd button{display:none!important}.layout{display:block}.cover{background:none;color:#000}.cover p,.meta th,.meta td{color:#000}}
+h4{font-size:16.5px;margin:18px 0 6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start;margin:6px 0 10px}
+.duo>div>:first-child{margin-top:0}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr);gap:4px}.duo .ph1{max-width:300px;margin-inline:auto}}
+figure.ph1 img{border-radius:18px}
+figure.ph1.solo{max-width:290px}
+figure.menu{max-width:460px}
+figure.menu img{border-radius:8px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+ <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>AI土建工程應用<i>•</i>操作手冊</span></a>
+ <span class="ver">預拌廠品管 LINE 系統　使用者手冊　第 1.0 版　2026 年 12 月</span>
+</header>
+
+<div class="cover" id="top">
+ <div class="cv">
+  <div>
+   <h1>預拌廠品管 LINE 系統<br>使用者操作手冊</h1>
+   <p>本手冊寫給每天使用系統的同仁：品管人員、司機與現場人員、拌合人員、調度、業務與客服、品管主管、高層主管。第一章是共同操作，第二章起依身分分章，<strong class="k">只要讀第一章和自己身分的那一章就能上手</strong>。</p>
+   <p>所有作業都在 LINE 裡完成：點聊天室下方的<b class="t">圖文選單</b>開啟表單，填完送出，系統依判定結果自動通知相關的人。</p>
+   <table class="meta">
+    <tr><th>適用對象</th><td>七種身分的全體使用者</td></tr>
+    <tr><th>使用工具</th><td>手機 LINE App；品管主管與高層主管另可用電腦開網頁後台</td></tr>
+    <tr><th>系統版本</th><td>第一階段（出廠檢測、現場回報、坍度調整、客訴）</td></tr>
+    <tr><th>相關文件</th><td><a href="https://cschangtw.github.io/Sin_Cheng/manual.html">部署操作手冊</a>、<a href="https://cschangtw.github.io/Sin_Cheng/">品管系統導入 LINE 官方帳號企劃書</a></td></tr>
+   </table>
+  </div>
+  <figure class="diag"><img src="%%ud-fail%%" alt="出廠檢測不合格的處理流程：品管人員檢測判定不合格，通知群組，品管主管決定放行或退回；放行則可出車；退回則拌合人員登錄調整、調度安排補車，品管人員重新檢測後合格出車" width="1100" height="420"><figcaption>圖 0-1　最常用的流程：出廠檢測不合格的處理</figcaption></figure>
+ </div>
+</div>
+
+<div class="layout">
+ <aside class="toc" aria-label="目錄"><p>目錄</p><nav id="toc"></nav></aside>
+ <main>
+
+<section id="s1">
+ <h2>一、開始使用</h2>
+ <h3 id="s1-1">1.1　七種身分與主要工作</h3>
+ <p>系統依<b class="t">身分</b>決定你看得到哪些選單、能做哪些事。身分由品管課在後台設定，調職或兼任請洽品管課修改。</p>
+ <table class="stack">
+  <thead><tr><th>身分</th><th>主要工作</th><th>本手冊章節</th></tr></thead>
+  <tbody>
+   <tr><td>品管人員</td><td>出廠檢測、重新檢測、現場回報、坍度調整申請、處理被指派的客訴</td><td><a href="#s2">第二章</a></td></tr>
+   <tr><td>司機、現場人員</td><td>到工地後回報現場狀況，要求加水時拍照</td><td><a href="#s3">第三章</a></td></tr>
+   <tr><td>拌合人員</td><td>不合格退回後登錄調整內容，執行已認可的坍度調整</td><td><a href="#s4">第四章</a></td></tr>
+   <tr><td>調度</td><td>匯入出貨清單，退回車輛安排補車</td><td><a href="#s5">第五章</a></td></tr>
+   <tr><td>業務、客服</td><td>坍度調整申請、客訴登錄與追蹤</td><td><a href="#s6">第六章</a></td></tr>
+   <tr><td>品管主管</td><td>不合格放行或退回、認可坍度調整、指派與覆核客訴</td><td><a href="#s7">第七章</a></td></tr>
+   <tr><td>高層主管</td><td>經營彙總、重大異常通知、週報</td><td><a href="#s8">第八章</a></td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s1-2">1.2　加入官方帳號與身分綁定</h3>
+ <ol class="steps">
+  <li>用手機 LINE 掃描品管課張貼的 QR Code，加入「新晟水泥 品管系統」官方帳號。</li>
+  <li>聊天室會請你輸入<b class="t">員工編號</b>。輸入自己的員編（例如 <code>Q001</code>），只輸入員編，不要加其他文字。</li>
+  <li>系統回覆「已送出綁定申請」，等品管課在後台核准。核准後會收到通知，聊天室下方出現你身分的圖文選單。</li>
+ </ol>
+ <div class="duo">
+  <div>
+   <p>還沒核准前打開任何表單，都會看到「尚未完成身分綁定」（右圖）。這是正常的，等核准即可。</p>
+   <div class="box-k"><p><strong class="k">一個員編只能綁一個 LINE 帳號。</strong>換手機不用重新綁定；換 LINE 帳號時重新輸入員編，核准後舊帳號自動失效。請勿用別人的手機或帳號代填，紀錄會記在帳號主人名下。</p></div>
+  </div>
+  <figure class="ph1"><img src="%%ua-unbound%%" alt="尚未綁定時打開表單的畫面：提示在官方帳號聊天室輸入員工編號，經後台核准後即可使用" width="540" height="1169"><figcaption>圖 1-1　尚未核准時的畫面</figcaption></figure>
+ </div>
+
+ <h3 id="s1-3">1.3　圖文選單與表單</h3>
+ <div class="duo">
+  <div>
+   <p>聊天室下方的<b class="t">圖文選單</b>是所有作業的入口，綠底那一格是你最常用的功能。點下去會在 LINE 裡開啟表單（<b class="t">LIFF</b> 表單），不需要另外登入。</p>
+   <ul class="plain">
+    <li>表單左上角的「＜」回上一頁；右上角顯示你的姓名與身分，可確認是否用對帳號。</li>
+    <li>欄位旁有紅色 <code>*</code> 的是必填。少填時按送出，畫面下方會提示缺哪一項。</li>
+    <li>表單也可以從通知卡片上的按鈕開啟，這時出貨單號等資料會自動帶入。</li>
+   </ul>
+   <p>圖文選單沒出現時，關掉聊天室再重新打開；仍然沒有，請洽品管課確認綁定狀態。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-home%%" alt="品管人員的系統首頁：顯示姓名與身分，下方六個功能按鈕，出廠檢測為綠底" width="540" height="1169"><figcaption>圖 1-2　品管人員的功能首頁</figcaption></figure>
+ </div>
+
+ <h3 id="s1-4">1.4　送出後的確認訊息</h3>
+ <p>表單送出後，聊天室會出現一則以你名義送出的「已送出…（#編號）」，接著官方帳號回覆處理結果，例如出廠檢測的合格或不合格判定。<strong class="k">看到回覆，才代表資料已存進系統。</strong>編號是紀錄的序號，日後查詢或回報問題時可以報這個號碼。</p>
+ <p>如果表單不是從圖文選單開啟（例如從瀏覽器開），就不會有確認訊息，但資料仍已存檔，可到「今日紀錄」確認。</p>
+
+ <h3 id="s1-5">1.5　拍照</h3>
+ <ul class="plain">
+  <li>按照片欄的「＋ 拍照」直接開相機，也可以從相簿選，一次可選多張。</li>
+  <li>照片會自動壓縮，並加上<b class="t">浮水印</b>：拍攝時間；現場回報另加 GPS 座標。浮水印無法關閉，也請不要用其他 App 修改後再上傳。</li>
+  <li>照片選取後就開始上傳，<strong class="k">表單上無法移除單張照片</strong>。選錯照片時，按左上角「＜」離開，重新開啟表單再填一次；送出後照片不能刪除。</li>
+ </ul>
+
+ <h3 id="s1-6">1.6　沒有網路時</h3>
+ <p>工地或地下室收訊不好時，照樣填完按送出。系統會顯示「目前沒有網路，內容已暫存在手機」，資料連同照片先存在手機裡。</p>
+ <ol class="plain">
+  <li>回到有訊號的地方，重新從圖文選單開啟同一張表單，系統會自動補送，畫面出現「已補送」。</li>
+  <li>送出時間比實際發生時間晚 10 分鐘以上的現場回報，會標示為<b class="t">補登</b>，紀錄上的發生時間仍是你當初按送出的時間。</li>
+ </ol>
+ <div class="box-k"><p><strong class="k">補送前不要刪除 LINE 或清除 LINE 的資料</strong>，暫存的內容會一起消失。</p></div>
+
+ <h3 id="s1-7">1.7　紀錄不能刪除</h3>
+ <p>依企劃書的資料保存原則，所有紀錄送出後都<strong class="k">不能修改、不能刪除</strong>。填錯時：</p>
+ <ul class="plain">
+  <li>出廠檢測、現場回報填錯：通知品管主管在網頁後台將該筆<b class="t">作廢</b>並註明原因，再重新填一筆。作廢的紀錄仍會保留。</li>
+  <li>客訴內容需要補充：在客訴單用「補記」新增說明，不要重開一張。</li>
+ </ul>
+</section>
+
+<section id="s2">
+ <h2>二、品管人員</h2>
+ <p>選單：<b class="t">出廠檢測</b>（主要功能）、坍度調整申請、現場回報、今日紀錄、異常待辦、查詢。</p>
+ <figure class="menu"><img src="%%ur-qc%%" alt="品管人員圖文選單：出廠檢測、坍度調整申請、現場回報、今日紀錄、異常待辦、查詢" width="720" height="486"><figcaption>圖 2-1　品管人員的圖文選單</figcaption></figure>
+
+ <h3 id="s2-1">2.1　出廠檢測</h3>
+ <div class="duo">
+  <div>
+   <ol class="steps">
+    <li>點選單「出廠檢測」。</li>
+    <li><b class="t">出貨單號</b>：從下拉選單選今天的出貨單，或按旁邊的掃描鈕掃送貨單條碼。車號、配比、客戶、工地會自動帶出，請核對車號是否就是眼前這台車。</li>
+    <li><b class="t">配比編號</b>與<b class="t">設計坍度</b>由出貨單帶出。現場確認配比不同時可以改，修改會留下紀錄。</li>
+    <li>填實測值：一般混凝土填<b class="t">實測坍度</b>（cm）；配比為<b class="t">自充填混凝土</b>（SCC）時，欄位自動換成<b class="t">實測坍流度</b>（mm）。再填混凝土溫度與<b class="t">氯離子</b>含量。</li>
+    <li>拍照：坍度試驗與氯離子讀數，<strong class="k">至少一張，沒有照片不能送出</strong>。</li>
+    <li>按「送出」。不合格時會先跳出確認視窗，確定後才送出。</li>
+   </ol>
+   <p>每填一個數值，欄位下方立刻顯示判定：綠色「✔ 合格」或紅色「✕ 超出」，並列出允許範圍。判定標準見<a href="#s10-1">附錄 A</a>。</p>
+  </div>
+  <figure class="ph1"><img src="%%ma-inspection%%" alt="出廠檢測表單：實測坍度 21 cm 超出 15±4 cm，欄位紅框並顯示超出，溫度與氯離子合格" width="540" height="1169"><figcaption>圖 2-2　實測坍度超出允差，欄位立即標紅</figcaption></figure>
+ </div>
+ <div class="duo">
+  <div>
+   <h4>判定合格</h4>
+   <p>畫面顯示「判定合格，可出車」，聊天室收到同樣的回覆。按「下一車」直接開下一張空白表單。</p>
+   <h4>判定不合格</h4>
+   <p>系統自動通知「品管異常通知」群組，由品管主管決定放行或退回。<strong class="k">主管決定前，這台車不得出車。</strong>請先通知司機等候。</p>
+  </div>
+  <figure class="ph1"><img src="%%ma-inspection-ok%%" alt="出廠檢測送出後的結果頁：判定合格可出車，列出坍度、溫度、氯離子與標準" width="540" height="1169"><figcaption>圖 2-3　判定合格</figcaption></figure>
+ </div>
+
+ <h3 id="s2-2">2.2　不合格之後：重新檢測</h3>
+ <div class="duo">
+  <div>
+   <p>主管決定後，你會收到一張「品管主管決定」卡片（右圖）：</p>
+   <ul class="plain">
+    <li><b class="t">放行</b>：此車可出車，不必再做什麼。</li>
+    <li><b class="t">退回</b>：拌合人員調整後，按卡片上的「重新檢測」再檢測一次。調度安排補車後你也會收到通知。</li>
+   </ul>
+   <p>重新檢測的表單會鎖定原出貨單號，上方藍框顯示原紀錄編號與拌合人員登錄的調整內容。如果拌合人員還沒登錄，會顯示「尚未登錄」，可以先檢測，但最好先問清楚調整了什麼。</p>
+   <p>重新檢測仍不合格，流程從頭再走一次：再通知群組、再由主管決定。</p>
+  </div>
+  <figure class="ph1"><img src="%%uc-qc%%" alt="品管人員聊天室：送出出廠檢測後收到不合格回覆，接著收到品管主管退回的卡片附重新檢測按鈕，以及調度已安排補車的卡片" width="540" height="1009"><figcaption>圖 2-4　品管人員收到的通知</figcaption></figure>
+ </div>
+ <div class="shots">
+  <figure><img src="%%ua-retest%%" alt="重新檢測表單：上方顯示原紀錄已退回及調整內容，出貨單號鎖定，坍度 16 cm 合格" width="540" height="1169"><figcaption>圖 2-5　重新檢測表單</figcaption></figure>
+  <figure><img src="%%ua-ship-chain%%" alt="出貨單紀錄頁：同一張出貨單的原紀錄顯示退回、決定者、調整內容與補車，下方為重新檢測合格的紀錄" width="540" height="1580"><figcaption>圖 2-6　出貨單紀錄：原紀錄與重測串在一起</figcaption></figure>
+ </div>
+
+ <h3 id="s2-3">2.3　今日紀錄、異常待辦、查詢</h3>
+ <ul class="plain">
+  <li><b class="t">今日紀錄</b>：當天所有出廠檢測與現場回報，上方可切換日期。點任一筆進入<b class="t">出貨單紀錄</b>，同一張出貨單的檢測、現場回報、坍度調整、客訴全部列在一起。</li>
+  <li><b class="t">異常待辦</b>：等你重新檢測的車輛，以及當天的現場異常。</li>
+  <li><b class="t">查詢</b>：輸入出貨單號、車號、客戶或工地的任一部分，列出相符的出貨單。</li>
+ </ul>
+ <figure class="ph1 solo"><img src="%%ua-records%%" alt="今日紀錄：上方日期與統計，列出出廠檢測各筆的時間、配比、坍度、溫度與判定，下方為現場回報" width="540" height="1169"><figcaption>圖 2-7　今日紀錄</figcaption></figure>
+
+ <h3 id="s2-4">2.4　其他工作</h3>
+ <ul class="plain">
+  <li>現場回報：品管人員到工地時也可以回報，操作同<a href="#s3-2">3.2 節</a>。</li>
+  <li>坍度調整申請：操作同<a href="#s6-1">6.1 節</a>。</li>
+  <li>被指派處理客訴：操作見<a href="#s6-4">6.4 節</a>。</li>
+ </ul>
+</section>
+
+<section id="s3">
+ <h2>三、司機與現場人員</h2>
+ <p>選單：<b class="t">現場回報</b>（主要功能）、我的回報紀錄、今日出貨。</p>
+ <figure class="menu"><img src="%%ur-driver%%" alt="司機圖文選單：現場回報、我的回報紀錄、今日出貨" width="720" height="486"><figcaption>圖 3-1　司機的圖文選單</figcaption></figure>
+
+ <h3 id="s3-1">3.1　今日出貨</h3>
+ <div class="duo">
+  <div>
+   <p>列出<strong class="k">你所開車輛今天的出貨單</strong>，含配比、客戶、工地與方量。看不到出貨單時，可能是調度還沒匯入，或車輛主檔的司機不是你（例如臨時換車），請洽調度。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-driver-ships%%" alt="司機今日出貨：列出共 6 車，每筆顯示出貨單號、車號、配比、客戶、工地與方量" width="540" height="1169"><figcaption>圖 3-2　今日出貨</figcaption></figure>
+ </div>
+
+ <h3 id="s3-2">3.2　現場回報</h3>
+ <div class="duo">
+  <div>
+   <p>每車到工地澆置時回報一次，<strong class="k">一切正常也請回報「正常」</strong>，這是日後釐清責任的依據。</p>
+   <ol class="steps">
+    <li>點選單「現場回報」，選出貨單號。</li>
+    <li><b class="t">澆置位置</b>：點常用按鈕（例如「3F 樓板」）或自己輸入。</li>
+    <li><b class="t">狀況類別</b>：從下表六類選一個。</li>
+    <li><b class="t">狀況簡述</b>：可以用手機鍵盤的麥克風講話輸入。</li>
+    <li>拍照後按「送出」。</li>
+   </ol>
+   <p>選「正常」只存檔不通知；其他類別會同時通知「品管異常通知」群組。</p>
+  </div>
+  <figure class="ph1"><img src="%%ma-site%%" alt="現場回報表單：澆置位置 3F 樓板，狀況類別選要求加水，填寫要求加水者與簡述並附照片" width="540" height="1169"><figcaption>圖 3-3　現場回報（要求加水）</figcaption></figure>
+ </div>
+ <table class="stack">
+  <thead><tr><th>狀況類別</th><th>什麼時候選</th><th>主要處理人</th></tr></thead>
+  <tbody>
+   <tr><td>正常</td><td>順利澆置</td><td>—（只存檔）</td></tr>
+   <tr><td>等候過久</td><td>到場後等候卸料時間過長</td><td>調度</td></tr>
+   <tr><td>要求加水</td><td>工地人員要求加水</td><td>品管主管、業務</td></tr>
+   <tr><td>坍度不符</td><td>工地反映坍度太低或太高，<strong class="k">須填現場實測坍度</strong></td><td>品管主管、調度</td></tr>
+   <tr><td>泵送問題</td><td>泵浦車堵管、輸送困難</td><td>調度</td></tr>
+   <tr><td>其他</td><td>以上都不是</td><td>調度、業務</td></tr>
+  </tbody>
+ </table>
+
+ <h3 id="s3-3">3.3　工地要求加水</h3>
+ <div class="box-k"><p><strong class="k">工地要求加水時，必須拍照，並寫明是誰要求的</strong>（例如「工地主任 林先生」）。少一項就無法送出。加水會降低強度，日後強度不足的爭議，以這筆紀錄判斷責任歸屬。</p></div>
+ <p>能拍到加水過程最好；至少拍下車號與澆置位置。這類回報會直接通知品管主管與業務，業務可能會把它轉成客訴。</p>
+
+ <h3 id="s3-4">3.4　你會收到的通知</h3>
+ <div class="duo">
+  <div>
+   <ul class="plain">
+    <li>送出回報後的確認訊息。</li>
+    <li>你的車出廠檢測被退回、調度安排補車時，收到「調度已安排補車」。</li>
+    <li>你回報坍度不符的那車，坍度調整執行完成後收到結果（調整方式、藥劑量、調整後坍度）。</li>
+   </ul>
+   <p>「我的回報紀錄」可查看自己當天送出的回報。</p>
+  </div>
+  <figure class="ph1"><img src="%%uc-driver%%" alt="司機聊天室：送出現場回報後的確認回覆，以及坍度調整執行結果卡片" width="540" height="1009"><figcaption>圖 3-4　司機收到的通知</figcaption></figure>
+ </div>
+</section>
+
+<section id="s4">
+ <h2>四、拌合人員</h2>
+ <p>選單：<b class="t">待調整</b>（主要功能）、今日配比、拌合紀錄。需要你處理的事情有兩種，都會先收到通知卡片，也都列在「待調整」裡。</p>
+ <figure class="menu"><img src="%%ur-mixer%%" alt="拌合人員圖文選單：待調整、今日配比、拌合紀錄" width="720" height="486"><figcaption>圖 4-1　拌合人員的圖文選單</figcaption></figure>
+ <div class="shots">
+  <figure><img src="%%uc-mixer%%" alt="拌合人員聊天室：退回調整卡片附登錄調整按鈕，以及請執行坍度調整卡片附登錄執行結果按鈕" width="540" height="1009"><figcaption>圖 4-2　拌合人員收到的兩種通知</figcaption></figure>
+  <figure><img src="%%ua-todo-mixer%%" alt="待調整清單：退回待登錄調整一筆、坍度調整待執行一筆" width="540" height="1169"><figcaption>圖 4-3　待調整清單</figcaption></figure>
+ </div>
+
+ <h3 id="s4-1">4.1　出廠退回：登錄調整內容</h3>
+ <div class="duo">
+  <div>
+   <p>品管主管把不合格的車<b class="t">退回</b>時，你會收到「退回調整」卡片，列出超出的項目。</p>
+   <ol class="steps">
+    <li>依超出項目調整拌合（例如坍度偏高就減水）。</li>
+    <li>按卡片的「登錄調整」，或從「待調整」點該筆。</li>
+    <li>寫下調整內容，例如「用水量 −5 L/m³，強塑劑 +0.2%」，按「登錄調整內容」。</li>
+   </ol>
+   <p>送出後系統通知品管人員重新檢測。調整內容會顯示在品管人員的重新檢測表單上，<strong class="k">請寫具體數量</strong>，不要只寫「已調整」。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-mixer%%" alt="退回調整登錄：上方為原檢測紀錄，坍度 21 cm 超出，下方填寫調整內容" width="540" height="1169"><figcaption>圖 4-4　退回調整登錄</figcaption></figure>
+ </div>
+
+ <h3 id="s4-2">4.2　坍度調整：登錄執行結果</h3>
+ <div class="duo">
+  <div>
+   <p>坍度調整申請經品管主管<b class="t">認可</b>後，你會收到「請執行坍度調整」卡片，列出現場實測、目標坍度與建議方式。<strong class="k">沒有這張卡片，不得做任何調整。</strong></p>
+   <ol class="steps">
+    <li>按「登錄執行結果」。</li>
+    <li>選<b class="t">調整方式</b>：現場加強塑劑、回廠調整、未調整退回。</li>
+    <li>現場加強塑劑時填<b class="t">藥劑添加量</b>（L）。<strong class="k">超過每車上限（預設 3 L）不能在現場調整</strong>，請改選回廠調整或退回。</li>
+    <li>填調整後坍度，或拍調整後狀態照片，兩者至少一項。</li>
+    <li>按「登錄執行結果」。系統通知申請人、司機與群組。</li>
+   </ol>
+  </div>
+  <figure class="ph1"><img src="%%ua-adjust-exec%%" alt="坍度調整執行：上方為申請內容，選現場加強塑劑，藥劑添加量 2.5 L，調整後坍度 15，附照片與說明" width="540" height="1500"><figcaption>圖 4-5　坍度調整執行</figcaption></figure>
+ </div>
+ <p>「今日配比」列出各配比的設計坍度與今天的車數，備料時參考。</p>
+</section>
+
+<section id="s5">
+ <h2>五、調度</h2>
+ <p>選單：<b class="t">今日出車</b>（主要功能）、異常待辦、查詢、出貨清單匯入。</p>
+ <figure class="menu"><img src="%%ur-dispatch%%" alt="調度圖文選單：今日出車、異常待辦、查詢、出貨清單匯入" width="720" height="486"><figcaption>圖 5-1　調度的圖文選單</figcaption></figure>
+
+ <h3 id="s5-1">5.1　每天匯入出貨清單</h3>
+ <p>第一階段系統還沒連接訂單系統，<strong class="k">每天出車前要先匯入當天的出貨清單</strong>，品管人員和司機才選得到出貨單號。</p>
+ <ol class="steps">
+  <li>用電腦開網頁後台的「出貨清單」分頁（選單「出貨清單匯入」會直接開啟）。</li>
+  <li>第一次使用先按「下載範本」，之後每天依範本格式整理。</li>
+  <li>選檔案按「匯入」。同一出貨單號再匯入一次會更新該筆，不會重複。</li>
+  <li>有錯誤的列會顯示原因，多半是車號、配比、客戶、工地代號不在主檔中。請品管課補主檔後重新匯入。</li>
+ </ol>
+ <p>臨時加開的車也可以在同一頁逐筆建立。</p>
+
+ <h3 id="s5-2">5.2　今日出車</h3>
+ <div class="duo">
+  <div><p>列出今天所有出貨單。點任一筆可看該車的出廠檢測、現場回報與調整紀錄，回答工地詢問時很方便。</p></div>
+  <figure class="ph1"><img src="%%ua-shipments%%" alt="今日出車：共 16 車，每筆顯示出貨單號、車號、配比、客戶、工地與方量" width="540" height="1169"><figcaption>圖 5-2　今日出車</figcaption></figure>
+ </div>
+
+ <h3 id="s5-3">5.3　退回車輛安排補車</h3>
+ <div class="duo">
+  <div>
+   <p>品管主管把車<b class="t">退回</b>後，群組會出現「↩ 退回」卡片。安排好補車或改派後：</p>
+   <ul class="plain">
+    <li>在群組卡片按「已安排補車」，或</li>
+    <li>在「異常待辦」的「退回待安排補車」按「已安排補車」，可以填補車說明（例如「改派 KLB-2468 補車」）。</li>
+   </ul>
+   <p>系統通知送檢的品管人員與原車司機。一台車只需登錄一次，其他調度已登錄時會顯示由誰安排。</p>
+   <p>「異常待辦」也列出當天的現場異常，等候過久、泵送問題這兩類以調度為主要處理人。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-todo-dispatch%%" alt="調度異常待辦：退回待安排補車一筆附已安排補車按鈕，下方為今日現場異常" width="540" height="1169"><figcaption>圖 5-3　異常待辦</figcaption></figure>
+ </div>
+</section>
+
+<section id="s6">
+ <h2>六、業務與客服</h2>
+ <p>選單：<b class="t">客訴登錄</b>（主要功能）、坍度調整申請、客訴追蹤、現場回報查詢。現場回報只看得到<strong class="k">自己負責客戶</strong>的；客訴追蹤列出自己登錄或被指派處理的客訴。</p>
+ <figure class="menu"><img src="%%ur-sales%%" alt="業務圖文選單：客訴登錄、坍度調整申請、客訴追蹤、現場回報查詢" width="720" height="486"><figcaption>圖 6-1　業務的圖文選單</figcaption></figure>
+
+ <h3 id="s6-1">6.1　坍度調整申請</h3>
+ <p>現場坍度需要調整時，先看<strong class="k">是誰提出的</strong>：本公司人員判斷（業務、品管、司機回報）走坍度調整申請；買方工程人員、工地主任或監造要求，一律走客訴。</p>
+ <figure class="diag"><img src="%%d-slump%%" alt="坍度調整流程圖：本公司人員判斷時，依申請、品管主管核准、拌合人員執行、登錄結果辦理，駁回則不得調整；買方工程人員、工地主任或監造要求時，由業務登錄客訴，依客訴流程處理" width="1000" height="430"><figcaption>圖 6-2　坍度調整流程（取自企劃書）</figcaption></figure>
+ <div class="duo">
+  <div>
+   <ol class="steps">
+    <li>司機回報「坍度不符」後，群組卡片與出貨單紀錄頁都有「提出坍度調整申請」按鈕，按下後出貨單號與現場實測坍度自動帶入。也可以從選單直接開。</li>
+    <li><b class="t">要求來源</b>：業務判斷、品管判斷、司機回報。</li>
+    <li><b class="t">調整原因</b>：坍度損失（目標坍度自動帶入設計坍度）或施工需要放大坍度（自己填目標）。</li>
+    <li>選建議調整方式，寫說明，可附照片，按「送出申請」。</li>
+   </ol>
+   <p>申請送到群組，由品管主管或指定代理人認可。<strong class="k">認可前不得調整</strong>；被駁回會通知你。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-adjust%%" alt="坍度調整申請表單：由現場回報帶入，現場實測坍度 10，要求來源司機回報，調整原因坍度損失，目標坍度 15，建議現場加強塑劑" width="540" height="1500"><figcaption>圖 6-3　坍度調整申請</figcaption></figure>
+ </div>
+ <div class="duo">
+  <div>
+   <h4>買方要求調整時</h4>
+   <p>要求來源選了買方工程人員、工地主任或監造，表單會出現橙色提示，「送出申請」按鈕停用。按「改為登錄客訴」，問題類別自動帶入「坍度調整要求」，依<a href="#s6-2">6.2 節</a>登錄。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-adjust-buyer%%" alt="要求來源選監造時，表單顯示須走客訴處理的提示與改為登錄客訴按鈕" width="540" height="1169"><figcaption>圖 6-4　買方要求須改走客訴</figcaption></figure>
+ </div>
+
+ <h3 id="s6-2">6.2　客訴登錄</h3>
+ <div class="duo">
+  <div>
+   <p>接到客戶反映時立即登錄，越早登錄，越能保留現場證據。</p>
+   <ol class="steps">
+    <li>從選單「客訴登錄」開啟；若是現場回報轉來的，在群組卡片或出貨單紀錄頁按「轉成客訴」，出貨單、照片、描述會自動帶入。</li>
+    <li>填<b class="t">提訴人</b>與聯絡電話。</li>
+    <li><b class="t">關聯出貨單號</b>：輸入後按「＋」，可加多筆。加入後下方顯示該車的出廠檢測數據，可以先判斷問題比較可能出在出廠品質還是現場施工。</li>
+    <li>選<b class="t">問題類別</b>，寫問題簡述，附照片，按「登錄客訴」。</li>
+   </ol>
+   <p>登錄後系統給一個<b class="t">客訴編號</b>（例如 <code>C-20261220-001</code>），並通知品管主管指派處理人。類別為「強度不足」「現場加水」，或由「要求加水」現場回報轉來的客訴，會同時通知高層主管。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-complaint%%" alt="客訴登錄表單：由現場回報轉入，提訴人、電話、關聯出貨單 S-1220-0156、問題類別現場加水、問題簡述已帶入" width="540" height="1500"><figcaption>圖 6-5　客訴登錄（由現場回報轉入）</figcaption></figure>
+ </div>
+ <p>問題類別：裂縫、強度不足、坍度不符、坍度調整要求、送貨延遲、數量不足、服務態度、現場加水、其他。</p>
+
+ <h3 id="s6-3">6.3　客訴追蹤</h3>
+ <div class="duo">
+  <div>
+   <p>「客訴追蹤」列出你登錄或被指派處理的客訴與處理狀態，可切換「未結案／全部」。點任一筆看詳細內容與處理歷程，你也可以「補記」新的狀況（例如客戶又來電）。</p>
+   <p>結案時會收到「客訴已結案，請回覆客戶」通知，<strong class="k">請依處理結果回覆客戶</strong>。</p>
+  </div>
+  <figure class="ph1"><img src="%%uc-sales%%" alt="業務聊天室：送出客訴的確認回覆，以及客訴已結案請回覆客戶的卡片" width="540" height="1009"><figcaption>圖 6-6　業務收到的通知</figcaption></figure>
+ </div>
+
+ <h3 id="s6-4">6.4　被指派處理客訴時</h3>
+ <div class="duo">
+  <div>
+   <p>這一節適用於所有被品管主管指派為<b class="t">處理人</b>的同仁（多半是品管人員）。被指派時會收到「您被指派處理客訴」卡片。</p>
+   <ol class="steps">
+    <li>按「開啟客訴單」，看客訴內容、出廠檢測紀錄與照片。</li>
+    <li>每做一件事（勘查、取樣、試驗、與客戶溝通）就在「處理情形」寫下來按「補記」。系統自動加上時間與姓名，第一次補記後狀態變成「處理中」。</li>
+    <li>處理完畢，寫結論後按「送出待覆核」，由品管主管確認結案。</li>
+   </ol>
+   <div class="box-k"><p><strong class="k">客訴超過 3 天沒有更新（補記或狀態變更），每天早上 8 點會提醒你和品管主管</strong>，直到有新的補記為止。</p></div>
+  </div>
+  <figure class="ph1"><img src="%%ua-complaint-handler%%" alt="處理人看到的客訴單：上方為處理階段與客訴內容，處理歷程一筆，下方有補記與送出待覆核按鈕" width="540" height="1500"><figcaption>圖 6-7　處理人的客訴單</figcaption></figure>
+ </div>
+</section>
+
+<section id="s7">
+ <h2>七、品管主管</h2>
+ <p>選單：今日彙總、<b class="t">待決定</b>（主要功能）、客訴管理、查詢、品質統計、網頁後台。需要你決定的事情都會出現在「品管異常通知」群組，<strong class="k">直接在群組卡片按按鈕即可</strong>，不用另外開表單。</p>
+ <figure class="menu"><img src="%%ur-qc-manager%%" alt="品管主管圖文選單：今日彙總、待決定、客訴管理、查詢、品質統計、網頁後台" width="720" height="486"><figcaption>圖 7-1　品管主管的圖文選單</figcaption></figure>
+
+ <h3 id="s7-1">7.1　出廠不合格：放行或退回</h3>
+ <div class="duo">
+  <div>
+   <p>群組出現紅色「出廠檢測不合格，待決定」卡片，列出出貨單、車號、配比、客戶、工地與各項數值，超出的項目以紅字標示。</p>
+   <ul class="plain">
+    <li>按<b class="t">放行</b>：此車可出車，通知送檢的品管人員。</li>
+    <li>按<b class="t">退回</b>：通知品管人員與拌合人員，群組出現退回卡片，調度可在上面按「已安排補車」。</li>
+   </ul>
+   <p>想先看照片再決定，從「待決定」點該筆，頁面會列出完整數據與照片，下方有同樣的放行、退回按鈕。</p>
+   <div class="box-k"><p><strong class="k">決定只能做一次，不能撤回。</strong>兩位主管同時按時，以先按的為準。放行的紀錄會記下你的姓名與時間，請在合理範圍內才放行。</p></div>
+  </div>
+  <figure class="ph1"><img src="%%uc-group-fail%%" alt="品管異常通知群組：出廠檢測不合格卡片附放行與退回按鈕，主管按退回後出現退回卡片，調度按已安排補車，再出現調度已安排補車卡片" width="540" height="1300"><figcaption>圖 7-2　群組中的不合格處理</figcaption></figure>
+ </div>
+ <div class="shots">
+  <figure><img src="%%ma-decide%%" alt="品管主管的出廠不合格決定頁：列出車號、配比、檢測人員與各項數值，下方有放行與退回按鈕" width="540" height="1169"><figcaption>圖 7-3　出廠不合格決定頁</figcaption></figure>
+  <figure><img src="%%ua-todo-mgr%%" alt="品管主管待決定清單：出廠不合格待決定、坍度調整待認可、今日現場異常各一筆" width="540" height="1169"><figcaption>圖 7-4　待決定清單</figcaption></figure>
+ </div>
+
+ <h3 id="s7-2">7.2　坍度調整：認可或駁回</h3>
+ <div class="duo">
+  <div>
+   <p>群組出現藍色「坍度調整申請，待認可」卡片。確認申請原因、現場實測與目標坍度合理後，按<b class="t">認可</b>或<b class="t">駁回</b>。</p>
+   <ul class="plain">
+    <li>認可：通知拌合人員執行。</li>
+    <li>駁回：通知申請人，不得調整。需要寫駁回原因時，從「待決定」開啟認可頁，在「駁回原因」欄填寫後再按駁回，原因會記在申請紀錄上。</li>
+   </ul>
+   <p>你不在時，由後台設定的<b class="t">代理人</b>認可。代理人只能認可坍度調整，出廠不合格的放行退回仍須由品管主管決定。</p>
+  </div>
+  <figure class="ph1"><img src="%%uc-group-site%%" alt="群組中的坍度調整：司機回報坍度不符卡片附提出坍度調整申請按鈕，業務提出的坍度調整申請卡片附認可與駁回按鈕，主管認可後出現已認可卡片" width="540" height="1640"><figcaption>圖 7-5　群組中的坍度調整</figcaption></figure>
+ </div>
+ <figure class="ph1 solo"><img src="%%ua-approve%%" alt="坍度調整認可頁：列出申請內容，下方有駁回原因欄、認可與駁回按鈕" width="540" height="1169"><figcaption>圖 7-6　坍度調整認可頁</figcaption></figure>
+
+ <h3 id="s7-3">7.3　客訴：指派與覆核</h3>
+ <figure class="diag"><img src="%%d-flow%%" alt="客訴處理流程：登錄、指派、處理中、待覆核、結案；指派後三天未更新會提醒；覆核未通過退回處理中" width="1000" height="240"><figcaption>圖 7-7　客訴處理流程（取自企劃書）</figcaption></figure>
+ <div class="duo">
+  <div>
+   <ol class="steps">
+    <li><b class="t">指派</b>：收到「新客訴，請指派處理人」後，按「開啟客訴單」，在「指派處理人」選人按「指派」。需要換人時按「重新指派」。</li>
+    <li><b class="t">追蹤</b>：「客訴管理」列出所有未結案客訴。客訴超過 3 天沒有更新，每天早上 8 點你和處理人都會收到逾期提醒。</li>
+    <li><b class="t">覆核</b>：處理人送出待覆核後，你會收到通知。看完處理歷程：
+     <ul class="plain"><li>同意就按「覆核結案」，系統帶入結案日期並通知登錄的業務回覆客戶。</li><li>需要補充就在處理情形寫明缺什麼，按「退回補充」，狀態回到「處理中」。</li></ul></li>
+   </ol>
+   <p>你也可以直接登錄客訴，操作同<a href="#s6-2">6.2 節</a>。</p>
+  </div>
+  <figure class="ph1"><img src="%%ua-complaint-review%%" alt="品管主管覆核客訴：狀態待覆核，處理歷程兩筆，下方有指派處理人、補記、覆核結案與退回補充" width="540" height="1500"><figcaption>圖 7-8　覆核客訴</figcaption></figure>
+ </div>
+
+ <h3 id="s7-4">7.4　今日彙總與網頁後台</h3>
+ <div class="duo">
+  <div>
+   <ul class="plain">
+    <li><b class="t">今日彙總</b>：點選單或在聊天室輸入「今日彙總」，立即回覆當天出車、不合格、現場異常、坍度調整、待處理客訴的數字。週一到週六 17:00 也會自動推送一次。</li>
+    <li><b class="t">網頁後台</b>：用電腦開比較方便。可依日期、客戶、工地、結果查詢並匯出 Excel，單車紀錄可列印成附照片的 PDF；也在這裡作廢填錯的紀錄、核准身分綁定、維護主檔與判定標準。後台的初始設定與各分頁說明見<a href="https://cschangtw.github.io/Sin_Cheng/manual.html#s9">部署操作手冊第九章</a>。</li>
+   </ul>
+  </div>
+  <figure class="ph1"><img src="%%uc-mgr%%" alt="品管主管聊天室：新客訴請指派處理人卡片、客訴待覆核卡片、今日品管彙總卡片" width="540" height="1580"><figcaption>圖 7-9　品管主管收到的通知</figcaption></figure>
+ </div>
+ <figure class="wide"><img src="%%mx-query%%" alt="網頁後台查詢頁：依日期區間、客戶、工地、結果篩選出廠檢測紀錄，可匯出 Excel 與列印單車紀錄" width="1100" height="705"><figcaption>圖 7-10　網頁後台的查詢（實際畫面，示意資料）</figcaption></figure>
+</section>
+
+<section id="s8">
+ <h2>八、高層主管</h2>
+ <p>選單：<b class="t">經營彙總</b>（主要功能）、週報月報、重大異常、客訴總覽、品質趨勢、查詢。高層主管只查看，不需要操作流程。</p>
+ <figure class="menu"><img src="%%ur-executive%%" alt="高層主管圖文選單：經營彙總、週報月報、重大異常、客訴總覽、品質趨勢、查詢" width="720" height="486"><figcaption>圖 8-1　高層主管的圖文選單</figcaption></figure>
+ <div class="shots">
+  <figure><img src="%%ua-summary%%" alt="經營彙總：今日出車、不合格、現場異常、客訴待處理，以及近 7 日出廠合格率、不合格、新客訴與平均結案天數" width="540" height="1169"><figcaption>圖 8-2　經營彙總</figcaption></figure>
+  <figure><img src="%%uc-exec%%" alt="高層主管聊天室：重大異常客訴（現場加水）卡片，以及每週品質報告卡片" width="540" height="1280"><figcaption>圖 8-3　重大異常與週報</figcaption></figure>
+ </div>
+ <ul class="plain">
+  <li><b class="t">經營彙總</b>：今天的出車、不合格、現場異常、待處理客訴，以及近 7 日的出廠合格率、新客訴與平均結案天數。</li>
+  <li><b class="t">重大異常</b>：以下情況系統會主動通知你。
+   <ul class="plain"><li>當天出廠不合格達 2 車（車數由品管主管設定），當天只通知一次。</li><li>客訴類別為「強度不足」或「現場加水」。</li><li>由「要求加水」現場回報轉成的客訴。</li></ul></li>
+  <li><b class="t">週報</b>：每週一 08:00 推送近 7 日的出車、合格率、現場異常與客訴結案情形。</li>
+  <li>週報月報、品質趨勢會開啟網頁後台的統計頁，用電腦看圖表較清楚。</li>
+ </ul>
+</section>
+
+<section id="s9">
+ <h2>九、通知一覽</h2>
+ <p>下表是系統會發出的所有通知。「群組」指「品管異常通知」群組；「個人」是官方帳號一對一的聊天室。</p>
+ <table class="stack">
+  <thead><tr><th>發生的事</th><th>誰收到</th><th>收到什麼</th></tr></thead>
+  <tbody>
+   <tr><td>出廠檢測不合格</td><td>群組</td><td>不合格卡片，附放行、退回按鈕</td></tr>
+   <tr><td>主管放行或退回</td><td>群組；送檢品管人員（個人）</td><td>決定結果；退回時附重新檢測按鈕</td></tr>
+   <tr><td>主管退回</td><td>拌合人員（個人）</td><td>退回調整卡片，附登錄調整按鈕</td></tr>
+   <tr><td>拌合人員登錄調整</td><td>送檢品管人員（個人）</td><td>請重新檢測</td></tr>
+   <tr><td>調度安排補車</td><td>送檢品管人員、原車司機（個人）</td><td>已安排補車與說明</td></tr>
+   <tr><td>現場回報（正常以外）</td><td>群組</td><td>現場回報卡片，附轉成客訴；坍度不符另附坍度調整申請</td></tr>
+   <tr><td>坍度調整申請</td><td>群組</td><td>申請卡片，附認可、駁回按鈕</td></tr>
+   <tr><td>坍度調整認可</td><td>拌合人員（個人）</td><td>請執行坍度調整，附登錄執行結果按鈕</td></tr>
+   <tr><td>坍度調整駁回</td><td>申請人（個人）</td><td>駁回通知，不得調整</td></tr>
+   <tr><td>坍度調整執行完成</td><td>群組；申請人、司機（個人）</td><td>調整方式、藥劑量、調整後坍度</td></tr>
+   <tr><td>新客訴</td><td>品管主管（個人）</td><td>請指派處理人</td></tr>
+   <tr><td>客訴指派</td><td>處理人（個人）</td><td>您被指派處理客訴</td></tr>
+   <tr><td>客訴送出待覆核</td><td>品管主管（個人）</td><td>客訴待覆核</td></tr>
+   <tr><td>客訴退回補充</td><td>處理人（個人）</td><td>請補充處理</td></tr>
+   <tr><td>客訴結案</td><td>登錄人（個人）</td><td>客訴已結案，請回覆客戶</td></tr>
+   <tr><td>客訴超過 3 天未更新</td><td>處理人、品管主管（個人）</td><td>每天 08:00 逾期提醒</td></tr>
+   <tr><td>重大異常</td><td>高層主管（個人）</td><td>見第八章</td></tr>
+   <tr><td>每日彙總</td><td>品管主管（個人）</td><td>週一至週六 17:00</td></tr>
+   <tr><td>每週報告</td><td>高層主管（個人）</td><td>每週一 08:00</td></tr>
+  </tbody>
+ </table>
+ <p>群組裡的通知是依群組人數計費的，<strong class="k">請勿把官方帳號拉進其他群組</strong>，也不要在官方帳號聊天室發送與作業無關的訊息。</p>
+</section>
+
+<section id="s10">
+ <h2>十、常見問題</h2>
+ <table class="stack">
+  <thead><tr><th>狀況</th><th>處理</th></tr></thead>
+  <tbody>
+   <tr><td>輸入員編後回覆「查無員工編號」</td><td>確認員編是否正確（英文字母大小寫不影響）。仍查不到，請品管課先在主檔建立你的資料</td></tr>
+   <tr><td>聊天室下方沒有選單</td><td>關掉聊天室重開；仍沒有，請品管課確認是否已核准</td></tr>
+   <tr><td>出貨單號選不到</td><td>調度還沒匯入當天出貨清單；司機另需確認車輛主檔的司機是自己</td></tr>
+   <tr><td>按送出沒有反應</td><td>看畫面下方提示，通常是必填欄位或照片沒填</td></tr>
+   <tr><td>送出後聊天室沒有回覆</td><td>表單可能不是從圖文選單開的。到「今日紀錄」確認有沒有這筆，有就表示已存檔</td></tr>
+   <tr><td>數值填錯已送出</td><td>請品管主管在後台作廢，再重新填一筆（見 1.7 節）</td></tr>
+   <tr><td>出現「您的身分沒有這項功能」</td><td>這個功能不屬於你的身分。需要使用請洽品管課調整身分</td></tr>
+   <tr><td>按群組卡片按鈕後顯示「此車已由某某決定」</td><td>已有其他主管先處理，不需再按</td></tr>
+   <tr><td>照片顯示不出來</td><td>照片連結 15 分鐘後失效，重新整理頁面即可</td></tr>
+   <tr><td>工地沒有訊號</td><td>照填照送，恢復連線後重新開啟表單自動補送（見 1.6 節）</td></tr>
+   <tr><td>換手機</td><td>新手機登入同一個 LINE 帳號即可，不用重新綁定</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="s11">
+ <h2>附錄</h2>
+ <h3 id="s10-1">A.　出廠檢測判定標準（預設值）</h3>
+ <table class="stack">
+  <thead><tr><th>項目</th><th>標準</th></tr></thead>
+  <tbody>
+   <tr><td>坍度</td><td>設計坍度 5 cm 以下 ±1.5 cm；5 cm 以上至 10 cm ±2.5 cm；超過 10 cm ±4 cm（參考 <b class="t">CNS 3090</b>）</td></tr>
+   <tr><td>坍流度（SCC）</td><td>設計值 ±75 mm</td></tr>
+   <tr><td>混凝土溫度</td><td>32 °C 以下；個別工地契約另有規定時，依工地設定</td></tr>
+   <tr><td>氯離子</td><td>鋼筋混凝土 0.15 kg/m³ 以下；無筋混凝土 0.30 kg/m³ 以下</td></tr>
+  </tbody>
+ </table>
+ <p>以上為系統預設值，<strong class="k">以品管主管在後台確認後的設定為準</strong>，表單上顯示的允許範圍就是目前的設定。</p>
+ <h3 id="s10-2">B.　名詞</h3>
+ <table class="stack">
+  <thead><tr><th>名詞</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td><b class="t">官方帳號</b></td><td>「新晟水泥 品管系統」LINE 帳號，所有通知由它發出</td></tr>
+   <tr><td><b class="t">圖文選單</b></td><td>官方帳號聊天室下方的功能按鈕，依身分不同</td></tr>
+   <tr><td><b class="t">LIFF 表單</b></td><td>在 LINE 裡開啟的填報頁面，以 LINE 帳號自動辨識身分</td></tr>
+   <tr><td><b class="t">出貨單號</b></td><td>每車一號，串起出廠檢測、現場回報、坍度調整與客訴</td></tr>
+   <tr><td><b class="t">放行／退回</b></td><td>出廠不合格時品管主管的決定：放行可出車；退回須調整並重新檢測</td></tr>
+   <tr><td><b class="t">認可／駁回</b></td><td>坍度調整申請的決定，由品管主管或代理人做出</td></tr>
+   <tr><td><b class="t">作廢</b></td><td>填錯的紀錄由品管主管註明原因後作廢，紀錄仍保留</td></tr>
+   <tr><td><b class="t">補登</b></td><td>離線暫存後補送、且晚於發生時間 10 分鐘以上的現場回報</td></tr>
+  </tbody>
+ </table>
+</section>
+
+ </main>
+</div>
+
+<footer><div class="in"><img src="%%mark%%" alt="" width="40" height="30">AI土建工程應用　預拌廠品管 LINE 系統使用者操作手冊。手冊中的人名、員工編號、車號、客戶、工地與出貨單號均為示意資料；系統畫面取自開發環境。</div></footer>
+
+<button id="tocbtn" type="button" aria-controls="tocpanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
+<div id="tocpanel" aria-hidden="true"><div class="shade"></div><div class="box" role="dialog" aria-label="目錄"><div class="hd"><span>目錄</span><button type="button" id="tocx" aria-label="關閉">×</button></div><nav id="toc2"></nav></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const items=$$('main h2, main h3[id]').map(h=>({id:h.id||h.parentElement.id,t:h.textContent,sub:h.tagName=='H3'}));
+const links=items.map(i=>`<a href="#${i.id}" data-id="${i.id}" class="${i.sub?'lv2':''}">${esc(i.t)}</a>`).join('');
+$('#toc').innerHTML=links;$('#toc2').innerHTML=links;
+const panel=$('#tocpanel'),btn=$('#tocbtn');
+const openP=o=>{panel.classList.toggle('on',o);panel.setAttribute('aria-hidden',!o);btn.setAttribute('aria-expanded',o);if(o){$('#tocx').focus();panel.querySelector('a.on')?.scrollIntoView({block:'center'})}};
+btn.addEventListener('click',()=>openP(true));
+$('#tocx').addEventListener('click',()=>openP(false));
+panel.querySelector('.shade').addEventListener('click',()=>openP(false));
+$('#toc2').addEventListener('click',e=>{if(e.target.closest('a'))openP(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape')openP(false)});
+const targets=items.map(i=>document.getElementById(i.id)).filter(Boolean);
+const mark=id=>$$('#toc a,#toc2 a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
+const spy=()=>{let cur=targets[0]?.id;for(const t of targets){if(t.getBoundingClientRect().top<140)cur=t.id}mark(cur)};
+addEventListener('scroll',spy,{passive:true});spy();
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#'+b.dataset.copy).textContent);b.textContent='已複製'}catch{b.textContent='無法複製'}setTimeout(()=>b.textContent='複製',1600)}));
+}
+</script>
+</body>
+</html>
