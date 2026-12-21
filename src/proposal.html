@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RMC品管 LINE 企劃書</title>
 <meta name="claude:search" content="RMC預拌混凝土廠品管系統導入 LINE 官方帳號的企劃書，內容包含 LINE 官方帳號的優點、申設手續與費用，資料庫設置方案評估、預期效益、風險評估與因應對策，以及出廠檢測、現場回報、客訴處理三種 LIFF 表單的欄位、判定規則、通知機制、技術規格與分階段時程。附有可操作的手機畫面示意、螢幕截圖、架構圖，以及另一個 LINE 模擬示範頁的連結。桌機左側有章節目錄，手機以浮動按鈕開啟目錄。">
-<link rel="icon" type="image/png" href="%%fav%%">
+<link rel="icon" type="image/png" href="%%rmc-fav%%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ ol.plain li,ul.plain li{margin-bottom:6px}
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-left))}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;text-decoration:none;color:var(--ink);letter-spacing:.04em}
-.logo img{height:26px;width:auto}
+.logo img{height:34px;width:auto}
 .logo i{font-style:normal;color:var(--brand)}
 .ver{font-size:13px;color:var(--mut)}
 @media(max-width:560px){.ver{display:none}}
@@ -119,14 +119,14 @@ figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 .gax div{display:flex;justify-content:space-between}
 footer{border-top:1px solid var(--line);padding:22px max(4vw,16px) 90px;font-size:14px;color:var(--mut)}
 footer .in{max-width:1320px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-footer img{height:30px;width:auto}
+footer img{height:32px;width:auto}
 
 /* phone mock */
 .ph{background:#0c0d0e;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px #3a3d41;max-width:360px;margin:0 auto;width:100%}
 .scr{position:relative;height:640px;border-radius:26px;overflow:hidden;overflow:clip;background:#8aa4c8;display:flex;flex-direction:column;color:#111;font-size:15px;line-height:1.55}
 .bar{background:#fff;padding:22px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e3e3e3;flex:none}
 .av{width:32px;height:32px;border-radius:50%;background:#4a5560;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;flex:none}
-.av.lg{background:#fff url(%%mark%%) center/74% auto no-repeat;box-shadow:inset 0 0 0 1px #e5e5e5}
+.av.lg{background:#fff url(%%rmc-mark%%) center/100% auto no-repeat;box-shadow:inset 0 0 0 1px #e5e5e5}
 .bar b{font-size:15px;line-height:1.2}.bar small{display:block;color:#777;font-size:12px}
 .chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:9px}
 .chat>*{flex:none}
@@ -188,7 +188,7 @@ form.f{flex:1;overflow-y:auto;padding:10px 14px 16px;display:flex;flex-direction
 <body>
 
 <header class="top">
- <a class="logo" href="#top"><img src="%%mark%%" alt="" width="34" height="26"><span>RMC<i>•</i>企劃書</span></a>
+ <a class="logo" href="#top"><img src="%%rmc-mark%%" alt="" width="34" height="34"><span>RMC<i>•</i>企劃書</span></a>
  <span class="ver">第 2.5 版　2026 年 12 月 20 日</span>
 </header>
 
@@ -932,7 +932,7 @@ function judgeSlump(design, actual) {
  </main>
 </div>
 
-<footer><div class="in"><img src="%%mark%%" alt="" width="40" height="30">RMC　品管課　本企劃書中的出貨單號、車號、客戶、工地、人名、電話均為示意資料。</div></footer>
+<footer><div class="in"><img src="%%rmc-mark%%" alt="" width="32" height="32">RMC　品管課　本企劃書中的出貨單號、車號、客戶、工地、人名、電話均為示意資料。</div></footer>
 
 <button id="tocbtn" type="button" aria-controls="tocpanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
 <div id="tocpanel" aria-hidden="true"><div class="shade"></div><div class="box" role="dialog" aria-label="目錄"><div class="hd"><span>目錄</span><button type="button" id="tocx" aria-label="關閉">×</button></div><nav id="toc2"></nav></div></div>
