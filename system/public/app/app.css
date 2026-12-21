@@ -64,3 +64,7 @@ input.ng { border-color: var(--red); background: #fff5f5; }
 .devbar { background: #fffbe6; border: 1px dashed #e0b400; border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px; }
 .devbar select { padding: 4px; width: auto; }
 .note { border-left: 3px solid var(--line); padding-left: 10px; margin: 8px 0; font-size: 14px; }
+
+/* 勾選列（事後補登、電話決定） */
+.chk { display: flex; align-items: center; gap: 8px; font-weight: 600; min-height: 40px; cursor: pointer; }
+.chk input { width: 22px; height: 22px; margin: 0; padding: 0; flex: none; }

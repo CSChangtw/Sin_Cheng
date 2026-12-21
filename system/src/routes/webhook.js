@@ -141,6 +141,10 @@ async function onPostback(ev) {
       const r = await inspection.decide(u, id, p.get('v'));
       return line.reply(ev.replyToken, flex.inspectionDecided(r, u.name));
     }
+    case 'phoneok': {
+      const r = await inspection.confirmPhone(u, id);
+      return line.reply(ev.replyToken, text(`✔ 已確認 ${r.ship_no} 的電話決定「${r.result}」。`));
+    }
     case 'resupply': {
       const r = await inspection.resupply(u, id);
       return line.reply(ev.replyToken, flex.resupplyNotice(r, u.name, r.dispatch_note));

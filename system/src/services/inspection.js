@@ -9,6 +9,59 @@ const { httpError } = require('../auth');
 const { getShipment, empName, attachPhotos, num, requireFields } = require('./common');
 const { ymd, liffUrl } = require('../util');
 
+// ── 主管電話決定的事後補登 ──
+// 系統或網路故障時，不合格車輛以電話請品管主管決定，事後由品管人員或主管本人補登。
+// 品管人員補登時，記錄為「電話決定（待主管確認）」，並請該主管在 LINE 確認。
+const PHONE_REASONS = ['系統故障', '網路中斷', '主管無法使用 LINE', '其他'];
+const LATE_DAYS = 7;          // 事後補登最多回溯天數
+const CLOCK_SKEW = 2 * 60_000; // 容許手機時鐘誤差
+
+function parseTime(v, label) {
+  const d = v ? new Date(v) : null;
+  if (!d || isNaN(d.getTime())) throw httpError(400, `請填寫${label}`);
+  if (d.getTime() > Date.now() + CLOCK_SKEW) throw httpError(400, `${label}不可晚於現在`);
+  if (d.getTime() < Date.now() - LATE_DAYS * 86400_000) throw httpError(400, `${label}超過 ${LATE_DAYS} 天，無法補登，請洽品管主管`);
+  return d.getTime() > Date.now() ? new Date() : d;
+}
+
+/** 檢查電話決定內容；notBefore 為檢測時間（決定不可早於檢測） */
+async function parsePhone(p, notBefore) {
+  if (!p || typeof p !== 'object') throw httpError(400, '請填寫電話決定內容');
+  if (!['放行', '退回'].includes(p.value)) throw httpError(400, '請選擇主管決定（放行或退回）');
+  const mgr = await db.one(`SELECT emp_no, name FROM employee WHERE emp_no = $1 AND role = 'qc_manager' AND active`, [p.decided_by]);
+  if (!mgr) throw httpError(400, '請選擇做決定的品管主管');
+  const at = parseTime(p.decided_at, '主管決定時間');
+  if (at.getTime() < new Date(notBefore).getTime() - CLOCK_SKEW) throw httpError(400, '主管決定時間不可早於檢測時間');
+  const reason = String(p.reason || '').trim();
+  if (!reason) throw httpError(400, '請選擇改用電話的原因');
+  const note = String(p.note || '').trim();
+  if (reason === '其他' && !note) throw httpError(400, '原因選「其他」時請填寫說明');
+  return { value: p.value, mgr, at, reason: note ? `${reason}：${note}` : reason };
+}
+
+/** 寫入電話決定（呼叫端已鎖定紀錄） */
+async function writePhone(q, id, ph, user) {
+  const self = user.role === 'qc_manager' && user.emp_no === ph.mgr.emp_no; // 主管本人補登即視為已確認
+  return (await q.query(
+    `UPDATE qc_inspection SET result = $2, decided_by = $3, decided_at = $4, decide_channel = '電話',
+       phone_reason = $5, phone_recorded_by = $6, phone_recorded_at = now(),
+       phone_confirmed_by = $7::varchar, phone_confirmed_at = CASE WHEN $8 THEN now() END
+     WHERE id = $1 RETURNING *`,
+    [id, ph.value, ph.mgr.emp_no, ph.at, ph.reason, user.emp_no, self ? user.emp_no : null, self])).rows[0];
+}
+
+async function notifyPhone(rec, ship, user) {
+  const mgrName = await empName(rec.decided_by);
+  await notify.toGroup(flex.phoneDecided(rec, ship, mgrName, user.name), 'phone_decision');
+  if (!rec.phone_confirmed_at) {
+    await notify.toEmp(rec.decided_by, flex.phoneConfirmRequest(rec, ship, user.name), 'phone_confirm_request');
+  }
+  if (rec.inspector !== user.emp_no) {
+    await notify.toEmp(rec.inspector, flex.inspectionResultToInspector(rec, `${mgrName}（電話）`), 'inspection_result');
+  }
+  if (rec.result === '退回') await notify.toRole('mixer', flex.mixerAdjustRequest(rec), 'mixer_adjust');
+}
+
 async function create(user, b) {
   requireFields(b, { ship_no: '出貨單號', temp_c: '混凝土溫度', chloride: '氯離子' });
   const ship = await getShipment(b.ship_no);
@@ -28,6 +81,11 @@ async function create(user, b) {
 
   const retestOf = b.retest_of ? Number(b.retest_of) : null;
 
+  // 事後補登：實際檢測時間寫入 created_at（統計與當日彙總依此日期），實際輸入時間寫入 entered_at
+  const late = b.late_entry === true || b.late_entry === 'true' || b.late_entry === '1';
+  const inspectedAt = late ? parseTime(b.occurred_at, '實際檢測時間') : null;
+  if (b.phone_decision && !late) throw httpError(400, '電話決定只能隨事後補登一起送出；已在系統中的待決定紀錄請用「補登電話決定」');
+
   const judge = judgeInspection({
     isScc, isRc: mix.is_rc, slumpDesign, slumpActual: b.slump_actual,
     flowDesign: mix.flow_design, flowActual: b.flow_actual,
@@ -35,6 +93,7 @@ async function create(user, b) {
   }, s.standards);
   judge.standards = s.standards;
   const result = judge.pass ? '合格' : '待決定';
+  const phone = late && !judge.pass && b.phone_decision ? await parsePhone(b.phone_decision, inspectedAt) : null;
 
   const rec = await db.tx(async (q) => {
     // 鎖住出貨單，避免同一車同時送出兩筆（例如離線補送與重新送出重疊）
@@ -56,24 +115,69 @@ async function create(user, b) {
     }
     const r = (await q.query(
       `INSERT INTO qc_inspection(ship_no, truck_no, mix_code, slump_design, slump_design_changed, slump_actual,
-         flow_design, flow_actual, temp_c, chloride, judge_detail, result, retest_of, inspector)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
+         flow_design, flow_actual, temp_c, chloride, judge_detail, result, retest_of, inspector,
+         late_entry, entered_at, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16, coalesce($17, now())) RETURNING *`,
       [ship.ship_no, ship.truck_no, mixCode, isScc ? null : slumpDesign, slumpChanged,
         isScc ? null : num(b.slump_actual), isScc ? mix.flow_design : null, isScc ? num(b.flow_actual) : null,
-        num(b.temp_c), num(b.chloride), JSON.stringify(judge), result, retestOf, user.emp_no])).rows[0];
+        num(b.temp_c), num(b.chloride), JSON.stringify(judge), result, retestOf, user.emp_no,
+        late, late ? new Date() : null, inspectedAt])).rows[0];
     await attachPhotos(q, 'inspection', r.id, photoIds, user.emp_no);
     await audit.log(q, { table: 'qc_inspection', id: r.id, action: 'insert', actor: user.emp_no, after: r });
     if (slumpChanged) {
       await audit.log(q, { table: 'qc_inspection', id: r.id, action: 'slump_design_change', actor: user.emp_no,
         before: { slump_design: mix.slump_design }, after: { slump_design: slumpDesign } });
     }
+    if (phone) {
+      const p = await writePhone(q, r.id, phone, user);
+      await audit.log(q, { table: 'qc_inspection', id: r.id, action: 'phone_decide', actor: user.emp_no,
+        before: { result: r.result }, after: { result: p.result, decided_by: p.decided_by, decided_at: p.decided_at, reason: p.phone_reason } });
+      return p;
+    }
     return r;
   });
 
-  if (result === '待決定') {
-    await notify.toGroup(flex.inspectionFail(rec, ship, user.name), 'inspection_fail');
-    await checkMajorFails();
-  }
+  if (rec.decide_channel === '電話') await notifyPhone(rec, ship, user);
+  else if (result === '待決定') await notify.toGroup(flex.inspectionFail(rec, ship, user.name), 'inspection_fail');
+  if (result !== '合格' && ymd(rec.created_at) === ymd()) await checkMajorFails();
+  return rec;
+}
+
+/** 已在系統中的「待決定」紀錄，補登主管的電話決定 */
+async function phoneDecide(user, id, b) {
+  if (!['qc', 'qc_manager'].includes(user.role)) throw httpError(403, '電話決定由品管人員或品管主管補登');
+  const rec = await db.tx(async (q) => {
+    const before = (await q.query('SELECT * FROM qc_inspection WHERE id = $1 FOR UPDATE', [id])).rows[0];
+    if (!before) throw httpError(404, '查無紀錄');
+    if (before.voided) throw httpError(409, '此紀錄已作廢');
+    if (before.result !== '待決定') {
+      throw httpError(409, `此車已由 ${await empName(before.decided_by)} 決定為「${before.result}」${before.decide_channel === '電話' ? '（電話）' : ''}`);
+    }
+    const ph = await parsePhone(b, before.created_at);
+    const r = await writePhone(q, id, ph, user);
+    await audit.log(q, { table: 'qc_inspection', id, action: 'phone_decide', actor: user.emp_no,
+      before: { result: before.result }, after: { result: r.result, decided_by: r.decided_by, decided_at: r.decided_at, reason: r.phone_reason } });
+    return r;
+  });
+  await notifyPhone(rec, await getShipment(rec.ship_no), user);
+  return rec;
+}
+
+/** 主管確認別人代為補登的電話決定 */
+async function confirmPhone(user, id) {
+  const rec = await db.tx(async (q) => {
+    const before = (await q.query('SELECT * FROM qc_inspection WHERE id = $1 FOR UPDATE', [id])).rows[0];
+    if (!before || before.decide_channel !== '電話') throw httpError(404, '查無電話決定紀錄');
+    if (before.voided) throw httpError(409, '此紀錄已作廢');
+    if (before.decided_by !== user.emp_no) throw httpError(403, '只有做決定的品管主管本人可以確認');
+    if (before.phone_confirmed_at) throw httpError(409, '已確認過');
+    const r = (await q.query(
+      `UPDATE qc_inspection SET phone_confirmed_by = $2, phone_confirmed_at = now() WHERE id = $1 RETURNING *`,
+      [id, user.emp_no])).rows[0];
+    await audit.log(q, { table: 'qc_inspection', id, action: 'phone_confirm', actor: user.emp_no,
+      after: { result: r.result, decided_at: r.decided_at } });
+    return r;
+  });
   return rec;
 }
 
@@ -98,10 +202,10 @@ async function decide(user, id, value) {
     if (!before) throw httpError(404, '查無紀錄');
     if (before.voided) throw httpError(409, '此紀錄已作廢');
     if (before.result !== '待決定') {
-      throw httpError(409, `此車已由 ${await empName(before.decided_by)} 決定為「${before.result}」`);
+      throw httpError(409, `此車已由 ${await empName(before.decided_by)} 決定為「${before.result}」${before.decide_channel === '電話' ? '（電話）' : ''}`);
     }
     const r = (await q.query(
-      `UPDATE qc_inspection SET result = $2, decided_by = $3, decided_at = now() WHERE id = $1 RETURNING *`,
+      `UPDATE qc_inspection SET result = $2, decided_by = $3, decided_at = now(), decide_channel = 'LINE' WHERE id = $1 RETURNING *`,
       [id, value, user.emp_no])).rows[0];
     await audit.log(q, { table: 'qc_inspection', id, action: 'decide', actor: user.emp_no,
       before: { result: before.result }, after: { result: value } });
@@ -151,4 +255,4 @@ async function resupply(user, id, note) {
   return rec;
 }
 
-module.exports = { create, decide, mixerAdjust, resupply, checkMajorFails };
+module.exports = { create, decide, phoneDecide, confirmPhone, mixerAdjust, resupply, checkMajorFails, PHONE_REASONS };

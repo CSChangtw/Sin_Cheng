@@ -277,6 +277,27 @@ figure.menu img{border-radius:8px}
   <li>坍度調整申請：操作同<a href="#s6-1">6.1 節</a>。</li>
   <li>被指派處理客訴：操作見<a href="#s6-4">6.4 節</a>。</li>
  </ul>
+
+ <h3 id="s2-5">2.5　系統故障時：電話請示主管與事後補登</h3>
+ <p>系統、網路或 LINE 無法使用時，出廠檢測先記在紙本；遇到不合格的車，<strong class="k">打電話請品管主管決定放行或退回，主管沒有決定前仍不得出車</strong>。恢復後依下列兩種情況補登，補登最多可回溯 7 天。</p>
+ <table class="stack">
+  <thead><tr><th>情況</th><th>怎麼補登</th></tr></thead>
+  <tbody>
+   <tr><td data-l="情況">檢測當時系統也不能用，整筆都在紙本上</td><td data-l="怎麼補登">開「出廠檢測」照常填數值，勾選<b class="t">事後補登</b>，填<b class="t">實際檢測時間</b>。判定不合格時會多出「已用電話請品管主管決定」，勾選後填主管、決定、主管決定時間與原因（圖 2-8）</td></tr>
+   <tr><td data-l="情況">檢測已送出、顯示待決定，但主管無法在 LINE 上按</td><td data-l="怎麼補登">從「異常待辦」或「今日紀錄」點該筆，在出貨單紀錄頁按「補登主管電話決定」（圖 2-9）</td></tr>
+  </tbody>
+ </table>
+ <div class="shots">
+  <figure><img src="%%ua-late%%" alt="出廠檢測表單勾選事後補登：實際檢測時間，勾選已用電話請品管主管決定，選擇主管、退回、主管決定時間與原因系統故障" width="540" height="2243"><figcaption>圖 2-8　整筆事後補登，含電話決定</figcaption></figure>
+  <figure><img src="%%ua-phone%%" alt="補登電話決定頁：上方為待決定的出廠檢測，下方選擇主管、放行或退回、主管決定時間與改用電話的原因" width="540" height="1518"><figcaption>圖 2-9　待決定紀錄補登電話決定</figcaption></figure>
+ </div>
+ <ul class="plain">
+  <li><b class="t">主管決定時間</b>填電話中主管做決定的時間，不是現在補登的時間；不可早於檢測時間，也不可晚於現在。</li>
+  <li><b class="t">改用電話的原因</b>從系統故障、網路中斷、主管無法使用 LINE、其他中選一項；選「其他」要寫說明。</li>
+  <li>補登時照片可以從相簿選，紙本記錄也請拍照附上。</li>
+  <li>送出後群組會收到「電話決定補登」卡片，主管會收到確認請求。<strong class="k">主管確認前，紀錄顯示「待主管確認」</strong>，後台查詢也找得到。</li>
+  <li>退回的車一樣會通知拌合人員登錄調整，之後照 <a href="#s2-2">2.2 節</a>重新檢測。</li>
+ </ul>
 </section>
 
 <section id="s3">
@@ -544,6 +565,20 @@ figure.menu img{border-radius:8px}
   <figure class="ph1"><img src="%%uc-mgr%%" alt="品管主管聊天室：新客訴請指派處理人卡片、客訴待覆核卡片、今日品管彙總卡片" width="540" height="1580"><figcaption>圖 7-9　品管主管收到的通知</figcaption></figure>
  </div>
  <figure class="wide"><img src="%%mx-query%%" alt="網頁後台查詢頁：依日期區間、客戶、工地、結果篩選出廠檢測紀錄，可匯出 Excel 與列印單車紀錄" width="1100" height="705"><figcaption>圖 7-10　網頁後台的查詢（實際畫面，示意資料）</figcaption></figure>
+
+ <h3 id="s7-5">7.5　電話決定：補登與確認</h3>
+ <div class="duo">
+  <div>
+   <p>系統、網路或 LINE 無法使用時，品管人員會打電話請你決定。<strong class="k">電話中請講清楚出貨單號、放行或退回</strong>，品管人員恢復後會補登你的決定、決定時間與原因（見 <a href="#s2-5">2.5 節</a>）。</p>
+   <ul class="plain">
+    <li>品管人員補登後，你會收到「請確認您的電話決定」卡片，「待決定」清單也會出現<b class="t">電話決定待您確認</b>。核對出貨單、決定與時間無誤後，按<b class="t">內容正確，確認</b>。</li>
+    <li>內容不符時不要確認，請在網頁後台把該筆作廢並註明原因，再請品管人員重新補登。</li>
+    <li>你自己補登（在決定頁按「已用電話決定，補登決定時間」）時，送出即完成確認。</li>
+   </ul>
+   <div class="box-k"><p><strong class="k">只有決定者本人能確認。</strong>電話決定和在 LINE 上按的一樣，紀錄會寫你的姓名與決定時間，另外註明「電話」、改用電話的原因與補登人。</p></div>
+  </div>
+  <figure class="ph1"><img src="%%ua-phone-confirm%%" alt="品管主管確認頁：出廠檢測數據，決定王經理（電話），電話補登網路中斷、補登人與待主管確認，下方為內容正確確認電話決定按鈕" width="540" height="1169"><figcaption>圖 7-10　確認電話決定</figcaption></figure>
+ </div>
 </section>
 
 <section id="s8">
@@ -572,6 +607,7 @@ figure.menu img{border-radius:8px}
    <tr><td>出廠檢測不合格</td><td>群組</td><td>不合格卡片，附放行、退回按鈕</td></tr>
    <tr><td>主管放行或退回</td><td>群組；送檢品管人員（個人）</td><td>決定結果；退回時附重新檢測按鈕</td></tr>
    <tr><td>主管退回</td><td>拌合人員（個人）</td><td>退回調整卡片，附登錄調整按鈕</td></tr>
+   <tr><td>品管人員補登主管電話決定</td><td>群組；做決定的主管（個人）</td><td>電話決定補登卡片；主管另收到確認請求，附「內容正確，確認」按鈕</td></tr>
    <tr><td>拌合人員登錄調整</td><td>送檢品管人員（個人）</td><td>請重新檢測</td></tr>
    <tr><td>調度安排補車</td><td>送檢品管人員、原車司機（個人）</td><td>已安排補車與說明</td></tr>
    <tr><td>現場回報（正常以外）</td><td>群組</td><td>現場回報卡片，附轉成客訴；坍度不符另附坍度調整申請</td></tr>

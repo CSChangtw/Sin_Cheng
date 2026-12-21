@@ -129,7 +129,7 @@ function photoField(recordType, { tag, watermark = true, gps } = {}) {
     it.id = (await api('POST', '/api/photos', fd, { form: true })).id;
   }
   return {
-    el: wrap, count: () => items.length,
+    el: wrap, count: () => items.length, input,
     async ids() { for (const it of items) if (!it.id) await upload(it); return items.map((i) => i.id); },
     async pending() { return Promise.all(items.map(async (i) => ({ id: i.id, dataUrl: i.id ? null : await toDataUrl(i.blob) }))); },
   };
@@ -185,7 +185,7 @@ async function flushQueue() {
         const r = await api('POST', '/api/photos', fd, { form: true });
         p.id = r.id; ids.push(r.id);
       }
-      const rec = await POST(e.url, { ...e.body, photo_ids: ids, occurred_at: e.createdAt });
+      const rec = await POST(e.url, { ...e.body, photo_ids: ids, occurred_at: e.body.occurred_at || e.createdAt });
       toast(`已補送：${e.label}`);
       await confirmToChat(`${e.confirm}（#${rec.id}）`);
     } catch (err) {
@@ -219,6 +219,36 @@ async function submit(btn, { url, body, photos, recordType, label, confirm }) {
   }
 }
 const formVal = (form) => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]));
+
+// ───────────── 主管電話決定（事後補登） ─────────────
+const localDT = (d = new Date()) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
+const dtInput = (value) => h('input', { type: 'datetime-local', value: value || localDT(), max: localDT() });
+function phoneBlock() {
+  const mgrs = S.masters.employees.filter((e) => e.role === 'qc_manager');
+  const mgr = select('decided_by', [['', '請選擇主管'], ...mgrs.map((e) => [e.emp_no, e.name])], S.me.role === 'qc_manager' ? S.me.emp_no : '');
+  const value = chips('', ['放行', '退回'], '');
+  const at = dtInput();
+  const reason = select('reason', [['', '請選擇'], ...S.masters.phoneReasons], '');
+  const note = h('input', { placeholder: '說明（原因選「其他」時必填）' });
+  const el = h('div', null,
+    field('做決定的品管主管', mgr, { req: true }), field('主管決定', value, { req: true }),
+    field('主管決定時間', at, { req: true, hint: '填電話中主管做決定的時間，不是現在補登的時間' }),
+    field('改用電話的原因', reason, { req: true }), field('說明', note));
+  return {
+    el,
+    val: () => ({ decided_by: mgr.value, value: value.value, decided_at: at.value ? new Date(at.value).toISOString() : '', reason: reason.value, note: note.value.trim() }),
+    check() {
+      const v = this.val();
+      if (!v.decided_by) return '請選擇做決定的品管主管';
+      if (!v.value) return '請選擇主管決定（放行或退回）';
+      if (!v.decided_at) return '請填寫主管決定時間';
+      if (!v.reason) return '請選擇改用電話的原因';
+      if (v.reason === '其他' && !v.note) return '原因選「其他」時請填寫說明';
+      return null;
+    },
+  };
+}
+const phoneSelfNote = () => S.me.role === 'qc_manager' ? '您是做決定的主管本人，補登後即完成確認。' : '送出後會請該主管在 LINE 確認；確認前紀錄顯示「待主管確認」。';
 
 // ───────────── 出貨單選擇 ─────────────
 async function shipPicker(value, onPick) {
@@ -289,6 +319,22 @@ PAGES.inspection = async (q) => {
   const flowBox = h('div', { hidden: true }, field('實測坍流度 mm', h('div', null, fa, h('div', { class: 'judge', id: 'jflow' })), { req: true }));
   const tempHint = h('span');
   const photos = photoField('inspection', { tag: '坍度試驗/氯離子' });
+  // 事後補登（系統或網路故障時先用紙本記錄，恢復後輸入）
+  const lateChk = h('input', { type: 'checkbox' });
+  const lateAt = dtInput();
+  const phoneChk = h('input', { type: 'checkbox' });
+  const phone = phoneBlock();
+  const phoneBox = h('div', { hidden: true }, h('label', { class: 'chk' }, phoneChk, ' 已用電話請品管主管決定'), h('div', { hidden: true }, phone.el, h('div', { class: 'hint' }, phoneSelfNote())));
+  const lateBox = h('div', { hidden: true }, field('實際檢測時間', lateAt, { req: true, hint: `最多可補登 7 天內的紀錄` }), phoneBox);
+  let lastJudge = null;
+  lateChk.onchange = () => {
+    lateBox.hidden = !lateChk.checked;
+    // 補登時照片多半已拍好（或拍紙本記錄），改為可從相簿選取
+    if (lateChk.checked) photos.input.removeAttribute('capture'); else photos.input.setAttribute('capture', 'environment');
+    syncPhone();
+  };
+  phoneChk.onchange = () => { phoneBox.lastChild.hidden = !phoneChk.checked; };
+  const syncPhone = () => { phoneBox.hidden = !(lateChk.checked && lastJudge && !lastJudge.pass); };
 
   const mix = () => M.mixes.find((m) => m.code === mixSel.value);
   function rejudge() {
@@ -306,6 +352,7 @@ PAGES.inspection = async (q) => {
     if (m.is_scc) show($('#jflow', form), fa, byKey.flow); else show(jSlump, sa, byKey.slump);
     show(jTemp, temp, byKey.temp); show(jCl, cl, byKey.chloride);
     tempHint.textContent = byKey.temp.limit;
+    lastJudge = r; syncPhone();
     return r;
   }
   mixSel.onchange = () => { const m = mix(); sd.value = m ? (m.slump_design ?? '') : ''; rejudge(); };
@@ -327,16 +374,22 @@ PAGES.inspection = async (q) => {
         field('混凝土溫度 °C', h('div', null, temp, jTemp), { req: true }),
         field('氯離子 kg/m³', h('div', null, cl, jCl), { req: true }))),
     h('div', { class: 'card' }, field('照片（坍度試驗、氯離子讀數）', photos.el, { req: true })),
+    h('div', { class: 'card' }, h('label', { class: 'chk' }, lateChk, ' 事後補登（系統或網路故障時先以紙本記錄）'), lateBox),
     btn);
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (!ship) return toast('請選擇出貨單號');
     const r = rejudge();
-    if (!photos.count()) return toast('請拍攝坍度試驗與氯離子讀數照片');
-    if (r && !r.pass && !confirm('判定不合格。送出後將通知品管主管決定放行或退回，決定前不得出車。確定送出？')) return;
+    if (!photos.count()) return toast(lateChk.checked ? '請附上照片（可拍紙本記錄）' : '請拍攝坍度試驗與氯離子讀數照片');
+    const late = lateChk.checked;
+    if (late && !lateAt.value) return toast('請填寫實際檢測時間');
+    const usePhone = late && r && !r.pass && phoneChk.checked;
+    if (usePhone) { const err = phone.check(); if (err) return toast(err); }
+    if (r && !r.pass && !usePhone && !confirm('判定不合格。送出後將通知品管主管決定放行或退回，決定前不得出車。確定送出？')) return;
     const v = formVal(form);
+    const lateBody = late ? { late_entry: true, occurred_at: new Date(lateAt.value).toISOString(), ...(usePhone ? { phone_decision: phone.val() } : {}) } : {};
     const rec = await submit(btn, { url: '/api/inspections', recordType: 'inspection', photos,
-      body: { ...v, ship_no: ship.ship_no, retest_of: orig && orig.id },
+      body: { ...v, ship_no: ship.ship_no, retest_of: orig && orig.id, ...lateBody },
       label: `出廠檢測 ${ship.ship_no}`, confirm: `已送出出廠檢測 ${ship.ship_no}` });
     if (rec) inspectionDone(rec);
   };
@@ -345,7 +398,9 @@ PAGES.inspection = async (q) => {
 function inspectionDone(rec) {
   const ok = rec.result === '合格';
   fill(view, 
-    h('div', { class: 'banner ' + (ok ? 'ok' : 'ng') }, ok ? `✔ ${rec.ship_no} 判定合格，可出車。` : `✕ ${rec.ship_no} 判定不合格，已通知品管主管。決定前此車不得出車。`),
+    h('div', { class: 'banner ' + (ok ? 'ok' : rec.decide_channel === '電話' ? 'info' : 'ng') }, ok ? `✔ ${rec.ship_no} 判定合格${rec.late_entry ? '（事後補登）' : '，可出車'}。`
+      : rec.decide_channel === '電話' ? `📞 ${rec.ship_no} 判定不合格，已補登主管電話決定「${rec.result}」。${rec.phone_confirmed_at ? '' : '已請主管在 LINE 確認。'}`
+      : `✕ ${rec.ship_no} 判定不合格，已通知品管主管。決定前此車不得出車。`),
     h('div', { class: 'card' }, h('ul', { class: 'list' }, rec.judge_detail.items.map((i) =>
       h('li', null, h('div', { class: 'grow' }, i.label, h('small', null, i.limit)), h('b', { class: i.pass ? '' : 'red' }, `${i.value} ${i.unit}`))))),
     h('button', { class: 'btn', onclick: () => nav('inspection', true) }, '下一車'),
@@ -504,7 +559,10 @@ function inspCard(r) {
     h('dl', { class: 'kv' }, h('dt', null, '車號'), h('dd', null, r.truck_no), h('dt', null, '配比'), h('dd', null, r.mix_code),
       h('dt', null, '檢測'), h('dd', null, `${r.inspector_name || r.inspector}　${fmtDT(r.created_at)}`),
       ...(r.judge_detail?.items || []).flatMap((i) => [h('dt', null, i.label), h('dd', { class: i.pass ? '' : 'red' }, `${i.value} ${i.unit}（${i.limit}）${i.pass ? '' : ' ✕'}`)]),
-      ...(r.decided_by ? [h('dt', null, '決定'), h('dd', null, `${r.decided_name || r.decided_by} ${fmtDT(r.decided_at)}`)] : []),
+      ...(r.decided_by ? [h('dt', null, '決定'), h('dd', null, `${r.decided_name || r.decided_by} ${fmtDT(r.decided_at)}${r.decide_channel === '電話' ? '（電話）' : ''}`)] : []),
+      ...(r.decide_channel === '電話' ? [h('dt', null, '電話補登'), h('dd', { class: r.phone_confirmed_at ? '' : 'red' },
+        `${r.phone_reason}｜補登 ${r.phone_recorded_name || r.phone_recorded_by} ${fmtDT(r.phone_recorded_at)}｜${r.phone_confirmed_at ? `主管已確認 ${fmtDT(r.phone_confirmed_at)}` : '待主管確認'}`)] : []),
+      ...(r.late_entry ? [h('dt', null, '事後補登'), h('dd', null, `實際輸入 ${fmtDT(r.entered_at)}`)] : []),
       ...(r.adjust_note ? [h('dt', null, '調整內容'), h('dd', null, `${r.adjust_note}（${r.adjusted_name || r.adjusted_by || ''}）`)] : []),
       ...(r.dispatch_note ? [h('dt', null, '補車'), h('dd', null, `${r.dispatch_note}（${r.dispatch_name || r.dispatch_by || ''}）`)] : [])),
     photoStrip(r.photos));
@@ -518,9 +576,36 @@ PAGES.decide = async (q) => {
     btn.disabled = true;
     try { await POST(`/api/inspections/${r.id}/decide`, { value }); done(value === '放行' ? '已放行，已通知品管人員。' : '已退回，已通知品管人員與拌合人員。'); } catch (e) { toast(e.message); btn.disabled = false; }
   };
-  fill(view, inspCard(r), r.result === '待決定' ? h('div', { class: 'btns' },
+  const confirmBtn = r.decide_channel === '電話' && !r.phone_confirmed_at && !r.voided && r.decided_by === S.me.emp_no
+    ? h('button', { class: 'btn', onclick: async (e) => {
+      e.target.disabled = true;
+      try { await POST(`/api/inspections/${r.id}/phone-confirm`); done('已確認電話決定。'); } catch (err) { toast(err.message); e.target.disabled = false; }
+    } }, '內容正確，確認電話決定') : null;
+  fill(view, inspCard(r), r.result === '待決定' && !r.voided ? [h('div', { class: 'btns' },
     h('button', { class: 'btn', onclick: (e) => act('放行', e.target) }, '放行'),
-    h('button', { class: 'btn red', onclick: (e) => act('退回', e.target) }, '退回')) : h('div', { class: 'banner info' }, `已決定：${r.result}`));
+    h('button', { class: 'btn red', onclick: (e) => act('退回', e.target) }, '退回')),
+    h('button', { class: 'btn sec', onclick: () => nav(`phone?id=${r.id}`) }, '📞 已用電話決定，補登決定時間')]
+    : [h('div', { class: 'banner info' }, `已決定：${r.result}${r.decide_channel === '電話' ? '（電話）' : ''}`), confirmBtn,
+      confirmBtn ? h('div', { class: 'hint' }, '內容不符時請在網頁後台作廢該筆，再請品管人員重新補登。') : null]);
+};
+PAGES.phone = async (q) => {
+  setTitle('補登電話決定');
+  if (!['qc', 'qc_manager'].includes(S.me.role)) return deny('電話決定由品管人員或品管主管補登。');
+  const r = await GET(`/api/inspections/${q.get('id')}`);
+  if (r.voided || r.result !== '待決定') return fill(view, inspCard(r), h('div', { class: 'banner info' }, r.voided ? '此紀錄已作廢。' : `此車已決定：${r.result}${r.decide_channel === '電話' ? '（電話）' : ''}`));
+  const phone = phoneBlock();
+  const btn = h('button', { class: 'btn' }, '送出補登');
+  btn.onclick = async () => {
+    const err = phone.check(); if (err) return toast(err);
+    if (!confirm(`補登：${phone.val().value === '放行' ? '放行' : '退回'} ${r.ship_no}？`)) return;
+    btn.disabled = true;
+    try {
+      const rec = await POST(`/api/inspections/${r.id}/phone-decision`, phone.val());
+      done(rec.phone_confirmed_at ? '已補登並完成確認。' : '已補登，已請主管在 LINE 確認。');
+    } catch (e) { toast(e.message); btn.disabled = false; }
+  };
+  fill(view, inspCard(r), h('div', { class: 'banner warn' }, '系統或網路故障、主管無法在 LINE 決定時，先以電話請示品管主管，再在這裡補登。'),
+    h('div', { class: 'card' }, phone.el, h('div', { class: 'hint' }, phoneSelfNote())), btn);
 };
 PAGES.mixer = async (q) => {
   setTitle('退回調整登錄');
@@ -661,6 +746,7 @@ PAGES.todo = async () => {
     const t = fmtT(r.created_at);
     switch (g.type) {
       case 'inspection': return [me.role === 'qc_manager' ? `decide?id=${r.id}` : `ship?no=${r.ship_no}`, `${r.ship_no}　${r.truck_no}`, `${r.mix_code}　${t}`, r.result];
+      case 'phone': return [`decide?id=${r.id}`, `${r.ship_no}　${r.truck_no}`, `電話決定 ${fmtDT(r.created_at)}`, r.result];
       case 'retest': return [`inspection?retest=${r.id}`, `${r.ship_no}　${r.truck_no}`, r.adjust_note ? `調整：${r.adjust_note}` : '拌合人員尚未登錄調整', '重新檢測'];
       case 'mixer': return [`mixer?insp=${r.id}`, `${r.ship_no}　${r.truck_no}`, `${r.mix_code}　${t}`, '登錄調整'];
       case 'adjust-exec': return [`adjust-exec?id=${r.id}`, r.ship_no, `目標坍度 ${r.target_slump}`, '執行'];
@@ -746,7 +832,8 @@ PAGES.ship = async (q) => {
       const c = inspCard(i);
       if (i.voided) c.prepend(h('div', { class: 'banner warn' }, `已作廢：${i.void_reason}`));
       if (S.me.role === 'qc' && !i.voided && i.result === '退回' && !b.inspections.some((x) => x.retest_of === i.id && !x.voided)) c.append(h('button', { class: 'btn blue', onclick: () => nav(`inspection?retest=${i.id}`) }, '重新檢測'));
-      if (S.me.role === 'qc_manager' && !i.voided && i.result === '待決定') c.append(h('button', { class: 'btn red', onclick: () => nav(`decide?id=${i.id}`) }, '放行／退回'));
+      if (S.me.role === 'qc' && !i.voided && i.result === '待決定') c.append(h('button', { class: 'btn sec', onclick: () => nav(`phone?id=${i.id}`) }, '📞 補登主管電話決定'));
+      if (S.me.role === 'qc_manager' && !i.voided && (i.result === '待決定' || (i.decide_channel === '電話' && !i.phone_confirmed_at))) c.append(h('button', { class: 'btn red', onclick: () => nav(`decide?id=${i.id}`) }, i.result === '待決定' ? '放行／退回' : '確認電話決定'));
       return c;
     }),
     ...b.siteReports.map((r) => h('div', { class: 'card' }, h('h2', null, '現場回報　', h('span', { class: 'tag ' + (r.category === '正常' ? 'ok' : 'ng') }, r.category), r.late_entry ? h('small', { class: 'muted' }, '　補登') : ''),

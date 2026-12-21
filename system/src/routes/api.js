@@ -42,7 +42,7 @@ router.get('/api/masters', requireUser(...ALL), asyncH(async (req, res) => {
   ]);
   const s = await settings.all();
   res.json({ mixes, customers, sites, trucks, employees, standards: s.standards, doseLimitL: s.doseLimitL,
-    siteCategories: site.CATEGORIES, complaintCategories: complaint.CATEGORIES,
+    siteCategories: site.CATEGORIES, phoneReasons: inspection.PHONE_REASONS, complaintCategories: complaint.CATEGORIES,
     adjustSources: ['業務判斷', '品管判斷', '司機回報', ...adjust.BUYER_SOURCES], adjustMethods: adjust.METHODS });
 }));
 
@@ -85,10 +85,11 @@ async function withPhotos(type, rows) {
 async function shipmentBundle(s, onlyReporter) {
   const names = `LEFT JOIN employee e1 ON e1.emp_no = x.%s`;
   const inspections = await withPhotos('inspection', await db.many(
-    `SELECT x.*, e1.name AS inspector_name, e2.name AS decided_name, e3.name AS adjusted_name, e4.name AS dispatch_name
+    `SELECT x.*, e1.name AS inspector_name, e2.name AS decided_name, e3.name AS adjusted_name, e4.name AS dispatch_name,
+            e5.name AS phone_recorded_name
        FROM qc_inspection x ${names.replace('%s', 'inspector')}
        LEFT JOIN employee e2 ON e2.emp_no = x.decided_by LEFT JOIN employee e3 ON e3.emp_no = x.adjusted_by
-       LEFT JOIN employee e4 ON e4.emp_no = x.dispatch_by
+       LEFT JOIN employee e4 ON e4.emp_no = x.dispatch_by LEFT JOIN employee e5 ON e5.emp_no = x.phone_recorded_by
       WHERE x.ship_no = $1 ORDER BY x.id`, [s.ship_no]));
   const reportsRows = await withPhotos('site_report', await db.many(
     `SELECT x.*, e1.name AS reporter_name FROM site_report x ${names.replace('%s', 'reporter')}
@@ -124,8 +125,10 @@ router.post('/api/inspections', requireUser('qc'), asyncH(async (req, res) => {
   res.json(await inspection.create(req.user, req.body));
 }));
 router.get('/api/inspections/:id', requireUser(...ALL), asyncH(async (req, res) => {
-  const r = await db.one(`SELECT x.*, e.name AS inspector_name FROM qc_inspection x
-    LEFT JOIN employee e ON e.emp_no = x.inspector WHERE x.id = $1`, [req.params.id]);
+  const r = await db.one(`SELECT x.*, e.name AS inspector_name, d.name AS decided_name, p.name AS phone_recorded_name
+      FROM qc_inspection x LEFT JOIN employee e ON e.emp_no = x.inspector
+      LEFT JOIN employee d ON d.emp_no = x.decided_by LEFT JOIN employee p ON p.emp_no = x.phone_recorded_by
+     WHERE x.id = $1`, [req.params.id]);
   if (!r) throw httpError(404, '查無紀錄');
   const s = await getShipment(r.ship_no);
   if (!canViewShipment(req.user, s)) throw httpError(403, '沒有權限');
@@ -133,6 +136,12 @@ router.get('/api/inspections/:id', requireUser(...ALL), asyncH(async (req, res) 
 }));
 router.post('/api/inspections/:id/decide', requireUser('qc_manager'), asyncH(async (req, res) => {
   res.json(await inspection.decide(req.user, Number(req.params.id), req.body.value));
+}));
+router.post('/api/inspections/:id/phone-decision', requireUser('qc', 'qc_manager'), asyncH(async (req, res) => {
+  res.json(await inspection.phoneDecide(req.user, Number(req.params.id), req.body));
+}));
+router.post('/api/inspections/:id/phone-confirm', requireUser('qc_manager'), asyncH(async (req, res) => {
+  res.json(await inspection.confirmPhone(req.user, Number(req.params.id)));
 }));
 router.post('/api/inspections/:id/mixer-adjust', requireUser('mixer'), asyncH(async (req, res) => {
   res.json(await inspection.mixerAdjust(req.user, Number(req.params.id), req.body.note));
@@ -242,6 +251,9 @@ router.get('/api/todo', requireUser(...ALL), asyncH(async (req, res) => {
       `SELECT id, ship_no, target_slump, reason, created_at FROM slump_adjust WHERE status = '待認可' AND NOT voided ORDER BY id`));
   }
   if (u.role === 'qc_manager') {
+    add('phone', '電話決定待您確認', await db.many(
+      `SELECT id, ship_no, truck_no, result, decided_at AS created_at FROM qc_inspection
+        WHERE decide_channel = '電話' AND phone_confirmed_at IS NULL AND decided_by = $1 AND NOT voided ORDER BY id`, [u.emp_no]));
     add('complaint', '客訴待指派／待覆核', await db.many(
       `SELECT id, complaint_no, category, status, created_at FROM complaint
         WHERE status IN ('登錄','待覆核') AND NOT voided ORDER BY id`));
