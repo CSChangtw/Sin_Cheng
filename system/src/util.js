@@ -1,6 +1,7 @@
 const config = require('./config');
 
-const fmt = (opts) => new Intl.DateTimeFormat('zh-TW', { timeZone: config.tz, hour12: false, ...opts });
+// hourCycle h23：避免部分環境把午夜顯示成 24:05
+const fmt = (opts) => new Intl.DateTimeFormat('zh-TW', { timeZone: config.tz, hourCycle: 'h23', ...opts });
 const timeF = fmt({ hour: '2-digit', minute: '2-digit' });
 const dateF = new Intl.DateTimeFormat('en-CA', { timeZone: config.tz, year: 'numeric', month: '2-digit', day: '2-digit' });
 const dtF = fmt({ month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -8,6 +9,8 @@ const dtF = fmt({ month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-
 const hhmm = (d) => timeF.format(new Date(d));
 const ymd = (d = new Date()) => dateF.format(new Date(d));       // 2026-12-20
 const mdhm = (d) => dtF.format(new Date(d));
+const hourF = new Intl.DateTimeFormat('en-GB', { timeZone: config.tz, hour: '2-digit', hourCycle: 'h23' });
+const hourOf = (d) => Number(hourF.format(new Date(d)));
 
 /** 依班別設定判斷時間屬於哪一班 */
 function shiftOf(d, shifts) {
@@ -30,4 +33,4 @@ const ROLE_NAMES = {
   sales: '業務、客服', qc_manager: '品管主管', executive: '高層主管',
 };
 
-module.exports = { hhmm, ymd, mdhm, shiftOf, liffUrl, asyncH, ROLE_NAMES };
+module.exports = { hhmm, ymd, mdhm, hourOf, shiftOf, liffUrl, asyncH, ROLE_NAMES };

@@ -4,7 +4,7 @@ const audit = require('../audit');
 const notify = require('../notify');
 const flex = require('../flex');
 const { httpError } = require('../auth');
-const { getShipment, attachPhotos, num, requireFields } = require('./common');
+const { getShipment, attachPhotos, num, requireFields, driverCanSee } = require('./common');
 
 const CATEGORIES = ['正常', '等候過久', '要求加水', '坍度不符', '泵送問題', '其他'];
 
@@ -12,8 +12,8 @@ async function create(user, b) {
   requireFields(b, { ship_no: '出貨單號', pour_location: '澆置位置', category: '狀況類別' });
   if (!CATEGORIES.includes(b.category)) throw httpError(400, '狀況類別不正確');
   const ship = await getShipment(b.ship_no);
-  if (user.role === 'driver' && ship.driver_emp_no !== user.emp_no) {
-    throw httpError(403, '只能回報自己車輛的出貨單');
+  if (user.role === 'driver' && !driverCanSee(user, ship)) {
+    throw httpError(403, '只能回報自己車輛今日（或昨日補登）的出貨單');
   }
   const photoIds = b.photo_ids || [];
   if (b.category === '要求加水') {
@@ -23,7 +23,9 @@ async function create(user, b) {
   if (b.category === '坍度不符' && num(b.field_slump) == null) throw httpError(400, '請填寫現場實測坍度');
 
   // 離線暫存後補送：發生時間與送出時間差超過 10 分鐘視為補登
-  const occurred = b.occurred_at ? new Date(b.occurred_at) : new Date();
+  let occurred = b.occurred_at ? new Date(b.occurred_at) : new Date();
+  if (isNaN(occurred.getTime())) throw httpError(400, '發生時間格式不正確');
+  if (occurred.getTime() > Date.now()) occurred = new Date(); // 手機時鐘超前時以伺服器時間為準
   const late = Date.now() - occurred.getTime() > 10 * 60_000;
 
   const rec = await db.tx(async (q) => {

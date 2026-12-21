@@ -85,7 +85,7 @@ async function onUserText(ev) {
 
   // 表單送出確認：由 liff.sendMessages() 送出「已送出…（#id）」，以不計費的回覆訊息回應
   const m = msg.match(/^已(?:送出|登錄)(出廠檢測|現場回報|坍度調整申請|調整內容|執行結果|客訴)[^#]*#(\d+)/);
-  if (m) return line.reply(ev.replyToken, await confirmReply(m[1], Number(m[2])));
+  if (m) return line.reply(ev.replyToken, await confirmReply(m[1], Number(m[2]), u));
 
   if (/^(今日彙總|彙總)$/.test(msg)) return line.reply(ev.replyToken, await summaryFor(u));
   return line.reply(ev.replyToken, text('請點下方選單開始作業。', {
@@ -93,10 +93,11 @@ async function onUserText(ev) {
   }));
 }
 
-async function confirmReply(kind, id) {
+async function confirmReply(kind, id, u) {
   if (kind === '出廠檢測') {
     const r = await db.one('SELECT * FROM qc_inspection WHERE id = $1', [id]);
-    if (!r) return text('查無紀錄');
+    // 只回覆自己送出的紀錄，避免任何人輸入「已送出出廠檢測 #編號」就能查到別人的判定數據
+    if (!r || r.inspector !== u.emp_no) return text('查無紀錄');
     const lines = r.judge_detail.items.map((i) => `${i.pass ? '○' : '✕'} ${i.label} ${i.value} ${i.unit}（${i.limit}）`);
     return text(r.result === '合格'
       ? `✔ ${r.ship_no} 判定合格，可出車。\n${lines.join('\n')}`

@@ -31,7 +31,7 @@ async function create(user, b) {
 
   if (b.from_site_report) {
     const sr = await db.one('SELECT * FROM site_report WHERE id = $1', [b.from_site_report]);
-    if (!sr) throw httpError(400, '查無現場回報');
+    if (!sr || sr.voided) throw httpError(400, '查無現場回報或已作廢');
     fromReport = sr.id;
     if (!shipNos.includes(sr.ship_no)) shipNos.unshift(sr.ship_no);
   }

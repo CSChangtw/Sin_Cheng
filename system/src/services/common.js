@@ -1,5 +1,6 @@
 const db = require('../db');
 const { httpError } = require('../auth');
+const { ymd } = require('../util');
 
 const SHIP_SELECT = `
   SELECT s.ship_no, s.ship_date, s.truck_no, s.mix_code, s.customer_code, s.site_code, s.volume_m3,
@@ -35,6 +36,14 @@ async function attachPhotos(q, recordType, recordId, photoIds, empNo) {
   return r.rowCount;
 }
 
+/** 司機只看得到自己車輛的出貨單：清單限今日；單筆與回報另容許昨日（離線補登跨過午夜） */
+function driverCanSee(user, ship) {
+  if (ship.driver_emp_no !== user.emp_no) return false;
+  const today = ymd();
+  const yesterday = ymd(new Date(Date.now() - 86400_000));
+  return ship.ship_date === today || ship.ship_date === yesterday;
+}
+
 const num = (v) => (v === '' || v == null ? null : Number(v));
 function requireFields(body, fields) {
   for (const [k, label] of Object.entries(fields)) {
@@ -44,4 +53,4 @@ function requireFields(body, fields) {
   }
 }
 
-module.exports = { SHIP_SELECT, getShipment, empName, attachPhotos, num, requireFields };
+module.exports = { SHIP_SELECT, getShipment, empName, attachPhotos, num, requireFields, driverCanSee };

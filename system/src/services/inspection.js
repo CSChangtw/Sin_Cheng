@@ -26,13 +26,7 @@ async function create(user, b) {
   const slumpDesign = num(b.slump_design) ?? mix.slump_design;
   const slumpChanged = !isScc && slumpDesign !== mix.slump_design;
 
-  let retestOf = null;
-  if (b.retest_of) {
-    const orig = await db.one('SELECT * FROM qc_inspection WHERE id = $1', [b.retest_of]);
-    if (!orig || orig.result !== '退回') throw httpError(400, '只有「退回」的紀錄可以重新檢測');
-    if (orig.ship_no !== b.ship_no) throw httpError(400, '重新檢測的出貨單號須與原紀錄相同');
-    retestOf = orig.id;
-  }
+  const retestOf = b.retest_of ? Number(b.retest_of) : null;
 
   const judge = judgeInspection({
     isScc, isRc: mix.is_rc, slumpDesign, slumpActual: b.slump_actual,
@@ -43,6 +37,23 @@ async function create(user, b) {
   const result = judge.pass ? '合格' : '待決定';
 
   const rec = await db.tx(async (q) => {
+    // 鎖住出貨單，避免同一車同時送出兩筆（例如離線補送與重新送出重疊）
+    await q.query('SELECT 1 FROM shipment WHERE ship_no = $1 FOR UPDATE', [ship.ship_no]);
+    if (retestOf) {
+      const orig = (await q.query('SELECT * FROM qc_inspection WHERE id = $1', [retestOf])).rows[0];
+      if (!orig || orig.voided || orig.result !== '退回') throw httpError(400, '只有「退回」且未作廢的紀錄可以重新檢測');
+      if (orig.ship_no !== ship.ship_no) throw httpError(400, '重新檢測的出貨單號須與原紀錄相同');
+      const dup = (await q.query('SELECT id FROM qc_inspection WHERE retest_of = $1 AND NOT voided', [retestOf])).rows[0];
+      if (dup) throw httpError(409, `此退回紀錄已重新檢測（#${dup.id}），不可重複送出`);
+    } else {
+      const prev = (await q.query(
+        `SELECT id, result FROM qc_inspection WHERE ship_no = $1 AND NOT voided ORDER BY id DESC LIMIT 1`, [ship.ship_no])).rows[0];
+      if (prev) {
+        throw httpError(409, prev.result === '退回'
+          ? `${ship.ship_no} 已被退回（#${prev.id}），請從退回紀錄按「重新檢測」`
+          : `${ship.ship_no} 已有出廠檢測紀錄（#${prev.id}，${prev.result}），不可重複送出；登錄錯誤請主管作廢後重填`);
+      }
+    }
     const r = (await q.query(
       `INSERT INTO qc_inspection(ship_no, truck_no, mix_code, slump_design, slump_design_changed, slump_actual,
          flow_design, flow_actual, temp_c, chloride, judge_detail, result, retest_of, inspector)
@@ -106,7 +117,7 @@ async function mixerAdjust(user, id, note) {
   if (!note || !note.trim()) throw httpError(400, '請填寫調整內容');
   const rec = await db.tx(async (q) => {
     const before = (await q.query('SELECT * FROM qc_inspection WHERE id = $1 FOR UPDATE', [id])).rows[0];
-    if (!before || before.result !== '退回') throw httpError(400, '只有「退回」的紀錄可以登錄調整');
+    if (!before || before.voided || before.result !== '退回') throw httpError(400, '只有「退回」且未作廢的紀錄可以登錄調整');
     const r = (await q.query(
       `UPDATE qc_inspection SET adjust_note = $2, adjusted_by = $3, adjusted_at = now() WHERE id = $1 RETURNING *`,
       [id, note.trim(), user.emp_no])).rows[0];
@@ -126,7 +137,7 @@ async function resupply(user, id, note) {
   if (user.role !== 'dispatch') throw httpError(403, '只有調度可以登錄補車');
   const rec = await db.tx(async (q) => {
     const before = (await q.query('SELECT * FROM qc_inspection WHERE id = $1 FOR UPDATE', [id])).rows[0];
-    if (!before || before.result !== '退回') throw httpError(400, '只有「退回」的車輛需要安排補車');
+    if (!before || before.voided || before.result !== '退回') throw httpError(400, '只有「退回」且未作廢的車輛需要安排補車');
     if (before.dispatch_at) throw httpError(409, `已由 ${await empName(before.dispatch_by)} 安排補車`);
     const r = (await q.query(
       `UPDATE qc_inspection SET dispatch_note = $2, dispatch_by = $3, dispatch_at = now() WHERE id = $1 RETURNING *`,

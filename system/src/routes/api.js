@@ -7,7 +7,7 @@ const storage = require('../storage');
 const settings = require('../settings');
 const { identify, requireUser, httpError } = require('../auth');
 const { asyncH, ymd, ROLE_NAMES } = require('../util');
-const { SHIP_SELECT, getShipment } = require('../services/common');
+const { SHIP_SELECT, getShipment, driverCanSee } = require('../services/common');
 const inspection = require('../services/inspection');
 const site = require('../services/site');
 const adjust = require('../services/adjust');
@@ -47,20 +47,20 @@ router.get('/api/masters', requireUser(...ALL), asyncH(async (req, res) => {
 }));
 
 function canViewShipment(u, s) {
-  if (u.role === 'driver') return s.driver_emp_no === u.emp_no;
+  if (u.role === 'driver') return driverCanSee(u, s);
   if (u.role === 'sales') return !s.sales_emp_no || s.sales_emp_no === u.emp_no;
   return true;
 }
 
-// 出貨單清單：司機只看得到自己當天的出貨單
+// 出貨單清單：司機只看得到自己當天的出貨單（不接受指定日期）；業務只看得到自己或未指定業務的客戶
 router.get('/api/shipments', requireUser(...ALL), asyncH(async (req, res) => {
-  const date = req.query.date || ymd();
+  const date = req.user.role === 'driver' ? ymd() : (req.query.date || ymd());
   const params = [date];
   let where = 's.ship_date = $1';
   if (req.user.role === 'driver') { params.push(req.user.emp_no); where += ` AND t.driver_emp_no = $2`; }
   if (req.user.role === 'sales' && req.query.mine) { params.push(req.user.emp_no); where += ` AND c.sales_emp_no = $2`; }
   const rows = await db.many(`${SHIP_SELECT} WHERE ${where} ORDER BY s.ship_no DESC LIMIT 500`, params);
-  res.json(rows);
+  res.json(rows.filter((s) => canViewShipment(req.user, s)));
 }));
 
 // 單一出貨單：串接出廠檢測、現場回報、坍度調整、客訴
@@ -146,11 +146,13 @@ router.post('/api/site-reports', requireUser('driver', 'qc', 'dispatch', 'sales'
   res.json(await site.create(req.user, req.body));
 }));
 router.get('/api/site-reports/:id', requireUser(...ALL), asyncH(async (req, res) => {
-  const r = await db.one(`SELECT x.*, e.name AS reporter_name FROM site_report x
+  const r = await db.one(`SELECT x.*, e.name AS reporter_name, e.role AS reporter_role FROM site_report x
     LEFT JOIN employee e ON e.emp_no = x.reporter WHERE x.id = $1`, [req.params.id]);
   if (!r) throw httpError(404, '查無紀錄');
   if (req.user.role === 'driver' && r.reporter !== req.user.emp_no) throw httpError(403, '沒有權限');
-  res.json({ ...(await withPhotos('site_report', [r]))[0], shipment: await getShipment(r.ship_no) });
+  const s = await getShipment(r.ship_no);
+  if (req.user.role === 'sales' && !canViewShipment(req.user, s)) throw httpError(403, '沒有權限');
+  res.json({ ...(await withPhotos('site_report', [r]))[0], shipment: s });
 }));
 
 // ── 坍度調整 ──
@@ -161,7 +163,9 @@ router.get('/api/adjusts/:id', requireUser(...ALL), asyncH(async (req, res) => {
   const r = await db.one(`SELECT x.*, e.name AS applicant_name FROM slump_adjust x
     LEFT JOIN employee e ON e.emp_no = x.applicant WHERE x.id = $1`, [req.params.id]);
   if (!r) throw httpError(404, '查無申請');
-  res.json({ ...(await withPhotos('slump_adjust', [r]))[0], shipment: await getShipment(r.ship_no) });
+  const s = await getShipment(r.ship_no);
+  if (!canViewShipment(req.user, s)) throw httpError(403, '沒有權限');
+  res.json({ ...(await withPhotos('slump_adjust', [r]))[0], shipment: s });
 }));
 router.post('/api/adjusts/:id/decide', requireUser(...ALL), asyncH(async (req, res) => {
   res.json(await adjust.decide(req.user, Number(req.params.id), req.body.value, req.body.reason));
@@ -219,7 +223,7 @@ router.get('/api/todo', requireUser(...ALL), asyncH(async (req, res) => {
     add('retest', '退回待重新檢測', await db.many(
       `SELECT i.id, i.ship_no, i.truck_no, i.adjust_note, i.created_at FROM qc_inspection i
         WHERE i.result = '退回' AND NOT i.voided AND i.created_at::date >= $1::date - 1
-          AND NOT EXISTS (SELECT 1 FROM qc_inspection r WHERE r.retest_of = i.id) ORDER BY i.id`, [today]));
+          AND NOT EXISTS (SELECT 1 FROM qc_inspection r WHERE r.retest_of = i.id AND NOT r.voided) ORDER BY i.id`, [today]));
   }
   if (u.role === 'mixer') {
     add('mixer', '退回待登錄調整', await db.many(
@@ -250,7 +254,9 @@ router.get('/api/todo', requireUser(...ALL), asyncH(async (req, res) => {
   if (u.role === 'executive') {
     add('complaint', '重大客訴（未結案）', await db.many(
       `SELECT id, complaint_no, category, status, created_at FROM complaint
-        WHERE category IN ('強度不足','現場加水') AND status <> '結案' AND NOT voided ORDER BY id`));
+        WHERE (category IN ('強度不足','現場加水')
+               OR from_site_report IN (SELECT id FROM site_report WHERE category = '要求加水'))
+          AND status <> '結案' AND NOT voided ORDER BY id`));
   }
   if (['dispatch', 'sales', 'qc_manager', 'executive'].includes(u.role)) {
     const p = [today]; let extra = '';
@@ -268,7 +274,7 @@ router.get('/api/records', requireUser(...ALL), asyncH(async (req, res) => {
   if (u.role === 'driver') {
     return res.json({ siteReports: await db.many(
       `SELECT id, ship_no, category, pour_location, created_at FROM site_report
-        WHERE reporter = $1 AND created_at::date >= $2::date - 6 ORDER BY id DESC`, [u.emp_no, date]) });
+        WHERE reporter = $1 AND NOT voided AND created_at::date >= $2::date - 6 ORDER BY id DESC`, [u.emp_no, date]) });
   }
   const inspections = await db.many(
     `SELECT i.id, i.ship_no, i.truck_no, i.mix_code, i.slump_actual, i.flow_actual, i.temp_c, i.chloride,

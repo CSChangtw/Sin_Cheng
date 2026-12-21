@@ -277,7 +277,7 @@ PAGES.inspection = async (q) => {
   let ship = null; let orig = null;
   if (q.get('retest')) {
     orig = await GET(`/api/inspections/${q.get('retest')}`);
-    if (orig.result !== '退回') return fill(view, h('div', { class: 'banner warn' }, '此紀錄不是「退回」，不需重新檢測。'));
+    if (orig.voided || orig.result !== '退回') return fill(view, h('div', { class: 'banner warn' }, orig.voided ? '原紀錄已作廢，不需重新檢測。' : '此紀錄不是「退回」，不需重新檢測。'));
   }
   const form = h('form', { novalidate: true });
   const info = h('div');
@@ -414,7 +414,7 @@ PAGES.adjust = async (q) => {
   });
   const buyerWarn = h('div', { class: 'banner warn', hidden: true }, '買方工程人員、工地主任或監造要求調整，須走客訴處理，不走坍度調整申請。',
     h('button', { type: 'button', class: 'btn org', onclick: () => nav(`complaint?category=坍度調整要求${ship ? '&ship=' + ship.ship_no : ''}${report ? '&from_report=' + report.id : ''}`) }, '改為登錄客訴'));
-  const source = select('source', [['', '請選擇'], ...M.adjustSources], report ? '司機回報' : '', { required: true });
+  const source = select('source', [['', '請選擇'], ...M.adjustSources], report && report.reporter_role === 'driver' ? '司機回報' : '', { required: true });
   const btn = h('button', { class: 'btn', type: 'submit' }, '送出申請');
   source.onchange = () => { const b = !['業務判斷', '品管判斷', '司機回報', ''].includes(source.value); buyerWarn.hidden = !b; btn.disabled = b; };
   const photos = photoField('slump_adjust', { tag: '申請' });
@@ -526,6 +526,7 @@ PAGES.mixer = async (q) => {
   setTitle('退回調整登錄');
   if (S.me.role !== 'mixer') return deny();
   const r = await GET(`/api/inspections/${q.get('insp')}`);
+  if (r.voided || r.result !== '退回') return fill(view, inspCard(r), h('div', { class: 'banner info' }, r.voided ? `此紀錄已作廢：${r.void_reason}` : `此紀錄為「${r.result}」，不需登錄調整。`));
   const note = h('textarea', { placeholder: '例如：用水量 −5 L/m³、強塑劑 +0.3%', value: r.adjust_note || '' });
   const btn = h('button', { class: 'btn org' }, '登錄調整內容');
   btn.onclick = async () => {
@@ -646,7 +647,7 @@ PAGES.complaints = async () => {
       : [h('li', { class: 'muted' }, '沒有資料')]));
   };
   fill(view, h('div', { class: 'card' }, chips('', ['未結案', '全部'], '未結案', (v) => { open = v === '未結案'; load(); })),
-    ['sales', 'qc_manager'].includes(S.me.role) ? h('button', { class: 'btn', onclick: () => nav('complaint') }, '＋ 客訴登錄') : null,
+    ['sales', 'qc_manager', 'qc'].includes(S.me.role) ? h('button', { class: 'btn', onclick: () => nav('complaint') }, '＋ 客訴登錄') : null,
     h('div', { class: 'card' }, list));
   load();
 };
@@ -744,8 +745,8 @@ PAGES.ship = async (q) => {
     ...b.inspections.map((i) => {
       const c = inspCard(i);
       if (i.voided) c.prepend(h('div', { class: 'banner warn' }, `已作廢：${i.void_reason}`));
-      if (S.me.role === 'qc' && i.result === '退回' && !b.inspections.some((x) => x.retest_of === i.id)) c.append(h('button', { class: 'btn blue', onclick: () => nav(`inspection?retest=${i.id}`) }, '重新檢測'));
-      if (S.me.role === 'qc_manager' && i.result === '待決定') c.append(h('button', { class: 'btn red', onclick: () => nav(`decide?id=${i.id}`) }, '放行／退回'));
+      if (S.me.role === 'qc' && !i.voided && i.result === '退回' && !b.inspections.some((x) => x.retest_of === i.id && !x.voided)) c.append(h('button', { class: 'btn blue', onclick: () => nav(`inspection?retest=${i.id}`) }, '重新檢測'));
+      if (S.me.role === 'qc_manager' && !i.voided && i.result === '待決定') c.append(h('button', { class: 'btn red', onclick: () => nav(`decide?id=${i.id}`) }, '放行／退回'));
       return c;
     }),
     ...b.siteReports.map((r) => h('div', { class: 'card' }, h('h2', null, '現場回報　', h('span', { class: 'tag ' + (r.category === '正常' ? 'ok' : 'ng') }, r.category), r.late_entry ? h('small', { class: 'muted' }, '　補登') : ''),
@@ -764,7 +765,7 @@ PAGES.summary = async () => {
   const { daily: d, weekly: w } = await GET('/api/summary');
   const box = (v, l) => h('div', null, h('b', null, v), h('small', null, l));
   fill(view, 
-    h('div', { class: 'card' }, h('h2', null, `今日 ${d.date}`), h('div', { class: 'stat' }, box(`${d.trucks} 車`, '出車'), box(`${d.fails} 車`, `不合格（退回 ${d.rejected}、待決定 ${d.pending}）`),
+    h('div', { class: 'card' }, h('h2', null, `今日 ${d.date}`), h('div', { class: 'stat' }, box(`${d.trucks} 車`, '出車'), box(`${d.fails} 車`, `不合格（放行 ${d.released}、退回 ${d.rejected}、待決定 ${d.pending}）`),
       box(`${d.siteIssues} 件`, '現場異常'), box(`${d.openComplaints} 件`, '客訴待處理'))),
     h('div', { class: 'card' }, h('h2', null, `近 7 日 ${w.from}～${w.to}`), h('div', { class: 'stat' }, box(`${w.passRate}%`, '出廠合格率'), box(`${w.fails} 車`, '不合格'),
       box(`${w.newComplaints} 件`, '新客訴'), box(w.avgCloseDays != null ? `${w.avgCloseDays} 天` : '—', '平均結案天數'))),

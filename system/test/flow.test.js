@@ -157,6 +157,30 @@ test('步驟 4、5：拌合人員登錄調整 → 品管重新檢測合格', asy
   assert.equal(r.status, 200); assert.equal(r.data.result, '合格'); assert.equal(r.data.retest_of, insp1.id);
 });
 
+test('同一車不可重複檢測；退回只能重新檢測一次；他人無法查到判定數據', async () => {
+  const p = await photo('Q001', 'inspection');
+  // 已有紀錄的出貨單不可再送一筆首次檢測
+  let r = await api('Q001', 'POST', '/api/inspections', { ship_no: SHIP(150), slump_actual: 15, temp_c: 28, chloride: 0.05, photo_ids: [p] });
+  assert.equal(r.status, 409); assert.match(r.data.error, /重新檢測|不可重複/);
+  // 同一筆退回不可重新檢測兩次
+  r = await api('Q002', 'POST', '/api/inspections', { ship_no: SHIP(150), retest_of: insp1.id, slump_actual: 15, temp_c: 28, chloride: 0.05, photo_ids: [p] });
+  assert.equal(r.status, 409);
+  // 別人輸入「已送出出廠檢測 #編號」不會取得判定內容
+  await webhook([{ type: 'message', replyToken: 'r9', source: { type: 'user', userId: 'U-V001' },
+    message: { type: 'text', text: `已送出出廠檢測 X（#${insp1.id}）` } }]);
+  assert.equal(lastSent((m) => m.url.endsWith('/reply')).body.messages[0].text, '查無紀錄');
+});
+
+test('司機只看得到自己今日的出貨單；設定值須通過檢查', async () => {
+  const mine = await api('V001', 'GET', '/api/shipments?date=2000-01-01');
+  assert.equal(mine.status, 200); assert.ok(mine.data.length > 0, '司機不能改查其他日期');
+  assert.ok(mine.data.every((s) => s.driver_emp_no === 'V001'));
+  const bad = await api('M001', 'PUT', '/api/admin/settings/standards', { value: { slumpTiers: [], flowTol: 75, tempMax: 32, chlorideMaxRC: 0.15, chlorideMaxPlain: 0.3 } });
+  assert.equal(bad.status, 400);
+  assert.equal((await api('M001', 'PUT', '/api/admin/settings/majorFailCount', { value: 0 })).status, 400);
+  assert.equal((await api('M001', 'PUT', '/api/admin/settings/deputies', { value: ['NOPE'] })).status, 400);
+});
+
 test('步驟 6：司機回報工地要求加水（須附照片與要求人）', async () => {
   let r = await api('V001', 'POST', '/api/site-reports', { ship_no: SHIP(150), pour_location: '3F 樓板', category: '要求加水', description: '工地要求加水' });
   assert.equal(r.status, 400);
@@ -258,10 +282,13 @@ test('後台：查詢、統計、Excel 匯出、出貨單匯入、推播用量',
   ws.addRow(['出貨單號', '日期', '車號', '配比編號', '客戶代號', '工地代號', '方量']);
   ws.addRow(['S-IMPORT-1', ymd(), 'KLA-1234', '280-15', 'C001', 'W001', 7]);
   ws.addRow(['S-IMPORT-2', ymd(), 'NO-SUCH', '280-15', 'C001', 'W001', 7]);
+  ws.addRow(['S-IMPORT-3', '12/20', 'KLA-1234', '280-15', 'C001', 'W001', 7]);
   const fd = new FormData();
   fd.append('file', new Blob([await wb.xlsx.writeBuffer()]), 'a.xlsx');
   const imp = await (await fetch(base + '/api/admin/shipments/import', { method: 'POST', headers: { 'X-Dev-User': 'D001' }, body: fd })).json();
-  assert.equal(imp.ok, 1); assert.equal(imp.errors.length, 1);
+  assert.equal(imp.ok, 1); assert.equal(imp.errors.length, 2);
+  assert.match(imp.errors[0].error, /車號 NO-SUCH 不在主檔中/);
+  assert.match(imp.errors[1].error, /日期「12\/20」格式不正確/);
 
   const u = await api('M001', 'GET', '/api/admin/push-usage');
   assert.ok(u.data.total > 0);
