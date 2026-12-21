@@ -50,8 +50,8 @@ test/flow.test.js      端對端測試：依企劃書十三個示範步驟逐步
 
 ```bash
 npm install
-createdb sincheng_qc
-export DATABASE_URL=postgres://localhost/sincheng_qc
+createdb rmc_qcline
+export DATABASE_URL=postgres://localhost/rmc_qcline
 npm run db:init
 npm run db:seed-demo
 # 示意員工全部綁定成已核准（只限開發用）
@@ -103,7 +103,7 @@ bash deploy/deploy-gcp.sh
 | Cloud SQL | PostgreSQL 16，預設 1 vCPU／3.75 GB；每日備份保留 30 天。試辦期可用 `SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh` 省費用 |
 | Cloud Storage | 照片值區 `<專案>-qc-photos`，不公開，只能用限時網址開啟 |
 | Secret Manager | 資料庫連線（密碼隨機產生）、LINE 金鑰、定時工作密鑰，皆存放在台灣 |
-| Cloud Run | 服務 `sincheng-qc`；啟動時自動建立或更新資料表 |
+| Cloud Run | 服務 `rmc-qcline`；啟動時自動建立或更新資料表 |
 | Cloud Scheduler | 每日 17:00 彙總、每日 08:00 客訴逾期提醒、每週一 08:00 週報 |
 
 第一次可以先不帶 LINE 金鑰部署，取得網址後再到 LINE Developers 設定 Webhook 與 LIFF。拿到金鑰後，用下面的指令再執行一次：

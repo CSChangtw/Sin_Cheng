@@ -16,8 +16,8 @@ set -euo pipefail
 
 REGION=asia-east1
 SERVICE=${SERVICE:-rmc-qcline}   # Cloud Run 服務名稱（決定網址開頭）
-SQL_INSTANCE=sincheng-qc
-DB_NAME=sincheng_qc
+SQL_INSTANCE=${SQL_INSTANCE:-rmc-qcline}
+DB_NAME=${DB_NAME:-rmc_qcline}
 DB_USER=qc_app
 SA_NAME=sincheng-qc-run
 SQL_TIER=${SQL_TIER:-db-custom-1-3840}
@@ -80,7 +80,9 @@ if ! gcloud sql instances describe "$SQL_INSTANCE" --project "$PROJECT_ID" >/dev
 fi
 gcloud sql databases describe "$DB_NAME" --instance="$SQL_INSTANCE" --project "$PROJECT_ID" >/dev/null 2>&1 || \
   gcloud sql databases create "$DB_NAME" --instance="$SQL_INSTANCE" --project "$PROJECT_ID"
-if ! gcloud secrets describe qc-db-url --project "$PROJECT_ID" >/dev/null 2>&1; then
+# 密鑰不存在，或指向別的執行個體／資料庫（例如改過名稱）時，重設資料庫使用者密碼並更新連線字串
+CUR_DB_URL=$(gcloud secrets versions access latest --secret=qc-db-url --project "$PROJECT_ID" 2>/dev/null || true)
+if [[ "$CUR_DB_URL" != *"@/${DB_NAME}?host=/cloudsql/${CONN}" ]]; then
   DB_PASS=$(rand 20)
   if gcloud sql users list --instance="$SQL_INSTANCE" --project "$PROJECT_ID" --format='value(name)' | grep -qx "$DB_USER"; then
     gcloud sql users set-password "$DB_USER" --instance="$SQL_INSTANCE" --project "$PROJECT_ID" --password="$DB_PASS"
