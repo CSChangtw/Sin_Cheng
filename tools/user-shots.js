@@ -50,7 +50,7 @@ const card = (m) => {
   <div class="fbd">${b.body.contents.map(fx).join('')}</div>${b.footer ? `<div class="ff">${b.footer.contents.map(fx).join('')}</div>` : ''}</div>`;
 };
 // 聊天畫面：items = [['in'|'me'|'sys'|'card', 內容, 時間, 發言者]]
-function phone(id, { title, sub, avatar = '晟', avBg = '#e8861e', items, menu, h = 760 }) {
+function phone(id, { title, sub, avatar = 'R', avBg = '#e8861e', items, menu, h = 760 }) {
   const body = items.map(([t, c, time, who]) => {
     if (t === 'sys') return `<div class="sysn">${esc(c)}</div>`;
     if (t === 'card') return `<div class="row">${card(c)}<time>${time || ''}</time></div>`;
@@ -208,7 +208,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
   const cmp = { id: 1, complaint_no: 'C-' + today.replace(/-/g, '') + '-001', category: '現場加水', complainant: '大成營造 工務所 陳主任', customer_name: '大成營造', description: '[現場回報] 3F 樓板｜工地要求加水約 20 L｜要求加水者：工地主任 林先生', handler_name: '黃建宏' };
   const lines = judge.items.map((i) => `${i.pass ? '○' : '✕'} ${i.label} ${i.value} ${i.unit}（${i.limit}）`).join('\n');
   const html = [
-    phone('uc-qc', { title: '新晟水泥 品管系統', sub: '官方帳號', menu: 'qc', items: [
+    phone('uc-qc', { title: 'RMC品管系統', sub: '官方帳號', menu: 'qc', items: [
       ['me', `已送出出廠檢測 ${shipNo(150)}（#4）`, '09:42'],
       ['in', `✕ ${shipNo(150)} 判定不合格，已通知品管主管決定放行或退回。\n決定前此車不得出車。\n${lines}`, '09:42'],
       ['card', flex.inspectionResultToInspector(back, '王經理'), '09:45'],
@@ -224,21 +224,21 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
       ['card', flex.adjustRequest(adjA, ship153, '劉怡君'), '10:20'],
       ['me', '認可', '10:23'],
       ['card', flex.adjustDecided(adjA, '王經理'), '10:23']] }),
-    phone('uc-mixer', { title: '新晟水泥 品管系統', sub: '官方帳號', menu: 'mixer', items: [
+    phone('uc-mixer', { title: 'RMC品管系統', sub: '官方帳號', menu: 'mixer', items: [
       ['card', flex.mixerAdjustRequest(back), '09:45'],
       ['card', flex.adjustExecRequest(adjA), '10:23']] }),
-    phone('uc-driver', { title: '新晟水泥 品管系統', sub: '官方帳號', menu: 'driver', items: [
+    phone('uc-driver', { title: 'RMC品管系統', sub: '官方帳號', menu: 'driver', items: [
       ['me', `已送出現場回報 ${shipNo(153)} 坍度不符（#1）`, '10:12'],
       ['in', '✔ 已收到現場回報，相關主管已收到通知。（#1）', '10:12'],
       ['card', flex.adjustExecuted(adjA, '李師傅'), '10:41']] }),
-    phone('uc-mgr', { title: '新晟水泥 品管系統', sub: '官方帳號', menu: 'qc_manager', h: 1110, items: [
+    phone('uc-mgr', { title: 'RMC品管系統', sub: '官方帳號', menu: 'qc_manager', h: 1110, items: [
       ['card', flex.complaintCard({ ...cmp, status: '登錄', handler_name: null }, '📝 新客訴，請指派處理人'), '11:05'],
       ['card', flex.complaintCard({ ...cmp, status: '待覆核' }, '🔎 客訴待覆核'), '16:30'],
       ['card', flex.dailySummary({ date: today, trucks: 16, inspections: 6, fails: 1, released: 0, rejected: 1, pending: 0, siteIssues: 2, adjusts: 1, openComplaints: 1 }), '17:00']] }),
-    phone('uc-exec', { title: '新晟水泥 品管系統', sub: '官方帳號', menu: 'executive', h: 900, items: [
+    phone('uc-exec', { title: 'RMC品管系統', sub: '官方帳號', menu: 'executive', h: 900, items: [
       ['card', flex.majorAlert('客訴（現場加水）', [['客訴編號', cmp.complaint_no], ['客戶', '大成營造'], ['出貨單', shipNo(156)], ['簡述', cmp.description]]), '11:05'],
       ['card', flex.weeklyReport({ from: '12/14', to: '12/20', trucks: 96, passRate: 97.9, fails: 2, siteIssues: 5, newComplaints: 1, closed: 2, openComplaints: 1, avgCloseDays: 2.5 }), '08:00']] }),
-    phone('uc-sales', { title: '新晟水泥 品管系統', sub: '官方帳號', menu: 'sales', items: [
+    phone('uc-sales', { title: 'RMC品管系統', sub: '官方帳號', menu: 'sales', items: [
       ['me', '已送出客訴（#1）', '11:05'],
       ['in', '✔ 已登錄客訴，已通知品管主管指派處理人。（#1）', '11:05'],
       ['card', flex.complaintCard({ ...cmp, status: '結案' }, '✔ 客訴已結案，請回覆客戶', flex.C.green), '17:10']] }),

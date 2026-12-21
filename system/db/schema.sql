@@ -1,4 +1,4 @@
--- 新晟水泥 品管 LINE 系統（第一階段）資料庫結構
+-- RMC品管 LINE 系統（第一階段）資料庫結構
 -- Cloud SQL for PostgreSQL 15+，區域 asia-east1
 -- 原則：作業紀錄不可刪除，只能作廢（voided）並註明原因；所有修改寫入 audit_log。
 

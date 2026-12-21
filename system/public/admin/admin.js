@@ -147,7 +147,7 @@ PAGES.print = async (q) => {
   const photos = (ps) => ps?.length ? h('div', { class: 'photos' }, ps.map((p) => h('img', { src: p.url, alt: p.tag || '照片' }))) : null;
   fill(main, 
     h('div', { class: 'noprint', style: 'margin-bottom:12px' }, h('button', { onclick: () => history.back() }, '‹ 返回'), ' ', h('button', { class: 'pri', onclick: () => print() }, '列印／另存 PDF')),
-    h('div', { class: 'card' }, h('h2', null, `新晟水泥 品管紀錄　出貨單 ${s.ship_no}`),
+    h('div', { class: 'card' }, h('h2', null, `RMC品管紀錄　出貨單 ${s.ship_no}`),
       kv([['出貨日期', s.ship_date], ['車號', s.truck_no], ['配比', `${s.mix_code}（${s.strength ?? ''} kgf/cm²）`], ['客戶', s.customer_name], ['工地', s.site_name], ['方量', s.volume_m3 && `${s.volume_m3} m³`]])),
     ...b.inspections.map((i) => h('div', { class: 'card' }, h('h2', null, `出廠檢測 #${i.id}　`, h('span', { class: 'tag ' + i.result }, i.result), i.voided ? `　（已作廢：${i.void_reason}）` : ''),
       kv([['檢測時間', fmtDT(i.created_at)], ['檢測人員', i.inspector_name], ...i.judge_detail.items.map((x) => [x.label, `${x.value} ${x.unit}（標準 ${x.limit}）${x.pass ? '　合格' : '　不合格'}`]),

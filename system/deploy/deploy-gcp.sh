@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 新晟水泥 品管 LINE 系統：一次部署到 Google Cloud 台灣機房（asia-east1）
+# RMC品管 LINE 系統：一次部署到 Google Cloud 台灣機房（asia-east1）
 # 在 Google Cloud Shell 的 system/ 資料夾執行：  bash deploy/deploy-gcp.sh
 # 可重複執行：已建立的資源會略過；取得 LINE 金鑰後再執行一次即可更新。
 #

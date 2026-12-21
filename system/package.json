@@ -1,7 +1,7 @@
 {
   "name": "sincheng-qc-line",
   "version": "1.0.0",
-  "description": "新晟水泥 品管 LINE 系統（第一階段）",
+  "description": "RMC品管 LINE 系統（第一階段）",
   "main": "src/server.js",
   "directories": {
     "test": "test"

@@ -34,7 +34,7 @@ async function handleEvent(ev) {
     case 'follow': return onFollow(ev);
     case 'join':
       return line.reply(ev.replyToken, text(
-        '「新晟水泥 品管系統」已加入群組。\n請品管主管在此群組輸入「設定為品管異常通知群組」，系統的不合格與現場異常通知就會送到這裡。'));
+        '「RMC品管系統」已加入群組。\n請品管主管在此群組輸入「設定為品管異常通知群組」，系統的不合格與現場異常通知就會送到這裡。'));
     case 'unfollow':
       return db.query(`UPDATE line_binding SET status = 'revoked' WHERE line_user_id = $1 AND status = 'pending'`, [src.userId]);
     case 'message':
@@ -52,7 +52,7 @@ async function onFollow(ev) {
     await line.linkRoleMenu(userId, u.role);
     return line.reply(ev.replyToken, text(`${u.name} 您好，您的身分是「${ROLE_NAMES[u.role]}」。請點下方選單開始作業。`));
   }
-  return line.reply(ev.replyToken, text('歡迎使用「新晟水泥 品管系統」。\n請輸入您的員工編號（例如 A1023）完成身分綁定，經後台核准後即可使用。'));
+  return line.reply(ev.replyToken, text('歡迎使用「RMC品管系統」。\n請輸入您的員工編號（例如 A1023）完成身分綁定，經後台核准後即可使用。'));
 }
 
 async function onUserText(ev) {

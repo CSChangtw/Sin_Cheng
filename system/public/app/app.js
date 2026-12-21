@@ -1,4 +1,4 @@
-/* 新晟水泥 品管系統 LIFF 表單（單頁程式）
+/* RMC品管系統 LIFF 表單（單頁程式）
  * 頁面由網址路徑決定：https://liff.line.me/{LIFF_ID}/inspection → /app/inspection */
 'use strict';
 
@@ -31,7 +31,7 @@ function toast(msg, ms = 2600) {
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms);
 }
 function setTitle(t, back = true) {
-  $('#title').textContent = t; document.title = `${t}｜新晟水泥 品管`;
+  $('#title').textContent = t; document.title = `${t}｜RMC品管`;
   $('#back').hidden = !back;
 }
 $('#back').onclick = () => (history.length > 1 ? history.back() : nav(''));
@@ -286,7 +286,7 @@ function shipInfo(s) {
 const PAGES = {};
 
 PAGES[''] = async () => {
-  setTitle('新晟水泥 品管系統', false);
+  setTitle('RMC品管系統', false);
   const menu = (QCMenus.MENUS[S.me.role] || []).map((b) => {
     const path = b.path.startsWith('admin:') ? null : b.path;
     const el = h('a', { href: path ? '/app/' + path : adminUrl(b.path), class: b.primary ? 'primary' : '' }, h('span', null, b.icon), b.label);
@@ -901,7 +901,7 @@ function devBar() {
       setTitle('身分綁定', false);
       const st = S.me.binding?.status;
       return fill(view, h('div', { class: 'banner warn' }, st === 'pending'
-        ? `已送出綁定申請（員工編號 ${S.me.binding.emp_no}），待後台核准。` : '尚未完成身分綁定。請在「新晟水泥 品管系統」官方帳號聊天室輸入您的員工編號，經後台核准後即可使用。'),
+        ? `已送出綁定申請（員工編號 ${S.me.binding.emp_no}），待後台核准。` : '尚未完成身分綁定。請在「RMC品管系統」官方帳號聊天室輸入您的員工編號，經後台核准後即可使用。'),
       S.dev ? devBar() : null);
     }
     $('#who').textContent = `${S.me.name}・${S.me.roleName}`;
