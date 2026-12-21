@@ -36,8 +36,8 @@ app.use('/api', (req, res) => res.status(404).json({ error: '找不到 API' }));
 app.use((err, req, res, next) => {
   const status = err.status || (err.code === '23514' ? 400 : 500);
   if (status >= 500) console.error(err);
-  const message = status >= 500 && !config.devMode ? '系統錯誤，請稍後再試' : err.message;
-  res.status(status).json({ error: message });
+  const message = status >= 500 && !config.devMode && !err.expose ? '系統錯誤，請稍後再試' : err.message;
+  res.status(status).json({ error: message, ...(err.appCode ? { code: err.appCode } : {}) });
 });
 
 if (require.main === module) {

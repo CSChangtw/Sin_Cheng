@@ -480,6 +480,8 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
    <tr><td>部署出現 <code>PERMISSION_DENIED</code></td><td>執行者不是專案擁有者</td><td>請專案擁有者在 IAM 把你設為「擁有者」</td></tr>
    <tr><td>Webhook Verify 失敗</td><td>還沒做第二次部署，或 Channel secret 輸入錯誤</td><td>重做 7.1 節，注意不要多貼空白</td></tr>
    <tr><td>員工打開表單顯示「尚未完成身分綁定」</td><td>綁定還沒核准</td><td>後台「身分綁定」核准</td></tr>
+   <tr><td>表單顯示「系統設定錯誤：LINE Login 頻道 ID 與 LIFF 所屬頻道不符」</td><td><code>LINE_LOGIN_CHANNEL_ID</code> 填成 Messaging API 頻道的 ID</td><td>改填 LINE Login 頻道的 Channel ID（就是 LIFF ID「-」前面那串數字），重跑部署腳本時帶入 <code>LINE_LOGIN_CHANNEL_ID=…</code></td></tr>
+   <tr><td>表單顯示「LINE 登入已過期」或「LINE 登入驗證失敗」</td><td>開著的表單放太久，登入憑證過期</td><td>關閉表單，從圖文選單重新開啟</td></tr>
    <tr><td>表單一直跳回 LINE 登入，或顯示「無法載入」</td><td>LIFF ID 填錯，或 LIFF Endpoint URL 與服務網址不符</td><td>核對 3.5 節的 LIFF ID 與第六章的 Endpoint URL，改正後重做 7.1 節</td></tr>
    <tr><td>核准後沒有出現圖文選單</td><td>選單尚未建立，或 LINE 尚未更新畫面</td><td>確認已執行 <code>setup-line.sh</code>；請員工關掉聊天室重開</td></tr>
    <tr><td>群組收不到不合格通知</td><td>群組未設定、官方帳號被移出群組，或推播則數用完</td><td>後台「設定」確認群組已設定；「推播用量」確認則數；必要時升級方案</td></tr>

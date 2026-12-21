@@ -110,6 +110,12 @@ for e in d['spec']['template']['spec']['containers'][0].get('env',[]):
 }
 LIFF_ID=${LIFF_ID:-$(current_env LIFF_ID)}
 LINE_LOGIN_CHANNEL_ID=${LINE_LOGIN_CHANNEL_ID:-$(current_env LINE_LOGIN_CHANNEL_ID)}
+# LIFF ID 的開頭就是所屬 LINE Login 頻道的 ID；兩者不符時，表單會顯示「LINE 登入驗證失敗」
+if [[ -n "${LIFF_ID}" && "${LIFF_ID}" != PENDING && -n "${LINE_LOGIN_CHANNEL_ID}" && "${LINE_LOGIN_CHANNEL_ID}" != PENDING && "${LIFF_ID%%-*}" != "${LINE_LOGIN_CHANNEL_ID}" ]]; then
+  echo "  ✘ LINE_LOGIN_CHANNEL_ID（${LINE_LOGIN_CHANNEL_ID}）與 LIFF ID 開頭（${LIFF_ID%%-*}）不同。"
+  echo "    請填 LINE Login 頻道（不是 Messaging API 頻道）的 Channel ID，通常就是 LIFF ID 「-」前面那串數字。"
+  exit 1
+fi
 BASE_URL=${BASE_URL:-$(current_env BASE_URL)}
 
 step "部署 Cloud Run 服務 $SERVICE（建置約 3～5 分鐘）"
