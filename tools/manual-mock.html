@@ -40,6 +40,8 @@ svg.ar text{font-size:12.5px;fill:#5b6068}
 .term{background:#1e1f22;color:#d6d6d6;font:13.5px/1.55 "Noto Sans Mono","DejaVu Sans Mono",monospace;padding:14px 16px;white-space:pre;border-top:1px solid #333}
 .term .p{color:#7fd17f}.term .c{color:#f0c674}.term .g{color:#6fcf6f;font-weight:700}.term .m{color:#8a8f98}.term .w{color:#ffffff}.term .y{color:#e5c07b}
 .term .hl{background:#3a3020}
+.term .r{color:#ff7b72}.term .warn{background:#4a1e1e;color:#ffb4ac}.term .ok{background:#1d3a24}
+.note{position:absolute;background:#d9400f;color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap}
 .tlab{background:#2b2d31;color:#bbb;font-size:12.5px;padding:6px 14px;display:flex;justify-content:space-between}
 .callout{position:absolute;background:#d9400f;color:#fff;font-weight:700;font-size:13px;border-radius:14px;padding:3px 10px}
 /* LINE 設定頁（示意） */
@@ -292,6 +294,106 @@ Channel access token：<span class="m">（輸入時不會顯示）</span>
    <div class="bt"><span style="background:#06c755">放行</span><span style="background:#d93025">退回</span></div></div>
  </div>
  <div class="inp">輸入訊息</div>
+</div></div>
+
+
+<!-- 錯誤示意：專案 ID 與帳單 -->
+<div class="blk con" id="m-err-project" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
+ <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="m">Welcome to Cloud Shell! Type "help" to get started.</span>
+<span class="m">Your Cloud Platform project in this session is set to</span> <span class="hl y">sincheng-qc-prod</span><span class="m">.</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span>$ <span class="w">gcloud config set project sincheng-qc</span>
+<span class="warn">WARNING: [wang@example.com] does not have permission to access projects instance [sincheng-qc]</span>
+<span class="warn">(or it may not exist): The caller does not have permission. Are you sure you wish to set property [core/project] to sincheng-qc?</span>
+<span class="r">✘ 少了 Google 自動加上的數字，專案找不到</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span>$ <span class="w">gcloud config set project sincheng-qc-prod</span>
+Updated property [core/project].
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud billing projects describe sincheng-qc-prod</span>
+billingAccountName: ''
+<span class="warn">billingEnabled: false</span>
+<span class="r">✘ 還沒連結帳單帳戶</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud billing accounts list</span>
+ACCOUNT_ID            NAME            OPEN  MASTER_ACCOUNT_ID
+<span class="hl">01AB23-45CD67-89EF01</span>  公司帳單帳戶    True
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud billing projects link sincheng-qc-prod --billing-account=01AB23-45CD67-89EF01</span>
+billingAccountName: billingAccounts/01AB23-45CD67-89EF01
+<span class="ok">billingEnabled: true</span>
+<span class="g">✔ 帳單已連結，可以開始部署</span></div>
+</div>
+
+<!-- 錯誤示意：部署中途的 (Y/n) 詢問 -->
+<div class="blk con" id="m-err-yn" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
+ <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+…
+<span class="g">▶ 部署 Cloud Run 服務 rmc-qcline（建置約 3～5 分鐘）</span>
+Deploying from source requires an Artifact Registry Docker repository to store built containers.
+A repository named [cloud-run-source-deploy] in region [asia-east1] will be created.
+
+<span class="hl w">Do you want to continue (Y/n)?</span>  <span class="ok w"> y </span>  <span class="g">← 輸入 y 再按 Enter</span>
+
+Building using Dockerfile and deploying container to Cloud Run service [rmc-qcline]
+<span class="m">────────────────────────── 錯誤做法 ──────────────────────────</span>
+<span class="hl w">Do you want to continue (Y/n)?</span>  <span class="warn">^C</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">y</span>
+<span class="warn">y: command not found</span>
+<span class="r">✘ 按 Ctrl+C 會中止整個部署，之後輸入 y 也沒有用。重新執行部署指令即可，已建立的資源會沿用。</span></div>
+</div>
+
+<!-- 錯誤示意：Channel ID 填錯與佔位文字 -->
+<div class="blk con" id="m-err-channel" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
+ <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud run services describe rmc-qcline --region asia-east1 --format=json | grep -A1 -E '"name": "(LIFF_ID|LINE_LOGIN_CHANNEL_ID)"'</span>
+        "name": "LIFF_ID",
+        "value": "<span class="hl y">2006543210</span>-AbCdEfGh"
+--
+        "name": "LINE_LOGIN_CHANNEL_ID",
+        "value": "<span class="warn">2006500001</span>"
+<span class="r">✘ 兩個數字不同：Channel ID 填成了 Messaging API 頻道的 ID</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">LINE_LOGIN_CHANNEL_ID=&lt;LIFF ID 前面的數字&gt; SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+<span class="warn">-bash: LIFF: No such file or directory</span>
+<span class="r">✘ 手冊中 &lt; &gt; 括起來的是說明文字，要換成實際的值</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">LINE_LOGIN_CHANNEL_ID=2006543210 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+…
+  <span class="ok">✔ 服務正常：https://rmc-qcline-123456789012.asia-east1.run.app</span>
+<span class="m">（新版部署腳本會先比對兩個值，不同時直接停下並說明）</span></div>
+</div>
+
+<!-- 兩個 LINE 網站 -->
+<div class="blk" id="m-two-sites" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;width:1000px;font-size:14px">
+ <div class="ld" style="width:auto">
+  <div class="hd"><div><b>LINE Official Account Manager</b><br><span class="crumb">manager.line.biz</span></div><span class="btn mk" style="align-self:center">⚙ 設定</span></div>
+  <div class="bd"><div class="row"><h5>RMC品管系統　帳號主頁</h5><span class="crumb">主頁　聊天　分析　…</span></div>
+   <div class="row"><h5>在這裡做</h5>啟用 Messaging API（3.2）<br>回應設定：歡迎訊息、自動回應、Webhook（3.4）<br>允許加入群組（3.4）<br>大頭貼與帳號名稱</div></div>
+ </div>
+ <div class="ld" style="width:auto">
+  <div class="hd"><div><b>LINE Developers Console</b><br><span class="crumb">developers.line.biz/console</span></div><span class="crumb" style="align-self:center">沒有「設定」按鈕</span></div>
+  <div class="bd"><div class="row"><h5>Providers　›　RMC</h5><span class="mk" style="display:inline-block;padding:2px 6px">RMC品管系統（Messaging API）</span>　<span class="mk" style="display:inline-block;padding:2px 6px">RMC品管登入（LINE Login）</span></div>
+   <div class="row"><h5>在這裡做</h5>Channel secret、Channel access token（3.2）<br>LINE Login 頻道、LIFF、LIFF ID（3.3）<br>Webhook URL 與 Verify（第六章）</div></div>
+ </div>
+</div>
+
+<!-- 手機：第一次開表單的授權畫面 -->
+<div class="blk ph" id="m-liff-consent"><div class="scr" style="background:#fff;color:#111;padding:18px 18px 14px;position:relative;box-sizing:border-box">
+ <div style="display:flex;justify-content:space-between;font-weight:900;font-size:17px"><span>認證</span><span>取消</span></div>
+ <div style="width:64px;height:64px;border-radius:50%;background:#ddd;margin:26px auto 8px"></div>
+ <div style="text-align:center;font-weight:900;font-size:17px">RMC品管登入</div>
+ <div style="text-align:center;color:#777;font-size:13px">提供者：RMC<br>品管系統表單登入</div>
+ <div style="font-weight:700;margin:18px 0 8px;font-size:14px">允許本服務取得以下存取權限：</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13.5px"><b>主要個人檔案資訊（必要資訊）</b><span class="tg on" style="opacity:.55"></span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13.5px"><b>傳送訊息至聊天室</b><span class="tg on mk"></span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13.5px"><b>內部識別碼（必要資訊）</b><span class="tg on" style="opacity:.55"></span></div>
+ <div style="flex:1"></div>
+ <div class="mk" style="background:#06c755;color:#fff;text-align:center;font-weight:900;padding:11px;border-radius:8px;font-size:16px">許可</div>
+ <div style="text-align:center;font-weight:700;padding:12px 0 0">取消</div>
+</div></div>
+
+<!-- 手機：表單登入驗證失敗 -->
+<div class="blk ph" id="m-liff-error"><div class="scr" style="background:#f3f4f6;color:#111">
+ <div style="background:#fff;padding:14px 16px 10px;border-bottom:1px solid #e5e5e5"><b style="font-size:15px">RMC品管系統</b><br><span style="color:#999;font-size:11px">rmc-qcline-123456789012.asia-east1.run.app</span></div>
+ <div style="background:#fff;padding:12px 16px;font-weight:900;font-size:18px;border-bottom:1px solid #e5e5e5">品管系統</div>
+ <div style="margin:14px;background:#fde8e8;color:#c62828;border-radius:10px;padding:12px 14px;font-weight:700;line-height:1.6">無法載入：系統設定錯誤：LINE Login 頻道 ID 與 LIFF 所屬頻道不符，請管理者檢查部署設定（LINE_LOGIN_CHANNEL_ID）</div>
+ <div style="margin:0 14px;color:#666;font-size:12.5px;line-height:1.6">舊版程式在這種情況只顯示「LINE 登入已失效，請重新開啟表單」，重開也沒用。</div>
 </div></div>
 
 </body></html>

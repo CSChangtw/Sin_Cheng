@@ -199,6 +199,8 @@ footer img{height:32px;width:auto}
  </ol>
 
  <h3 id="s3-2">3.2　啟用 Messaging API</h3>
+ <p>LINE 的設定分在<strong class="k">兩個不同的網站</strong>，第一次操作很容易找錯地方。例如在 LINE Developers 找不到「設定」按鈕，是因為「設定」在官方帳號管理後台。</p>
+ <figure class="wide"><img src="%%mm-two-sites%%" alt="兩個 LINE 網站對照：左邊 LINE Official Account Manager 右上角有設定按鈕，用來啟用 Messaging API、回應設定、允許加入群組；右邊 LINE Developers Console 沒有設定按鈕，在 Provider 底下有 Messaging API 與 LINE Login 兩個頻道，用來取得金鑰、建立 LIFF、設定 Webhook" width="1100" height="405"><figcaption>圖 3-1　兩個 LINE 網站各做哪些事（示意畫面，紅框為要找的位置）</figcaption></figure>
  <ol class="steps">
   <li>在管理後台「設定 → Messaging API」按「啟用 Messaging API」。</li>
   <li>建立 Provider，名稱填「RMC」。<strong class="k">這個 Provider 之後不能換</strong>。</li>
@@ -208,15 +210,19 @@ footer img{height:32px;width:auto}
     <li>「Messaging API」分頁最下方：按 Issue 產生 <b class="t">Channel access token (long-lived)</b>，記下。</li>
    </ul></li>
  </ol>
+ <div class="box-k"><p><strong class="k">截圖求助前，先遮住 Channel secret 與 Channel access token。</strong>官方帳號管理後台「設定 → Messaging API」頁面會直接顯示完整的 Channel secret。萬一已經傳出去，到 LINE Developers 的 Messaging API 頻道「Basic settings」→ Channel secret 旁按「Issue」重新產生，舊的立即作廢；Channel access token 同樣可在「Messaging API」分頁重新 Issue。重新產生後要依 11.6 節更新到系統。</p></div>
 
  <h3 id="s3-3">3.3　建立 LINE Login 頻道與 LIFF</h3>
  <ol class="steps">
   <li>在 LINE Developers 同一個 Provider 下按「Create a new channel」，選 <b class="t">LINE Login</b>，名稱「RMC品管登入」，App type 勾選 Web app。</li>
   <li>記下這個頻道的 <b class="t">Channel ID</b>。</li>
-  <li>到「LIFF」分頁按「Add」，依圖 3-1 填寫。<strong class="k">Endpoint URL 要等第一次部署後才知道</strong>，先填 <code>https://example.com/app</code>，第六章再改。</li>
+  <li>到「LIFF」分頁按「Add」，依圖 3-2 填寫。<strong class="k">Endpoint URL 要等第一次部署後才知道</strong>，先填 <code>https://example.com/app</code>，第六章再改。</li>
   <li>建立後記下 <b class="t">LIFF ID</b>（格式如 <code>2006543210-AbCdEfGh</code>）。</li>
+  <li>頻道名稱旁若顯示「Developing」，點它改為「Published」。<strong class="k">停在 Developing 時只有頻道管理者能開表單</strong>，其他員工會被擋下。</li>
  </ol>
- <figure class="wide"><img src="%%mm-line-liff%%" alt="新增 LIFF 的設定畫面示意：Size 選 Full、Endpoint URL 填系統網址加 /app、Scopes 勾選 chat_message.write、openid、profile，開啟 Scan QR" width="1100" height="1220"><figcaption>圖 3-1　新增 LIFF（示意畫面，紅框為必設項目）</figcaption></figure>
+ <div class="box-k"><p><strong class="k">兩個頻道各有自己的 Channel ID，部署要用的是 LINE Login 頻道的。</strong>LIFF ID「-」前面那串數字就是它所屬 LINE Login 頻道的 Channel ID，例如 LIFF ID <code>2006543210-AbCdEfGh</code> 對應 Channel ID <code>2006543210</code>。官方帳號管理後台「設定 → Messaging API」頁面也顯示一個 Channel ID，那是 Messaging API 頻道的，<strong class="k">不能拿來填</strong>，填錯時所有人開表單都會失敗（12 章）。</p></div>
+ <div class="box-i"><p>Endpoint URL 是必填欄位，留空無法建立 LIFF，所以先填 <code>https://example.com/app</code>。這個欄位之後隨時可改，改了 LIFF ID 也不會變。登入畫面上的圓形圖示是 LINE Login 頻道的「Channel icon」，在 Basic settings 上傳公司標誌即可，不影響功能。</p></div>
+ <figure class="wide"><img src="%%mm-line-liff%%" alt="新增 LIFF 的設定畫面示意：Size 選 Full、Endpoint URL 填系統網址加 /app、Scopes 勾選 chat_message.write、openid、profile，開啟 Scan QR" width="1100" height="1220"><figcaption>圖 3-2　新增 LIFF（示意畫面，紅框為必設項目）</figcaption></figure>
  <table class="stack">
   <thead><tr><th>欄位</th><th>設定值</th><th>原因</th></tr></thead>
   <tbody>
@@ -229,7 +235,7 @@ footer img{height:32px;width:auto}
 
  <h3 id="s3-4">3.4　回應設定</h3>
  <p>系統會自己回覆訊息，官方帳號內建的自動回應要關掉，否則員工每傳一句話會收到兩則回覆。在官方帳號管理後台「設定 → 回應設定」：</p>
- <figure class="wide"><img src="%%mm-oa-response%%" alt="回應設定示意：關閉聊天、加入好友的歡迎訊息、自動回應訊息；開啟 Webhook；在功能切換中允許加入群組或多人聊天室" width="1100" height="700"><figcaption>圖 3-2　回應設定（示意畫面）</figcaption></figure>
+ <figure class="wide"><img src="%%mm-oa-response%%" alt="回應設定示意：關閉聊天、加入好友的歡迎訊息、自動回應訊息；開啟 Webhook；在功能切換中允許加入群組或多人聊天室" width="1100" height="700"><figcaption>圖 3-3　回應設定（示意畫面）</figcaption></figure>
  <ul class="plain">
   <li>加入好友的歡迎訊息：<strong class="k">關閉</strong>（系統會自己發歡迎與綁定說明）</li>
   <li>自動回應訊息：<strong class="k">關閉</strong></li>
@@ -247,7 +253,7 @@ footer img{height:32px;width:auto}
    <tr><td><b class="t">LIFF ID</b></td><td>LINE Login 頻道 → LIFF</td><td><code>LIFF_ID</code></td></tr>
   </tbody>
  </table>
- <div class="box-k"><p><strong class="k">Channel secret 與 Channel access token 等同系統密碼。</strong>不要存在桌面記事本、不要傳 LINE。第七章會在 Cloud Shell 用不顯示的方式輸入，輸入後就存在 Secret Manager。</p></div>
+ <div class="box-k"><p><strong class="k">Channel secret 與 Channel access token 等同系統密碼。</strong>不要貼到聊天或電子郵件請人代填。不要存在桌面記事本、不要傳 LINE。第七章會在 Cloud Shell 用不顯示的方式輸入，輸入後就存在 Secret Manager。</p></div>
 </section>
 
 <section id="s4">
@@ -255,18 +261,26 @@ footer img{height:32px;width:auto}
  <h3 id="s4-1">4.1　建立專案並連結帳單</h3>
  <ol class="steps">
   <li>以公司 Google 帳號登入 <a href="https://console.cloud.google.com/">Google Cloud 主控台</a>。</li>
-  <li>上方專案選單 →「新增專案」，名稱「RMC品管系統」。<b class="t">專案 ID</b> 建立後不能改，例如 <code>sincheng-qc-prod</code>。</li>
+  <li>上方專案選單 →「新增專案」，名稱「RMC品管系統」。<b class="t">專案 ID</b> 建立後不能改，例如 <code>sincheng-qc-prod</code>。<strong class="k">你輸入的名稱已被別人用過時，Google 會自動在後面加上數字</strong>（例如 <code>rmc-qcline-123456</code>），之後所有指令都要用加了數字的完整 ID。</li>
   <li>左側選單「帳單」→ 將專案連結到公司的帳單帳戶。<strong class="k">沒有連結帳單，部署腳本第一步就會失敗。</strong></li>
   <li>「IAM 與管理 → IAM」：加入第二位管理者，角色選「擁有者」。</li>
  </ol>
+ <p>不確定專案 ID 或帳單有沒有連好，開啟 Cloud Shell（4.2 節）後用下面的指令檢查。Cloud Shell 開啟時第一行「Your Cloud Platform project in this session is set to …」後面就是目前專案的完整 ID。</p>
+ <div class="codebox"><div class="codehd"><span>Cloud Shell（專案 ID 換成自己的）</span><button type="button" data-copy="c1b">複製</button></div>
+<pre><code id="c1b">gcloud billing projects describe sincheng-qc-prod
+gcloud billing accounts list
+gcloud billing projects link sincheng-qc-prod --billing-account=01AB23-45CD67-89EF01</code></pre></div>
+ <p>第一行顯示 <code>billingEnabled: true</code> 就不用做後兩行；是 <code>false</code> 時，第二行列出帳單帳戶，把 <code>ACCOUNT_ID</code> 換進第三行執行。第二行什麼都沒列出，表示還沒有帳單帳戶，要先到「帳單」頁建立。</p>
+ <figure class="wide"><img src="%%mm-err-project%%" alt="Cloud Shell 示意：設定專案時少打 Google 自動加的數字，出現沒有權限或專案不存在的 WARNING；改用完整專案 ID 後，查詢帳單顯示 billingEnabled false，列出帳單帳戶並連結後變成 true" width="1100" height="615"><figcaption>圖 4-1　專案 ID 打錯與帳單未連結（示意畫面）</figcaption></figure>
  <h3 id="s4-2">4.2　開啟 Cloud Shell</h3>
  <p><b class="t">Cloud Shell</b> 是主控台內建的終端機，已經登入你的帳號，也裝好了部署需要的 <code>gcloud</code>、<code>git</code>、Node.js。按主控台右上角的 <code>&gt;_</code> 圖示，下方會開出終端機視窗。</p>
- <figure class="wide"><img src="%%mm-console%%" alt="Google Cloud 主控台示意：右上角的 Cloud Shell 圖示、專案 ID、下方開啟的終端機視窗，已執行設定專案與下載程式的指令" width="1100" height="760"><figcaption>圖 4-1　開啟 Cloud Shell 並下載程式（示意畫面）</figcaption></figure>
+ <figure class="wide"><img src="%%mm-console%%" alt="Google Cloud 主控台示意：右上角的 Cloud Shell 圖示、專案 ID、下方開啟的終端機視窗，已執行設定專案與下載程式的指令" width="1100" height="760"><figcaption>圖 4-2　開啟 Cloud Shell 並下載程式（示意畫面）</figcaption></figure>
  <p>在終端機依序輸入（把 <code>sincheng-qc-prod</code> 換成你的專案 ID）：</p>
  <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c1">複製</button></div>
 <pre><code id="c1">gcloud config set project sincheng-qc-prod
 git clone https://github.com/CSChangtw/rmc-qcline
 cd rmc-qcline/system</code></pre></div>
+ <div class="box-k"><p><strong class="k">指令一律用複製貼上，不要手打。</strong>手打最常見的錯誤是專案 ID 少一個字，或漏了 Google 加的數字。在 Cloud Shell 貼上用 <code>Ctrl+V</code> 或按滑鼠右鍵選「貼上」。提示字元括號內的專案（例如 <code>(sincheng-qc-prod)</code>）才是指令實際使用的專案；主控台上方專案選單顯示別的專案不影響。</p></div>
  <p>第一次使用 Cloud Shell 會跳出「授權 Cloud Shell」視窗，按「授權」。之後每次重新開啟 Cloud Shell，都要先 <code>cd rmc-qcline/system</code> 再執行本手冊的指令。</p>
 </section>
 
@@ -280,9 +294,12 @@ cd rmc-qcline/system</code></pre></div>
 <pre><code id="c3">bash deploy/deploy-gcp.sh</code></pre></div>
  <p>腳本會依序啟用服務、建立服務帳戶、照片值區、資料庫、密鑰，接著建置並部署程式，最後建立定時工作。第一次執行約 <strong class="k">15～20 分鐘</strong>，大部分時間在等資料庫建立。<strong class="k">執行期間不要關閉瀏覽器分頁</strong>，Cloud Shell 閒置過久也會斷線。</p>
  <figure class="wide"><img src="%%mm-shell-run%%" alt="部署腳本執行過程示意：依序顯示啟用服務、服務帳戶、照片值區、資料庫、部署 Cloud Run、定時工作與檢查，最後顯示服務正常" width="1100" height="1050"><figcaption>圖 5-1　部署過程（示意畫面）</figcaption></figure>
+ <p>第一次部署到 Cloud Run 時，Google 會詢問是否建立存放程式映像的 Artifact Registry：</p>
+ <figure class="wide"><img src="%%mm-err-yn%%" alt="部署過程示意：出現 Do you want to continue (Y/n)? 時輸入 y 按 Enter 繼續；錯誤做法是按 Ctrl+C，部署中止，再輸入 y 只會出現 command not found" width="1100" height="435"><figcaption>圖 5-2　部署中途的詢問要輸入 y（示意畫面）</figcaption></figure>
+ <div class="box-k"><p><strong class="k">看到 <code>(Y/n)</code> 或 <code>(y/N)</code> 時輸入 <code>y</code> 再按 Enter，不要按 Ctrl+C。</strong>Ctrl+C 會中止整個部署。按錯了也不用擔心，重新執行同一行部署指令即可。</p></div>
  <h3 id="s5-2">5.2　部署完成</h3>
  <p>最後會印出一段摘要。<strong class="k">把兩行網址抄下來</strong>（圖中黃底），第六章要填到 LINE。</p>
- <figure class="wide"><img src="%%mm-shell-done%%" alt="部署完成摘要示意：服務網址、網頁後台網址、要填到 LINE 的 Webhook URL 與 LIFF Endpoint URL，以及後續步驟" width="1100" height="640"><figcaption>圖 5-2　部署完成的摘要（示意畫面，網址會依專案而不同）</figcaption></figure>
+ <figure class="wide"><img src="%%mm-shell-done%%" alt="部署完成摘要示意：服務網址、網頁後台網址、要填到 LINE 的 Webhook URL 與 LIFF Endpoint URL，以及後續步驟" width="1100" height="640"><figcaption>圖 5-3　部署完成的摘要（示意畫面，網址會依專案而不同）</figcaption></figure>
  <p>這時用瀏覽器開啟「服務網址」加上 <code>/health</code>，看到 <code>ok</code> 表示服務已在運作。直接開服務網址會顯示「無法載入」，因為 LINE 設定還沒完成，屬正常現象。</p>
  <div class="box-i"><p>腳本可以重複執行。已建立的資源會沿用，不會重建，也不會清掉資料。中途斷線就重新執行同一行指令即可。</p></div>
 </section>
@@ -294,6 +311,7 @@ cd rmc-qcline/system</code></pre></div>
   <li>LINE Login 頻道 →「LIFF」分頁 → 剛建立的 LIFF → Endpoint URL 改成摘要中的 <code>…/app</code> 網址。</li>
  </ol>
  <figure class="wide"><img src="%%mm-line-webhook%%" alt="Messaging API 分頁示意：Webhook URL 填入系統網址加 /webhook/line，開啟 Use webhook，按 Verify 顯示 Success" width="1100" height="640"><figcaption>圖 6-1　設定 Webhook URL（示意畫面）</figcaption></figure>
+ <div class="box-i"><p>Webhook URL 一定要填部署完成摘要中的 Cloud Run 網址（<code>https://rmc-qcline-…run.app/webhook/line</code>），<strong class="k">不能填 GitHub 上手冊或首頁的網址</strong>：那些是靜態網頁，只能瀏覽，接收不到 LINE 送來的訊息。官方帳號管理後台「設定 → Messaging API」頁也有一個 Webhook 網址欄，和 LINE Developers 的是同一個設定，在其中一邊填即可。</p></div>
  <div class="box-k"><p><strong class="k">這時按 Verify 會失敗，這是正常的。</strong>系統還沒拿到 Channel secret，無法驗證 LINE 送來的簽章。完成第七章後再按 Verify，應顯示 Success。</p></div>
 </section>
 
@@ -308,12 +326,20 @@ export LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN
 export LINE_LOGIN_CHANNEL_ID=2006543210 LIFF_ID=2006543210-AbCdEfGh
 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
  <p>第二次執行約 5 分鐘。金鑰會寫入 Secret Manager，之後重新部署時不需要再輸入。</p>
+ <div class="box-k"><p><strong class="k"><code>LINE_LOGIN_CHANNEL_ID</code> 必須等於 LIFF ID「-」前面的數字。</strong>最常見的錯誤是填成 Messaging API 頻道的 Channel ID，部署會成功，但所有人開表單都顯示「系統設定錯誤」（舊版顯示「LINE 登入已失效」）。新版部署腳本會先比對兩者，不符時停下並說明。</p>
+ <p><strong class="k">手冊指令中用 <code>&lt; &gt;</code> 括起來的是說明文字</strong>，要連同括號換成實際的值，直接貼上會出現 <code>No such file or directory</code>。另外，用 <code>read</code> 輸入的值只存在這次的 Cloud Shell 視窗，斷線或重開後要從 <code>read</code> 那幾行重做。</p></div>
+ <p>部署後可以用下面的指令核對目前的設定：</p>
+ <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c4b">複製</button></div>
+<pre><code id="c4b">gcloud run services describe rmc-qcline --region asia-east1 --format=json | grep -A1 -E '"name": "(LIFF_ID|LINE_LOGIN_CHANNEL_ID)"'</code></pre></div>
+ <figure class="wide"><img src="%%mm-err-channel%%" alt="Cloud Shell 示意：查詢結果 LIFF ID 開頭 2006543210，但 LINE_LOGIN_CHANNEL_ID 是 2006500001，兩者不同；直接貼上含角括號的說明文字出現 No such file or directory；改用實際數字重新部署後服務正常" width="1100" height="511"><figcaption>圖 7-1　核對 Channel ID，修正後重新部署（示意畫面）</figcaption></figure>
+ <div class="codebox"><div class="codehd"><span>Cloud Shell（只修正 Channel ID，其他設定沿用）</span><button type="button" data-copy="c4c">複製</button></div>
+<pre><code id="c4c">LINE_LOGIN_CHANNEL_ID=2006543210 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
  <h3 id="s7-2">7.2　建立七種身分的圖文選單</h3>
  <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c5">複製</button></div>
 <pre><code id="c5">bash deploy/setup-line.sh</code></pre></div>
- <figure class="wide"><img src="%%mm-shell-keys%%" alt="第二次部署與建立圖文選單的終端機示意：以不顯示的方式輸入兩組金鑰，重新部署後執行 setup-line.sh，依序建立七種身分的圖文選單" width="1100" height="760"><figcaption>圖 7-1　輸入金鑰、重新部署、建立圖文選單（示意畫面）</figcaption></figure>
+ <figure class="wide"><img src="%%mm-shell-keys%%" alt="第二次部署與建立圖文選單的終端機示意：以不顯示的方式輸入兩組金鑰，重新部署後執行 setup-line.sh，依序建立七種身分的圖文選單" width="1100" height="760"><figcaption>圖 7-2　輸入金鑰、重新部署、建立圖文選單（示意畫面）</figcaption></figure>
  <p>腳本會建立七組<b class="t">圖文選單</b>，員工完成綁定後，系統依身分自動套用。</p>
- <figure class="wide"><img src="%%mm-richmenus%%" alt="七種身分的圖文選單：品管人員、司機與現場人員、拌合人員、調度、業務與客服、品管主管、高層主管，主要功能以綠底標示" width="1100" height="420"><figcaption>圖 7-2　七種身分的圖文選單（實際圖片）</figcaption></figure>
+ <figure class="wide"><img src="%%mm-richmenus%%" alt="七種身分的圖文選單：品管人員、司機與現場人員、拌合人員、調度、業務與客服、品管主管、高層主管，主要功能以綠底標示" width="1100" height="420"><figcaption>圖 7-3　七種身分的圖文選單（實際圖片）</figcaption></figure>
  <p>完成後回到 LINE Developers 按 Webhook 的 Verify，確認顯示 Success。</p>
 </section>
 
@@ -329,8 +355,10 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
   <li>本人用手機 LINE 掃描官方帳號 QR Code 加入好友，在聊天室輸入員工編號 <code>M001</code>。</li>
   <li>回到 Cloud Shell，<strong class="k">再執行一次同一行指令</strong>，顯示「已核准」。</li>
   <li>本人手機會收到歡迎訊息，聊天室下方出現品管主管的圖文選單。</li>
+  <li>點選單任一格開啟表單。<strong class="k">每個人第一次開表單會出現 LINE 的「認證」畫面</strong>，按「許可」。「傳送訊息至聊天室」保持開啟，表單送出後才會有確認回覆。</li>
  </ol>
  <figure class="shots" style="grid-template-columns:repeat(auto-fill,minmax(240px,300px))"><figure><img src="%%mm-chat-bind%%" alt="身分綁定示意：加入好友後系統請員工輸入員工編號，員工輸入 M001，系統回覆已送出申請，核准後收到歡迎訊息並出現品管主管選單" width="540" height="1050"><figcaption>圖 8-1　第一位管理者完成綁定（示意畫面）</figcaption></figure></figure>
+ <figure class="shots" style="grid-template-columns:repeat(auto-fill,minmax(240px,300px))"><figure><img src="%%mm-liff-consent%%" alt="LINE 認證畫面示意：RMC品管登入，提供者 RMC，允許主要個人檔案資訊、傳送訊息至聊天室、內部識別碼，下方綠色許可按鈕" width="540" height="1027"><figcaption>圖 8-2　第一次開表單的認證畫面，按「許可」（示意畫面）</figcaption></figure></figure>
  <p>第二位管理者用同樣方式建立，或由第一位管理者在後台主檔把他的「系統管理者」打勾（第九章）。</p>
 
  <h3 id="s8-2">8.2　設定「品管異常通知」群組</h3>
@@ -340,7 +368,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
   <li>由<strong class="k">已綁定的品管主管</strong>在群組輸入：<code>設定為品管異常通知群組</code></li>
   <li>系統回覆「已將本群組設定為品管異常通知群組」即完成。之後的出廠不合格、現場異常、坍度調整申請都會送到這裡。</li>
  </ol>
- <figure class="shots" style="grid-template-columns:repeat(auto-fill,minmax(240px,300px))"><figure><img src="%%mm-chat-group%%" alt="群組設定示意：官方帳號加入群組後發出說明，品管主管輸入設定指令，系統確認，之後收到出廠檢測不合格卡片，附放行與退回按鈕" width="540" height="1050"><figcaption>圖 8-2　設定通知群組，之後收到的不合格卡片（示意畫面）</figcaption></figure></figure>
+ <figure class="shots" style="grid-template-columns:repeat(auto-fill,minmax(240px,300px))"><figure><img src="%%mm-chat-group%%" alt="群組設定示意：官方帳號加入群組後發出說明，品管主管輸入設定指令，系統確認，之後收到出廠檢測不合格卡片，附放行與退回按鈕" width="540" height="1050"><figcaption>圖 8-3　設定通知群組，之後收到的不合格卡片（示意畫面）</figcaption></figure></figure>
  <div class="box-k"><p><strong class="k">群組推播依群組人數計費。</strong>5 人群組送一張卡片算 5 則。群組只放需要處理異常的人，不要把整個部門都拉進來。</p></div>
 </section>
 
@@ -473,14 +501,22 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
 
 <section id="s12">
  <h2>十二、疑難排解</h2>
+ <p>表單打不開時，畫面上的紅字會說明原因（圖 12-1），先對照下表。</p>
+ <figure class="shots" style="grid-template-columns:repeat(auto-fill,minmax(240px,300px))"><figure><img src="%%mm-liff-error%%" alt="表單錯誤示意：無法載入，系統設定錯誤，LINE Login 頻道 ID 與 LIFF 所屬頻道不符，請管理者檢查部署設定" width="540" height="1024"><figcaption>圖 12-1　Channel ID 填錯時的表單畫面（示意畫面）</figcaption></figure></figure>
  <table class="stack">
   <thead><tr><th>狀況</th><th>原因</th><th>處理</th></tr></thead>
   <tbody>
-   <tr><td>部署第一步出現 billing 相關錯誤</td><td>專案沒有連結帳單</td><td>依 4.1 節連結帳單後重新執行</td></tr>
+   <tr><td>設定專案時出現 <code>does not have permission to access projects instance</code>（或 <code>it may not exist</code>）</td><td>專案 ID 打錯，常見是少了 Google 自動加的數字</td><td>從 Cloud Shell 開啟時的第一行複製完整專案 ID，重新 <code>gcloud config set project</code>（4.1 節）</td></tr>
+   <tr><td>部署第一步出現 billing 相關錯誤，或查到 <code>billingEnabled: false</code></td><td>專案沒有連結帳單</td><td>依 4.1 節的指令連結帳單後重新執行</td></tr>
+   <tr><td>部署中途出現 <code>(Y/n)</code>，按了 Ctrl+C，之後輸入 <code>y</code> 顯示 <code>command not found</code></td><td>Ctrl+C 中止了部署</td><td>重新執行同一行部署指令，問到 <code>(Y/n)</code> 時輸入 <code>y</code>（5.1 節）</td></tr>
+   <tr><td>貼上指令後出現 <code>No such file or directory</code></td><td>指令中 <code>&lt; &gt;</code> 括起來的說明文字沒有換成實際的值</td><td>連同括號換成實際值再執行</td></tr>
+   <tr><td>在 LINE Developers 找不到「設定」</td><td>「設定」在另一個網站：官方帳號管理後台</td><td>見 3.2 節的兩個網站對照</td></tr>
    <tr><td>部署出現 <code>PERMISSION_DENIED</code></td><td>執行者不是專案擁有者</td><td>請專案擁有者在 IAM 把你設為「擁有者」</td></tr>
    <tr><td>Webhook Verify 失敗</td><td>還沒做第二次部署，或 Channel secret 輸入錯誤</td><td>重做 7.1 節，注意不要多貼空白</td></tr>
    <tr><td>員工打開表單顯示「尚未完成身分綁定」</td><td>綁定還沒核准</td><td>後台「身分綁定」核准</td></tr>
-   <tr><td>表單顯示「系統設定錯誤：LINE Login 頻道 ID 與 LIFF 所屬頻道不符」</td><td><code>LINE_LOGIN_CHANNEL_ID</code> 填成 Messaging API 頻道的 ID</td><td>改填 LINE Login 頻道的 Channel ID（就是 LIFF ID「-」前面那串數字），重跑部署腳本時帶入 <code>LINE_LOGIN_CHANNEL_ID=…</code></td></tr>
+   <tr><td>表單顯示「系統設定錯誤：LINE Login 頻道 ID 與 LIFF 所屬頻道不符」，或舊版顯示「LINE 登入已失效」且重開也一樣</td><td><code>LINE_LOGIN_CHANNEL_ID</code> 填成 Messaging API 頻道的 ID</td><td>改填 LINE Login 頻道的 Channel ID（就是 LIFF ID「-」前面那串數字），重跑部署腳本時帶入 <code>LINE_LOGIN_CHANNEL_ID=…</code></td></tr>
+   <tr><td>只有自己開得了表單，其他員工被擋下</td><td>LINE Login 頻道還在 Developing</td><td>LINE Developers 把頻道改為 Published（3.3 節）</td></tr>
+   <tr><td>加入好友時收到兩則歡迎訊息，或每傳一句話收到兩則回覆</td><td>官方帳號內建的歡迎訊息或自動回應沒關</td><td>依 3.4 節關閉</td></tr>
    <tr><td>表單顯示「LINE 登入已過期」或「LINE 登入驗證失敗」</td><td>開著的表單放太久，登入憑證過期</td><td>關閉表單，從圖文選單重新開啟</td></tr>
    <tr><td>表單一直跳回 LINE 登入，或顯示「無法載入」</td><td>LIFF ID 填錯，或 LIFF Endpoint URL 與服務網址不符</td><td>核對 3.5 節的 LIFF ID 與第六章的 Endpoint URL，改正後重做 7.1 節</td></tr>
    <tr><td>核准後沒有出現圖文選單</td><td>選單尚未建立，或 LINE 尚未更新畫面</td><td>確認已執行 <code>setup-line.sh</code>；請員工關掉聊天室重開</td></tr>
@@ -527,6 +563,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
  <ul class="ck">
   <li>LINE 官方帳號、LINE Developers、Google Cloud 各有兩位管理者，皆用公司信箱</li>
   <li>Webhook Verify 顯示 Success</li>
+  <li><code>LINE_LOGIN_CHANNEL_ID</code> 等於 LIFF ID「-」前面的數字；LINE Login 頻道已改為 Published</li>
   <li>七種身分的圖文選單都已建立</li>
   <li>「品管異常通知」群組已設定，成員正確</li>
   <li>判定標準、代理人、強塑劑上限已由品管主管確認並在後台修改</li>
