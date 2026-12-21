@@ -562,9 +562,9 @@ gcloud scheduler jobs run qc-weekly-report --location asia-east1</code></pre></d
   </tbody>
  </table>
  <div class="codebox"><div class="codehd"><span>Cloud Shell（測試專案）</span><button type="button" data-copy="c8">複製</button></div>
-<pre><code id="c8">gcloud sql instances patch sincheng-qc --activation-policy=NEVER --project sincheng-qc-test
-gcloud sql instances patch sincheng-qc --activation-policy=ALWAYS --project sincheng-qc-test</code></pre></div>
- <div class="box-k"><p><strong class="k">指令裡一定要帶 <code>--project sincheng-qc-test</code>。</strong>正式環境的資料庫也叫 <code>sincheng-qc</code>，少了這個參數可能停到正式的資料庫。</p></div>
+<pre><code id="c8">gcloud sql instances patch rmc-qcline --activation-policy=NEVER --project sincheng-qc-test
+gcloud sql instances patch rmc-qcline --activation-policy=ALWAYS --project sincheng-qc-test</code></pre></div>
+ <div class="box-k"><p><strong class="k">指令裡一定要帶 <code>--project sincheng-qc-test</code>。</strong>正式環境的資料庫也叫 <code>rmc-qcline</code>，少了這個參數可能停到正式的資料庫。</p></div>
 
  <h3 id="s6-2">6.2　測試帳號與群組</h3>
  <ul class="plain">

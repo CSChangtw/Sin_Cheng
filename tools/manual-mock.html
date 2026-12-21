@@ -115,8 +115,8 @@ svg.ar text{font-size:12.5px;fill:#5b6068}
   <div class="nd" style="left:30px;top:200px;width:190px"><b>LINE 官方帳號</b><small>Messaging API 頻道<br>推播、回覆、Webhook</small></div>
   <div class="nd" style="left:30px;top:330px;width:190px"><b>LINE Login 頻道</b><small>LIFF 登入、ID Token</small></div>
   <div class="zone" style="left:330px;top:20px;width:660px;height:420px"><em>Google Cloud 台灣區域 asia-east1（彰化）</em></div>
-  <div class="nd" style="left:370px;top:170px;width:220px;border-color:#1f4fd1"><b>Cloud Run</b><small>服務 rmc-qc<br>後端程式、LIFF 表單、網頁後台</small></div>
-  <div class="nd" style="left:700px;top:60px;width:250px"><b>Cloud SQL</b><small>PostgreSQL 16　每日備份 30 天<br>資料庫 sincheng_qc</small></div>
+  <div class="nd" style="left:370px;top:170px;width:220px;border-color:#1f4fd1"><b>Cloud Run</b><small>服務 rmc-qcline<br>後端程式、LIFF 表單、網頁後台</small></div>
+  <div class="nd" style="left:700px;top:60px;width:250px"><b>Cloud SQL</b><small>PostgreSQL 16　每日備份 30 天<br>資料庫 rmc_qcline</small></div>
   <div class="nd" style="left:700px;top:170px;width:250px"><b>Cloud Storage</b><small>照片值區（不公開）<br>以限時網址開啟</small></div>
   <div class="nd" style="left:700px;top:280px;width:250px"><b>Secret Manager</b><small>資料庫連線、LINE 金鑰<br>定時工作密鑰</small></div>
   <div class="nd" style="left:370px;top:340px;width:220px"><b>Cloud Scheduler</b><small>17:00 彙總　08:00 逾期提醒<br>週一 08:00 週報</small></div>
@@ -160,15 +160,15 @@ Created service account [sincheng-qc-run].
 <span class="g">▶ 照片值區 gs://sincheng-qc-prod-qc-photos（台灣、不公開）</span>
 Creating gs://sincheng-qc-prod-qc-photos/...
 
-<span class="g">▶ 資料庫 Cloud SQL sincheng-qc（第一次建立約 5～10 分鐘）</span>
+<span class="g">▶ 資料庫 Cloud SQL rmc-qcline（第一次建立約 5～10 分鐘）</span>
 Creating Cloud SQL instance for POSTGRES_16...<span class="m">⠼</span>
 
 <span class="m">（等待約 8 分鐘，期間不要關閉瀏覽器分頁）</span>
 
-<span class="g">▶ 部署 Cloud Run 服務 rmc-qc（建置約 3～5 分鐘）</span>
-Building using Dockerfile and deploying container to Cloud Run service [rmc-qc]
+<span class="g">▶ 部署 Cloud Run 服務 rmc-qcline（建置約 3～5 分鐘）</span>
+Building using Dockerfile and deploying container to Cloud Run service [rmc-qcline]
   ✓ Building and deploying... Done.
-Service URL: <span class="y">https://rmc-qc-123456789012.asia-east1.run.app</span>
+Service URL: <span class="y">https://rmc-qcline-123456789012.asia-east1.run.app</span>
 
 <span class="g">▶ 定時工作（Cloud Scheduler，台北時間）</span>
   ✔ qc-daily-summary     0 17 * * 1-6  /cron/daily-summary
@@ -176,19 +176,19 @@ Service URL: <span class="y">https://rmc-qc-123456789012.asia-east1.run.app</spa
   ✔ qc-weekly-report     0 8 * * 1     /cron/weekly-report
 
 <span class="g">▶ 檢查</span>
-  ✔ 服務正常：https://rmc-qc-123456789012.asia-east1.run.app</div>
+  ✔ 服務正常：https://rmc-qcline-123456789012.asia-east1.run.app</div>
 </div>
 
 <!-- 部署完成訊息 -->
 <div class="blk con" id="m-shell-done" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
  <div class="term">════════════════════ 部署完成 ════════════════════
-服務網址      <span class="y">https://rmc-qc-123456789012.asia-east1.run.app</span>
-網頁後台      https://rmc-qc-123456789012.asia-east1.run.app/app/admin
+服務網址      <span class="y">https://rmc-qcline-123456789012.asia-east1.run.app</span>
+網頁後台      https://rmc-qcline-123456789012.asia-east1.run.app/app/admin
 
 【到 LINE Developers 設定】
-<span class="hl">  Messaging API → Webhook URL： https://rmc-qc-123456789012.asia-east1.run.app/webhook/line</span>
-<span class="hl">  LINE Login → LIFF Endpoint URL： https://rmc-qc-123456789012.asia-east1.run.app/app</span>
+<span class="hl">  Messaging API → Webhook URL： https://rmc-qcline-123456789012.asia-east1.run.app/webhook/line</span>
+<span class="hl">  LINE Login → LIFF Endpoint URL： https://rmc-qcline-123456789012.asia-east1.run.app/app</span>
 
 【尚未填入的 LINE 設定】
   取得後再執行一次（會沿用已建立的資源）：
@@ -213,7 +213,7 @@ Channel access token：<span class="m">（輸入時不會顯示）</span>
 …
 <span class="g">▶ 密鑰（Secret Manager）</span>
 …
-  ✔ 服務正常：https://rmc-qc-123456789012.asia-east1.run.app
+  ✔ 服務正常：https://rmc-qcline-123456789012.asia-east1.run.app
 <span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">bash deploy/setup-line.sh</span>
 ✔ qc → richmenu-5a1c…（alias role-qc）
 ✔ driver → richmenu-8b02…（alias role-driver）
@@ -229,7 +229,7 @@ Channel access token：<span class="m">（輸入時不會顯示）</span>
  <div class="hd"><div><span class="crumb">Provider：新晟水泥　›　</span><b>新晟水泥 品管系統</b>（Messaging API）</div><span class="crumb">LINE Developers（示意）</span></div>
  <div class="tabs"><span>Basic settings</span><span class="on">Messaging API</span><span>Statistics</span><span>Roles</span></div>
  <div class="bd">
-  <div class="row"><h5>Webhook URL</h5><div class="f"><div class="v mk" style="flex:1">https://rmc-qc-123456789012.asia-east1.run.app/webhook/line</div><span class="btn">Edit</span><span class="btn g">Verify</span></div>
+  <div class="row"><h5>Webhook URL</h5><div class="f"><div class="v mk" style="flex:1">https://rmc-qcline-123456789012.asia-east1.run.app/webhook/line</div><span class="btn">Edit</span><span class="btn g">Verify</span></div>
    <div style="margin-top:8px" class="ok">✔ Success</div></div>
   <div class="row"><div class="f" style="justify-content:space-between"><b>Use webhook</b><span class="tg on mk"></span></div></div>
   <div class="row"><div class="f" style="justify-content:space-between"><b>Allow bot to join group chats</b><span class="tg on"></span></div><small style="color:#777">在官方帳號管理後台設定，見 9.1</small></div>
@@ -243,7 +243,7 @@ Channel access token：<span class="m">（輸入時不會顯示）</span>
  <div class="bd">
   <div class="row"><h5>LIFF app name</h5><div class="v">品管表單</div></div>
   <div class="row"><h5>Size</h5><div class="rad"><span><i></i>Compact</span><span><i></i>Tall</span><span class="mk" style="padding:2px 6px"><i class="on"></i>Full</span></div></div>
-  <div class="row"><h5>Endpoint URL</h5><div class="v mk">https://rmc-qc-123456789012.asia-east1.run.app/app</div></div>
+  <div class="row"><h5>Endpoint URL</h5><div class="v mk">https://rmc-qcline-123456789012.asia-east1.run.app/app</div></div>
   <div class="row"><h5>Scopes</h5><div class="chk mk" style="display:inline-block;padding:2px 6px"><span><i class="on"></i>chat_message.write</span><span><i class="on"></i>openid</span><span><i class="on"></i>profile</span></div></div>
   <div class="row"><h5>Add friend option</h5><div class="rad"><span><i></i>Off</span><span><i class="on"></i>On (Aggressive)</span></div></div>
   <div class="row"><h5>Scan QR</h5><div class="f"><span class="tg on mk"></span>送貨單條碼掃描</div></div>

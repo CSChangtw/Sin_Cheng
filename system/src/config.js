@@ -20,7 +20,7 @@ if (env.K_SERVICE && env.DEV_MODE === '1') {
 module.exports = {
   port: Number(env.PORT || 8080),
   baseUrl: (env.BASE_URL || 'http://localhost:8080').replace(/\/$/, ''),
-  databaseUrl: env.DATABASE_URL || 'postgres://localhost/sincheng_qc',
+  databaseUrl: env.DATABASE_URL || 'postgres://localhost/rmc_qcline',
   tz: env.TZ_NAME || 'Asia/Taipei',
 
   // LINE Messaging API 頻道
