@@ -1,4 +1,4 @@
-// 新晟水泥 品管 LINE 系統：後端伺服器（Cloud Run）
+// RMC品管 LINE 系統：後端伺服器（Cloud Run）
 const path = require('path');
 const express = require('express');
 const config = require('./config');

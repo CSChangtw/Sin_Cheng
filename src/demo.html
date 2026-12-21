@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>新晟水泥 LINE 示範</title>
-<meta name="claude:search" content="新晟水泥品管系統的 LINE 官方帳號模擬示範。可切換品管人員、拌合人員、司機、調度、業務、品管主管、高層主管七種身分，在仿 LINE 的聊天畫面中點圖文選單、填寫出廠檢測、現場回報、客訴處理表單，並在群組通知卡片上按放行、退回、轉成客訴。左側有示範腳本與第二階段車輛 GPS 自動警示模擬。">
+<title>RMC LINE 示範</title>
+<meta name="claude:search" content="RMC品管系統的 LINE 官方帳號模擬示範。可切換品管人員、拌合人員、司機、調度、業務、品管主管、高層主管七種身分，在仿 LINE 的聊天畫面中點圖文選單、填寫出廠檢測、現場回報、客訴處理表單，並在群組通知卡片上按放行、退回、轉成客訴。左側有示範腳本與第二階段車輛 GPS 自動警示模擬。">
 <link rel="icon" type="image/png" href="%%fav%%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -178,7 +178,7 @@ form.f{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 18px;display:flex;f
 <div id="app">
  <aside id="guide" aria-label="示範腳本">
   <button id="gclose" type="button" aria-label="關閉">×</button>
-  <div class="logo"><img src="%%mark%%" alt="" width="34" height="26"><span>新晟水泥<i>•</i>LINE 示範</span></div>
+  <div class="logo"><img src="%%mark%%" alt="" width="34" height="26"><span>RMC<i>•</i>LINE 示範</span></div>
   <div>
    <h2>目前身分</h2>
    <div class="roles" id="roles"></div>
@@ -404,7 +404,7 @@ const card=m=>{
 };
 
 /* 畫面 */
-const chatsFor=r=>{const a=[{id:'oa',n:'新晟水泥 品管系統',lg:1,m:S.oa[r]}];if(IN_GROUP(r))a.push({id:'grp',n:'品管異常通知',av:'群',m:S.grp});return a};
+const chatsFor=r=>{const a=[{id:'oa',n:'RMC品管系統',lg:1,m:S.oa[r]}];if(IN_GROUP(r))a.push({id:'grp',n:'品管異常通知',av:'群',m:S.grp});return a};
 const preview=m=>m.k=='t'?(m.f=='me'?'您：':m.f=='bot'?'':m.f+'：')+m.x.split('\n')[0]:'[通知卡片]';
 const render=()=>{
  const r=S.role,R=ROLES[r];

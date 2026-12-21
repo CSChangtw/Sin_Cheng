@@ -1,4 +1,4 @@
-# 新晟水泥 品管 LINE 系統（第一階段）
+# RMC品管 LINE 系統（第一階段）
 
 依《品管系統導入 LINE 官方帳號企劃書》第 2.5 版開發。
 企劃書：<https://cschangtw.github.io/rmc-qcline/>
@@ -74,7 +74,7 @@ TEST_DATABASE_URL=postgres://localhost/qc_test npm test
 
 `<網域>` 在第一次部署（第 2 部分）完成後才會知道。可以先做步驟 1～3，等部署完成、取得網址後再填 Endpoint 與 Webhook。
 
-1. 以 LINE Business ID 建立官方帳號「新晟水泥 品管系統」，並申請認證帳號。
+1. 以 LINE Business ID 建立官方帳號「RMC品管系統」，並申請認證帳號。
 2. 在管理後台啟用 Messaging API，建立 Provider。到 LINE Developers 取得 **Channel secret** 與 **Channel access token**。
 3. 在**同一個 Provider** 下建立 LINE Login 頻道，新增 LIFF：
    - Endpoint URL：`https://<網域>/app`
