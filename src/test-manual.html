@@ -443,6 +443,20 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
   <li>建立第一位系統管理者，由召集人（品管主管）擔任（部署安裝手冊<a href="https://cschangtw.github.io/rmc-qcline/manual.html#s8-1">8.1 節</a>）。</li>
  </ol>
  <div class="box-k"><p><strong class="k">每次下指令前看一眼終端機提示字元括號裡的專案 ID</strong>，例如 <code>(sincheng-qc-test)</code>。如果同一個 Cloud Shell 也用來管理正式環境，測完要切回正式專案時再執行 <code>gcloud config set project</code>。</p></div>
+ <p>實際部署時最常卡住的地方如下，遇到時直接看對應的說明：</p>
+ <table class="stack">
+  <thead><tr><th>卡住的地方</th><th>重點</th><th>說明</th></tr></thead>
+  <tbody>
+   <tr><td>設定專案出現 <code>does not have permission</code></td><td>專案 ID 少了 Google 自動加的數字，從 Cloud Shell 第一行複製完整 ID</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s4-1">4.1 節</a></td></tr>
+   <tr><td><code>billingEnabled: false</code></td><td>測試專案也要連結帳單帳戶</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s4-1">4.1 節</a></td></tr>
+   <tr><td>部署中途問 <code>(Y/n)</code></td><td>輸入 <code>y</code>，不要按 Ctrl+C；按錯就重跑同一行</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s5-1">5.1 節</a></td></tr>
+   <tr><td>找不到 LINE 的「設定」</td><td>官方帳號管理後台和 LINE Developers 是兩個網站</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s3-2">3.2 節</a></td></tr>
+   <tr><td>LIFF 的 Endpoint URL 不能空白</td><td>先填 <code>https://example.com/app</code>，部署後再改</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s3-3">3.3 節</a></td></tr>
+   <tr><td>表單顯示「系統設定錯誤」或「LINE 登入已失效」</td><td>Channel ID 要填 LINE Login 頻道的，等於 LIFF ID「-」前面的數字</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s7-1">7.1 節</a></td></tr>
+   <tr><td>第一次開表單出現「認證」畫面</td><td>按「許可」，「傳送訊息至聊天室」保持開啟</td><td><a href="https://cschangtw.github.io/rmc-qcline/manual.html#s8-1">8.1 節</a></td></tr>
+  </tbody>
+ </table>
+ <div class="box-k"><p><strong class="k">截圖求助時先遮住 Channel secret 與 Channel access token。</strong>已經外流的，到 LINE Developers 重新 Issue，再重新部署帶入新值。</p></div>
  <p>測試環境不能用開發模式。系統在 Cloud Run 上偵測到開發模式設定會直接拒絕啟動，所以測試人員一律要用 LINE 登入。</p>
 
  <h3 id="s4-4">4.4　建立主檔與出貨單</h3>
@@ -454,6 +468,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
   <li><b>車輛</b>：至少兩部，其中一部的司機填扮演司機的測試人員。</li>
   <li><b>出貨清單</b>：每個測試日早上匯入當天的出貨單 10 筆左右（管理者手冊<a href="https://cschangtw.github.io/rmc-qcline/admin-manual.html#s4-1">4.1 節</a>）。<strong class="k">司機只看得到當天的出貨單</strong>，前一天匯入的不能拿來測現場回報。</li>
  </ol>
+ <div class="box-i"><p><strong class="k">Excel 匯入只有出貨清單。</strong>員工、配比、客戶、工地、車輛沒有匯入功能，要在「主檔維護」逐筆建立；測試用的十幾筆約 15 分鐘可完成。出貨清單 Excel 裡的車號、配比、客戶、工地代碼必須先在主檔建好，否則該列匯入失敗。</p></div>
  <figure class="wide"><img src="%%ad-master%%" alt="網頁後台主檔維護：上方為員工、客戶、工地、車輛、配比五個按鈕，目前在車輛，可填車號與司機員編後儲存，下方列出各車的司機員編" width="1100" height="704"><figcaption>圖 4-3　主檔維護的車輛：司機員編決定司機看得到哪些出貨單（實際畫面，示意資料）</figcaption></figure>
 
  <h3 id="s4-5">4.5　測試人員加入與分配身分</h3>
