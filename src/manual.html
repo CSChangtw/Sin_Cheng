@@ -283,7 +283,7 @@ cd rmc-qcline/system</code></pre></div>
  <h3 id="s5-2">5.2　部署完成</h3>
  <p>最後會印出一段摘要。<strong class="k">把兩行網址抄下來</strong>（圖中黃底），第六章要填到 LINE。</p>
  <figure class="wide"><img src="%%mm-shell-done%%" alt="部署完成摘要示意：服務網址、網頁後台網址、要填到 LINE 的 Webhook URL 與 LIFF Endpoint URL，以及後續步驟" width="1100" height="640"><figcaption>圖 5-2　部署完成的摘要（示意畫面，網址會依專案而不同）</figcaption></figure>
- <p>這時用瀏覽器開啟「服務網址」加上 <code>/healthz</code>，看到 <code>ok</code> 表示服務已在運作。直接開服務網址會顯示「無法載入」，因為 LINE 設定還沒完成，屬正常現象。</p>
+ <p>這時用瀏覽器開啟「服務網址」加上 <code>/health</code>，看到 <code>ok</code> 表示服務已在運作。直接開服務網址會顯示「無法載入」，因為 LINE 設定還沒完成，屬正常現象。</p>
  <div class="box-i"><p>腳本可以重複執行。已建立的資源會沿用，不會重建，也不會清掉資料。中途斷線就重新執行同一行指令即可。</p></div>
 </section>
 
