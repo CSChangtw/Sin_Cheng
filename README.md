@@ -8,13 +8,13 @@
 
 線上瀏覽（GitHub Pages）：
 
-- 首頁（各文件入口）：https://cschangtw.github.io/Sin_Cheng/
-- 企劃書：https://cschangtw.github.io/Sin_Cheng/proposal.html
-- LINE 模擬示範：https://cschangtw.github.io/Sin_Cheng/demo.html
-- 部署安裝手冊：https://cschangtw.github.io/Sin_Cheng/manual.html
-- 使用者操作手冊：https://cschangtw.github.io/Sin_Cheng/user-manual.html
-- 網頁後台管理者操作手冊：https://cschangtw.github.io/Sin_Cheng/admin-manual.html
-- 測試環境建置與驗收手冊：https://cschangtw.github.io/Sin_Cheng/test-manual.html
+- 首頁（各文件入口）：https://cschangtw.github.io/rmc-qcline/
+- 企劃書：https://cschangtw.github.io/rmc-qcline/proposal.html
+- LINE 模擬示範：https://cschangtw.github.io/rmc-qcline/demo.html
+- 部署安裝手冊：https://cschangtw.github.io/rmc-qcline/manual.html
+- 使用者操作手冊：https://cschangtw.github.io/rmc-qcline/user-manual.html
+- 網頁後台管理者操作手冊：https://cschangtw.github.io/rmc-qcline/admin-manual.html
+- 測試環境建置與驗收手冊：https://cschangtw.github.io/rmc-qcline/test-manual.html
 
 也可以直接用瀏覽器開啟 `index.html`（首頁）或 `proposal.html`（企劃書）。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
 

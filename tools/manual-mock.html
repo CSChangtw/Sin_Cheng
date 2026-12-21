@@ -139,9 +139,9 @@ svg.ar text{font-size:12.5px;fill:#5b6068}
  <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-prod)</span><span>＋　✕</span></div>
  <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">gcloud config set project sincheng-qc-prod</span>
 Updated property [core/project].
-<span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">git clone https://github.com/CSChangtw/Sin_Cheng &amp;&amp; cd Sin_Cheng/system</span>
-Cloning into 'Sin_Cheng'...
-<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-prod)$ █</div>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">git clone https://github.com/CSChangtw/rmc-qcline &amp;&amp; cd rmc-qcline/system</span>
+Cloning into 'rmc-qcline'...
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-prod)$ █</div>
  <span class="callout" style="right:136px;top:48px">① 點這裡開啟 Cloud Shell</span>
  <span class="callout" style="left:470px;top:118px">② 確認專案 ID</span>
 </div>
@@ -149,7 +149,7 @@ Cloning into 'Sin_Cheng'...
 <!-- 第一次部署輸出 -->
 <div class="blk con" id="m-shell-run" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-prod)</span><span>＋　✕</span></div>
- <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+ <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
 
 <span class="g">▶ 專案 sincheng-qc-prod：啟用所需服務（第一次約 1～2 分鐘）</span>
 Operation "operations/acf.p2-…" finished successfully.
@@ -204,17 +204,17 @@ Service URL: <span class="y">https://sincheng-qc-123456789012.asia-east1.run.app
 <!-- 安全輸入金鑰 -->
 <div class="blk con" id="m-shell-keys" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
- <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">read -rsp 'Channel secret：' LINE_CHANNEL_SECRET; echo</span>
+ <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">read -rsp 'Channel secret：' LINE_CHANNEL_SECRET; echo</span>
 Channel secret：<span class="m">（輸入時不會顯示）</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">read -rsp 'Channel access token：' LINE_CHANNEL_ACCESS_TOKEN; echo</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">read -rsp 'Channel access token：' LINE_CHANNEL_ACCESS_TOKEN; echo</span>
 Channel access token：<span class="m">（輸入時不會顯示）</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">export LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN LINE_LOGIN_CHANNEL_ID=2006543210 LIFF_ID=2006543210-AbCdEfGh</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">export LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN LINE_LOGIN_CHANNEL_ID=2006543210 LIFF_ID=2006543210-AbCdEfGh</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
 …
 <span class="g">▶ 密鑰（Secret Manager）</span>
 …
   ✔ 服務正常：https://sincheng-qc-123456789012.asia-east1.run.app
-<span class="p">wang@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">bash deploy/setup-line.sh</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">bash deploy/setup-line.sh</span>
 ✔ qc → richmenu-5a1c…（alias role-qc）
 ✔ driver → richmenu-8b02…（alias role-driver）
 ✔ mixer → richmenu-0e7d…（alias role-mixer）

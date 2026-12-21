@@ -124,10 +124,10 @@ footer img{height:30px;width:auto}
     <tr><th>適用對象</th><td>負責部署的資訊或品管人員、系統管理者</td></tr>
     <tr><th>所需時間</th><td>實際操作約半天；LINE 認證帳號審核另需數個工作天</td></tr>
     <tr><th>需要的權限</th><td>Google Cloud 專案擁有者、LINE 官方帳號管理者</td></tr>
-    <tr><th>程式來源</th><td><a href="https://github.com/CSChangtw/Sin_Cheng/tree/main/system">github.com/CSChangtw/Sin_Cheng/system</a></td></tr>
-    <tr><th>對應文件</th><td><a href="https://cschangtw.github.io/Sin_Cheng/proposal.html">品管系統導入 LINE 官方帳號企劃書</a>（第 2.5 版）</td></tr>
-    <tr><th>使用者手冊</th><td><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html">預拌廠品管 LINE 系統 使用者操作手冊</a>（上線後發給各身分同仁）</td></tr>
-    <tr><th>後台手冊</th><td><a href="https://cschangtw.github.io/Sin_Cheng/admin-manual.html">網頁後台管理者操作手冊</a>（品管主管、系統管理者）</td></tr>
+    <tr><th>程式來源</th><td><a href="https://github.com/CSChangtw/rmc-qcline/tree/main/system">github.com/CSChangtw/rmc-qcline/system</a></td></tr>
+    <tr><th>對應文件</th><td><a href="https://cschangtw.github.io/rmc-qcline/proposal.html">品管系統導入 LINE 官方帳號企劃書</a>（第 2.5 版）</td></tr>
+    <tr><th>使用者手冊</th><td><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html">預拌廠品管 LINE 系統 使用者操作手冊</a>（上線後發給各身分同仁）</td></tr>
+    <tr><th>後台手冊</th><td><a href="https://cschangtw.github.io/rmc-qcline/admin-manual.html">網頁後台管理者操作手冊</a>（品管主管、系統管理者）</td></tr>
    </table>
   </div>
   <figure class="diag"><img src="%%md-deploy-flow%%" alt="部署流程十個步驟：事前準備、LINE 官方帳號、Google Cloud 專案、第一次部署、回填網址到 LINE、第二次部署、圖文選單、第一位管理者、通知群組與主檔、上線驗收" width="1100" height="440"><figcaption>圖 0-1　部署流程</figcaption></figure>
@@ -265,9 +265,9 @@ footer img{height:30px;width:auto}
  <p>在終端機依序輸入（把 <code>sincheng-qc-prod</code> 換成你的專案 ID）：</p>
  <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c1">複製</button></div>
 <pre><code id="c1">gcloud config set project sincheng-qc-prod
-git clone https://github.com/CSChangtw/Sin_Cheng
-cd Sin_Cheng/system</code></pre></div>
- <p>第一次使用 Cloud Shell 會跳出「授權 Cloud Shell」視窗，按「授權」。之後每次重新開啟 Cloud Shell，都要先 <code>cd Sin_Cheng/system</code> 再執行本手冊的指令。</p>
+git clone https://github.com/CSChangtw/rmc-qcline
+cd rmc-qcline/system</code></pre></div>
+ <p>第一次使用 Cloud Shell 會跳出「授權 Cloud Shell」視窗，按「授權」。之後每次重新開啟 Cloud Shell，都要先 <code>cd rmc-qcline/system</code> 再執行本手冊的指令。</p>
 </section>
 
 <section id="s5">
@@ -346,7 +346,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
 
 <section id="s9">
  <h2>九、後台初始設定</h2>
- <p>以下都在<b class="t">網頁後台</b>操作，各分頁的完整說明見<a href="https://cschangtw.github.io/Sin_Cheng/admin-manual.html">網頁後台管理者操作手冊</a>。網址是服務網址加上 <code>/app/admin</code>，用桌機開啟，以 LINE 帳號登入（第一次會要求授權）。只有品管主管、高層主管與系統管理者看得到後台。</p>
+ <p>以下都在<b class="t">網頁後台</b>操作，各分頁的完整說明見<a href="https://cschangtw.github.io/rmc-qcline/admin-manual.html">網頁後台管理者操作手冊</a>。網址是服務網址加上 <code>/app/admin</code>，用桌機開啟，以 LINE 帳號登入（第一次會要求授權）。只有品管主管、高層主管與系統管理者看得到後台。</p>
 
  <h3 id="s9-1">9.1　主檔</h3>
  <p>「主檔維護」分頁依下列順序建立，順序不能顛倒，因為後面的資料會引用前面的代號：</p>
@@ -393,7 +393,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
 
 <section id="s10">
  <h2>十、上線驗收</h2>
- <div class="box-i"><p>正式部署之前，建議先照<a href="https://cschangtw.github.io/Sin_Cheng/test-manual.html">測試環境建置與驗收手冊</a>，在 Cloud Shell 開發模式和獨立的測試環境把功能測過。本章是正式環境部署完成後的最後確認。</p></div>
+ <div class="box-i"><p>正式部署之前，建議先照<a href="https://cschangtw.github.io/rmc-qcline/test-manual.html">測試環境建置與驗收手冊</a>，在 Cloud Shell 開發模式和獨立的測試環境把功能測過。本章是正式環境部署完成後的最後確認。</p></div>
  <p>開始試辦前，找一天下班後，由各身分的同仁用自己的手機照下表走一輪，並在後台確認紀錄。用一筆測試出貨單（例如 <code>S-TEST-0001</code>），測完後在後台「查詢」把測試紀錄<b class="t">作廢</b>，註明「上線測試」。</p>
  <table class="stack">
   <thead><tr><th>#</th><th>操作者</th><th>操作</th><th>預期結果</th></tr></thead>
@@ -427,7 +427,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
  <h3 id="s11-1">11.1　更新程式版本</h3>
  <p>程式有修正時，在 Cloud Shell 取得最新版再部署一次。資料不受影響，資料表有變動時會在啟動時自動更新。</p>
  <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c7">複製</button></div>
-<pre><code id="c7">cd ~/Sin_Cheng/system
+<pre><code id="c7">cd ~/rmc-qcline/system
 git pull
 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
  <p>正式上線後改用正式規格時，拿掉 <code>SQL_TIER=db-g1-small</code> 不會自動升級既有資料庫，請在主控台「SQL → sincheng-qc → 編輯」調整機器規格，調整時資料庫會重新啟動約 1 分鐘，<strong class="k">請在下班時間進行</strong>。</p>
@@ -494,7 +494,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
 <section id="s13">
  <h2>附錄、指令與設定速查</h2>
  <h3 id="s13-1">A.　指令速查</h3>
- <p>以下指令都在 Cloud Shell 的 <code>~/Sin_Cheng/system</code> 資料夾執行。</p>
+ <p>以下指令都在 Cloud Shell 的 <code>~/rmc-qcline/system</code> 資料夾執行。</p>
  <table class="stack">
   <thead><tr><th>用途</th><th>指令</th></tr></thead>
   <tbody>

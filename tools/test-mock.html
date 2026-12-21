@@ -89,24 +89,24 @@
 <!-- 第一階段：Cloud Shell 指令 -->
 <div class="blk con" id="m-shell-dev" style="width:960px">
  <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
- <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~</span>$ <span class="w">git clone https://github.com/CSChangtw/Sin_Cheng &amp;&amp; cd Sin_Cheng/system</span>
-Cloning into 'Sin_Cheng'...
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker run -d --name qcdb -p 5432:5432 -e POSTGRES_PASSWORD=dev postgres:16</span>
+ <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~</span>$ <span class="w">git clone https://github.com/CSChangtw/rmc-qcline &amp;&amp; cd rmc-qcline/system</span>
+Cloning into 'rmc-qcline'...
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">docker run -d --name qcdb -p 5432:5432 -e POSTGRES_PASSWORD=dev postgres:16</span>
 Unable to find image 'postgres:16' locally
 16: Pulling from library/postgres
 <span class="m">…</span>
 3f9c2b7e41d0a5…
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">sleep 8; docker exec -i qcdb psql -U postgres -c "CREATE DATABASE qc"</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">sleep 8; docker exec -i qcdb psql -U postgres -c "CREATE DATABASE qc"</span>
 CREATE DATABASE
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc &lt; db/schema.sql</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc &lt; db/schema.sql</span>
 <span class="m">NOTICE:  trigger "no_delete" for relation "qc_inspection" does not exist, skipping</span>
 <span class="m">…</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc &lt; db/seed-demo.sql</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc -c "INSERT INTO line_binding …"</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc &lt; db/seed-demo.sql</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc -c "INSERT INTO line_binding …"</span>
 INSERT 0 12
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">npm install</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">npm install</span>
 added … packages in 12s
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</span>
 
 &gt; sincheng-qc-line@1.0.0 dev
 &gt; DEV_MODE=1 LINE_DRY_RUN=1 node --watch src/server.js
@@ -144,14 +144,14 @@ added … packages in 12s
 <!-- 手動執行定時工作 -->
 <div class="blk con" id="m-shell-sched" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-test)</span><span>＋　✕</span></div>
- <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-daily-summary --location asia-east1</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-complaint-overdue --location asia-east1</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-weekly-report --location asia-east1</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs list --location asia-east1</span>
+ <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-daily-summary --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-complaint-overdue --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-weekly-report --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs list --location asia-east1</span>
 ID                    LOCATION     SCHEDULE (TZ)                  TARGET_TYPE  STATE
 qc-complaint-overdue  asia-east1   0 8 * * 1-6 (Asia/Taipei)      HTTP         ENABLED
 qc-daily-summary      asia-east1   0 17 * * 1-6 (Asia/Taipei)     HTTP         ENABLED
 qc-weekly-report      asia-east1   0 8 * * 1 (Asia/Taipei)        HTTP         ENABLED
 <span class="m">執行成功時沒有輸出；約 10 秒內 LINE 會收到彙總、提醒或週報</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ █</div>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ █</div>
 </div>

@@ -1,7 +1,7 @@
 # 新晟水泥 品管 LINE 系統（第一階段）
 
 依《品管系統導入 LINE 官方帳號企劃書》第 2.5 版開發。
-企劃書：<https://cschangtw.github.io/Sin_Cheng/>
+企劃書：<https://cschangtw.github.io/rmc-qcline/>
 
 LINE 官方帳號負責身分識別、圖文選單與通知。表單資料、照片與判定規則都存在本公司的 Google Cloud 台灣機房（asia-east1）。三種紀錄以**出貨單號**串接。
 
@@ -92,7 +92,7 @@ TEST_DATABASE_URL=postgres://localhost/qc_test npm test
 
 ```bash
 gcloud config set project <專案 ID>          # 專案須已連結帳單帳戶
-git clone https://github.com/CSChangtw/Sin_Cheng && cd Sin_Cheng/system
+git clone https://github.com/CSChangtw/rmc-qcline && cd rmc-qcline/system
 bash deploy/deploy-gcp.sh
 ```
 
