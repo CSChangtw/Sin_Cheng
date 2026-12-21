@@ -238,6 +238,8 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
     phone('uc-exec', { title: 'RMC品管系統', sub: '官方帳號', menu: 'executive', h: 900, items: [
       ['card', flex.majorAlert('客訴（現場加水）', [['客訴編號', cmp.complaint_no], ['客戶', '大成營造'], ['出貨單', shipNo(156)], ['簡述', cmp.description]]), '11:05'],
       ['card', flex.weeklyReport({ from: '12/14', to: '12/20', trucks: 96, passRate: 97.9, fails: 2, siteIssues: 5, newComplaints: 1, closed: 2, openComplaints: 1, avgCloseDays: 2.5 }), '08:00']] }),
+    phone('uc-bind', { title: 'RMC品管系統', sub: '官方帳號', menu: 'qc_manager', h: 560, items: [
+      ['card', flex.bindRequest({ emp_no: 'Q012', name: '陳志明', role: 'qc', is_admin: false }, '阿明'), '08:12']] }),
     phone('uc-sales', { title: 'RMC品管系統', sub: '官方帳號', menu: 'sales', items: [
       ['me', '已送出客訴（#1）', '11:05'],
       ['in', '✔ 已登錄客訴，已通知品管主管指派處理人。（#1）', '11:05'],
@@ -256,7 +258,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
   const p = await b.newPage({ viewport: { width: 1200, height: 1000 }, deviceScaleFactor: 2 });
   await p.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CHAT_CSS}</style></head><body>${diag}<br>${html}</body></html>`);
   await p.waitForTimeout(500);
-  for (const id of ['ud-fail', 'uc-qc', 'uc-group-fail', 'uc-group-site', 'uc-mixer', 'uc-driver', 'uc-mgr', 'uc-exec', 'uc-sales']) {
+  for (const id of ['ud-fail', 'uc-bind', 'uc-qc', 'uc-group-fail', 'uc-group-site', 'uc-mixer', 'uc-driver', 'uc-mgr', 'uc-exec', 'uc-sales']) {
     await p.locator('#' + id).screenshot({ path: `${out}/${id}.png` });
   }
   await b.close();

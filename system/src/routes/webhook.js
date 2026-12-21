@@ -64,7 +64,7 @@ async function onUserText(ev) {
     if (!/^[A-Za-z0-9-]{2,20}$/.test(msg)) {
       return line.reply(ev.replyToken, text('請輸入員工編號以完成身分綁定。'));
     }
-    const emp = await db.one('SELECT emp_no, name FROM employee WHERE upper(emp_no) = upper($1) AND active', [msg]);
+    const emp = await db.one('SELECT emp_no, name, role, is_admin FROM employee WHERE upper(emp_no) = upper($1) AND active', [msg]);
     if (!emp) return line.reply(ev.replyToken, text(`查無員工編號「${msg}」，請確認後重新輸入，或洽品管課。`));
     const profile = await line.getProfile(userId);
     await db.query(
@@ -77,8 +77,7 @@ async function onUserText(ev) {
       `SELECT b.line_user_id FROM employee e JOIN line_binding b ON b.emp_no = e.emp_no AND b.status = 'active'
         WHERE e.is_admin AND e.active`);
     for (const a of admins) {
-      await line.push(a.line_user_id, text(`綁定申請：${emp.emp_no}（LINE：${profile.displayName || '—'}），請至後台核准。`),
-        { event: 'bind_request' });
+      await line.push(a.line_user_id, flex.bindRequest(emp, profile.displayName), { event: 'bind_request' });
     }
     return line.reply(ev.replyToken, text(`已送出綁定申請（員工編號 ${emp.emp_no}），待後台核准後會通知您。`));
   }

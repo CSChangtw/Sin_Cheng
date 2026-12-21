@@ -95,6 +95,13 @@ test('身分綁定：加入好友 → 輸入員工編號 → 後台核准', asyn
   assert.match(lastSent((m) => m.url.endsWith('/reply')).body.messages[0].text, /待後台核准/);
   const b = await db.one(`SELECT * FROM line_binding WHERE line_user_id = 'U-new'`);
   assert.equal(b.status, 'pending');
+  // 系統管理者收到綁定申請卡片：姓名、身分、前往核准按鈕
+  const card = sentTo('U-M001').map((m) => m.body.messages[0]).find((x) => x.type === 'flex' && /綁定申請/.test(x.altText));
+  assert.ok(card, '通知系統管理者');
+  assert.match(card.altText, /Q099 新進品管（品管人員）/);
+  const btn = card.contents.footer.contents.find((c) => c.type === 'button');
+  assert.equal(btn.action.label, '前往核准');
+  assert.match(btn.action.uri, /admin\?tab=bindings$/);
   // 非管理者不可核准
   assert.equal((await api('Q001', 'POST', '/api/admin/bindings/U-new/approve')).status, 403);
   assert.equal((await api('M001', 'POST', '/api/admin/bindings/U-new/approve')).status, 200);

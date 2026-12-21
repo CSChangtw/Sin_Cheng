@@ -1,5 +1,5 @@
 // Flex Message 卡片
-const { hhmm, mdhm, liffUrl } = require('./util');
+const { hhmm, mdhm, liffUrl, ROLE_NAMES } = require('./util');
 
 const C = { red: '#D93025', green: '#06C755', orange: '#E37400', blue: '#1A73E8', gray: '#888888', dark: '#333333' };
 
@@ -211,6 +211,17 @@ function majorAlert(title, lines) {
     rows: lines.map(([k, v]) => row(k, v)),
   }));
 }
+// 綁定申請：通知系統管理者，附姓名、身分，可直接開後台核准
+function bindRequest(emp, displayName) {
+  const role = (ROLE_NAMES[emp.role] || emp.role) + (emp.is_admin ? '（系統管理者）' : '');
+  return flex(`綁定申請：${emp.emp_no} ${emp.name}（${ROLE_NAMES[emp.role] || emp.role}）`, bubble({
+    title: '綁定申請', color: C.blue, sub: '請核對 LINE 名稱是否為本人',
+    rows: [row('員工編號', emp.emp_no), row('姓名', emp.name), row('身分', role),
+      row('LINE 名稱', displayName || '—')],
+    buttons: [uriBtn('前往核准', 'admin?tab=bindings', 'primary', C.blue)],
+    footerNote: '若不是本人，請在後台按「拒絕」',
+  }));
+}
 function weeklyReport(w) {
   return flex(`每週品質報告 ${w.from}～${w.to}`, bubble({
     title: '📈 每週品質報告', color: C.blue, sub: `${w.from} ～ ${w.to}`,
@@ -226,5 +237,5 @@ module.exports = {
   inspectionFail, inspectionDecided, inspectionResultToInspector, mixerAdjustRequest, resupplyNotice,
   phoneDecided, phoneConfirmRequest,
   siteReport, adjustRequest, adjustDecided, adjustExecRequest, adjustExecuted,
-  complaintCard, dailySummary, majorAlert, weeklyReport, HANDLERS, C,
+  complaintCard, dailySummary, majorAlert, weeklyReport, bindRequest, HANDLERS, C,
 };
