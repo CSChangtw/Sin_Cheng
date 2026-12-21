@@ -107,6 +107,22 @@ CREATE TABLE IF NOT EXISTS qc_inspection (        -- 出廠檢測
   voided        BOOLEAN NOT NULL DEFAULT false,
   void_reason   TEXT
 );
+-- 主管電話決定的事後補登（系統或網路故障時，不合格車輛以電話請品管主管決定）
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS decide_channel VARCHAR(4)
+  CHECK (decide_channel IN ('LINE','電話'));          -- 決定方式
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS phone_reason TEXT;          -- 改用電話的原因
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS phone_recorded_by VARCHAR(20); -- 補登人
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS phone_recorded_at TIMESTAMPTZ;
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS phone_confirmed_by VARCHAR(20); -- 主管確認
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS phone_confirmed_at TIMESTAMPTZ;
+-- 出廠檢測事後補登：created_at 記實際檢測時間，entered_at 記實際輸入時間
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS late_entry BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS entered_at TIMESTAMPTZ;
+DO $$ BEGIN
+  ALTER TABLE qc_inspection ADD CONSTRAINT qc_inspection_phone_reason
+    CHECK (decide_channel IS DISTINCT FROM '電話' OR (phone_reason IS NOT NULL AND phone_recorded_by IS NOT NULL));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
 CREATE INDEX IF NOT EXISTS qc_inspection_ship ON qc_inspection(ship_no);
 CREATE INDEX IF NOT EXISTS qc_inspection_created ON qc_inspection(created_at);
 

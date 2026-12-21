@@ -174,15 +174,22 @@ const QUERIES = {
   inspection: {
     sql: `SELECT i.id, i.created_at, i.ship_no, i.truck_no, i.mix_code, c.name AS customer, st.name AS site,
             i.slump_design, i.slump_actual, i.flow_design, i.flow_actual, i.temp_c, i.chloride, i.result,
-            e.name AS inspector, d.name AS decided_by, i.retest_of, i.adjust_note, i.voided, i.void_reason,
+            e.name AS inspector, d.name AS decided_by, i.decided_at,
+            CASE i.decide_channel WHEN '電話' THEN CASE WHEN i.phone_confirmed_at IS NULL THEN '電話（待確認）' ELSE '電話' END
+                                  ELSE i.decide_channel END AS decide_channel,
+            i.phone_reason, pr.name AS phone_recorded_by, i.late_entry, i.entered_at,
+            i.retest_of, i.adjust_note, i.voided, i.void_reason,
             (SELECT count(*)::int FROM photo p WHERE p.record_type = 'inspection' AND p.record_id = i.id) AS photos
           FROM qc_inspection i JOIN shipment s ON s.ship_no = i.ship_no
           LEFT JOIN customer c ON c.code = s.customer_code LEFT JOIN site st ON st.code = s.site_code
-          LEFT JOIN employee e ON e.emp_no = i.inspector LEFT JOIN employee d ON d.emp_no = i.decided_by`,
+          LEFT JOIN employee e ON e.emp_no = i.inspector LEFT JOIN employee d ON d.emp_no = i.decided_by
+          LEFT JOIN employee pr ON pr.emp_no = i.phone_recorded_by`,
     alias: 'i', date: 'i.created_at::date',
     headers: { created_at: '時間', ship_no: '出貨單號', truck_no: '車號', mix_code: '配比', customer: '客戶', site: '工地',
       slump_design: '設計坍度', slump_actual: '實測坍度', flow_design: '設計坍流度', flow_actual: '實測坍流度',
       temp_c: '溫度', chloride: '氯離子', result: '判定', inspector: '檢測人員', decided_by: '決定者',
+      decided_at: '決定時間', decide_channel: '決定方式', phone_reason: '改用電話原因', phone_recorded_by: '電話決定補登人',
+      late_entry: '事後補登', entered_at: '實際輸入時間',
       retest_of: '重測自', adjust_note: '調整內容', photos: '照片數', voided: '作廢', void_reason: '作廢原因' },
   },
   site_report: {
@@ -240,6 +247,8 @@ async function runQuery(type, f) {
   if (f.site_code && type !== 'complaint') add(`s.site_code = ?`, f.site_code);
   if (f.inspector && type === 'inspection') add(`i.inspector = ?`, f.inspector);
   if (f.result && type === 'inspection') add(`i.result = ?`, f.result);
+  if (f.phone && type === 'inspection') w.push(f.phone === 'pending'
+    ? `i.decide_channel = '電話' AND i.phone_confirmed_at IS NULL` : `(i.decide_channel = '電話' OR i.late_entry)`);
   if (f.category && ['site_report', 'complaint'].includes(type)) add(`${Q.alias}.category = ?`, f.category);
   if (f.status && ['slump_adjust', 'complaint'].includes(type)) add(`${Q.alias}.status = ?`, f.status);
   if (!f.include_void) w.push(`NOT ${Q.alias}.voided`);

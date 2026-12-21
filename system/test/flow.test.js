@@ -305,3 +305,70 @@ test('定時工作：彙總、逾期提醒、週報（需 X-Cron-Secret）', asy
   assert.equal((await (await fetch(base + '/cron/complaint-overdue', h)).json()).overdue, 1);
   assert.equal((await (await fetch(base + '/cron/weekly-report', h)).json()).sent, 2);
 });
+
+test('主管電話決定：補登待決定紀錄 → 主管在 LINE 確認', async () => {
+  const p = await photo('Q001', 'inspection');
+  let r = await api('Q001', 'POST', '/api/inspections', { ship_no: SHIP(158), slump_actual: 15, temp_c: 35, chloride: 0.05, photo_ids: [p] });
+  assert.equal(r.status, 200); assert.equal(r.data.result, '待決定');
+  const id = r.data.id;
+  const t = (min) => new Date(Date.now() + min * 60_000).toISOString();
+  const body = { value: '放行', decided_by: 'M001', decided_at: t(-1), reason: '網路中斷' };
+  // 檢查：決定時間不可晚於現在、不可早於檢測、原因必填、決定者須為品管主管、司機不可補登
+  assert.equal((await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, { ...body, decided_at: t(30) })).status, 400);
+  assert.equal((await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, { ...body, decided_at: t(-60) })).status, 400);
+  assert.equal((await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, { ...body, reason: '' })).status, 400);
+  assert.equal((await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, { ...body, reason: '其他' })).status, 400);
+  assert.equal((await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, { ...body, decided_by: 'Q002' })).status, 400);
+  assert.equal((await api('V001', 'POST', `/api/inspections/${id}/phone-decision`, body)).status, 403);
+
+  const before = sentTo('U-M001').length;
+  r = await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, body);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.result, '放行'); assert.equal(r.data.decide_channel, '電話');
+  assert.equal(r.data.decided_by, 'M001'); assert.equal(r.data.phone_recorded_by, 'Q001'); assert.equal(r.data.phone_confirmed_at, null);
+  assert.match(lastSent((m) => m.body?.to === 'G1').body.messages[0].altText, /電話決定補登/);
+  assert.ok(sentTo('U-M001').length > before, '請主管確認');
+  // 已決定：LINE 按鈕與重複補登都拒絕
+  await postback('U-M002', `a=decide&id=${id}&v=退回`);
+  assert.match(lastSent((m) => m.url.endsWith('/reply')).body.messages[0].text, /王經理 決定為「放行」（電話）/);
+  assert.equal((await api('Q001', 'POST', `/api/inspections/${id}/phone-decision`, body)).status, 409);
+  // 主管待辦有這筆；只有本人可確認
+  const todo = await api('M001', 'GET', '/api/todo');
+  assert.ok(todo.data.some((g) => g.type === 'phone' && g.rows.some((x) => x.id === id)));
+  assert.equal((await api('M002', 'POST', `/api/inspections/${id}/phone-confirm`)).status, 403);
+  await postback('U-M001', `a=phoneok&id=${id}`, { type: 'user', userId: 'U-M001' });
+  assert.match(lastSent((m) => m.url.endsWith('/reply')).body.messages[0].text, /已確認/);
+  const row = await db.one('SELECT phone_confirmed_by FROM qc_inspection WHERE id = $1', [id]);
+  assert.equal(row.phone_confirmed_by, 'M001');
+  const log = await api('M001', 'GET', `/api/admin/audit?table=qc_inspection&id=${id}`);
+  assert.ok(['phone_decide', 'phone_confirm'].every((a) => log.data.some((l) => l.action === a)));
+});
+
+test('出廠檢測事後補登：實際檢測時間、隨附電話決定、主管本人補登即確認', async () => {
+  const p1 = await photo('Q001', 'inspection');
+  const ago = (min) => new Date(Date.now() - min * 60_000).toISOString();
+  const base = { slump_actual: 15, temp_c: 35, chloride: 0.05, late_entry: true };
+  // 電話決定只能隨補登送出；補登超過 7 天不收
+  assert.equal((await api('Q001', 'POST', '/api/inspections', { ...base, late_entry: false, ship_no: SHIP(160), photo_ids: [p1],
+    phone_decision: { value: '退回', decided_by: 'M001', decided_at: ago(1), reason: '系統故障' } })).status, 400);
+  assert.equal((await api('Q001', 'POST', '/api/inspections', { ...base, ship_no: SHIP(160), photo_ids: [p1], occurred_at: ago(8 * 1440) })).status, 400);
+
+  const r = await api('Q001', 'POST', '/api/inspections', { ...base, ship_no: SHIP(160), photo_ids: [p1], occurred_at: ago(120),
+    phone_decision: { value: '退回', decided_by: 'M001', decided_at: ago(110), reason: '系統故障' } });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.late_entry, true); assert.equal(r.data.result, '退回'); assert.equal(r.data.decide_channel, '電話');
+  assert.ok(Math.abs(new Date(r.data.created_at) - new Date(ago(120))) < 5000, 'created_at 為實際檢測時間');
+  assert.ok(r.data.entered_at);
+  assert.ok(sentTo('U-X001').some((m) => /退回調整/.test(m.body.messages[0].altText)), '退回仍通知拌合人員');
+  // 查詢可篩出電話決定待確認
+  const q = await api('M001', 'GET', '/api/admin/query/inspection?phone=pending');
+  assert.ok(q.data.some((x) => x.id === r.data.id && x.decide_channel === '電話（待確認）'));
+
+  // 品管主管本人補登：直接完成確認、不再推播確認請求
+  const pending = await api('Q001', 'POST', '/api/inspections', { slump_actual: 8, temp_c: 35, chloride: 0.05, ship_no: SHIP(157), photo_ids: [await photo('Q001', 'inspection')] });
+  const before = line.sent.length;
+  const self = await api('M001', 'POST', `/api/inspections/${pending.data.id}/phone-decision`,
+    { value: '放行', decided_by: 'M001', decided_at: new Date().toISOString(), reason: '主管無法使用 LINE' });
+  assert.equal(self.status, 200); assert.equal(self.data.phone_confirmed_by, 'M001');
+  assert.ok(!line.sent.slice(before).some((m) => /請確認電話決定/.test(m.body?.messages?.[0]?.altText || '')));
+});

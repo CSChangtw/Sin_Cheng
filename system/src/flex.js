@@ -1,5 +1,5 @@
 // Flex Message 卡片
-const { hhmm, liffUrl } = require('./util');
+const { hhmm, mdhm, liffUrl } = require('./util');
 
 const C = { red: '#D93025', green: '#06C755', orange: '#E37400', blue: '#1A73E8', gray: '#888888', dark: '#333333' };
 
@@ -78,6 +78,34 @@ function inspectionResultToInspector(insp, deciderName) {
     rows: [row('車號', insp.truck_no),
       txt(back ? '請待拌合人員調整後重新檢測。' : '此車可出車。', { size: 'sm' })],
     buttons: back ? [uriBtn('重新檢測', `inspection?retest=${insp.id}`, 'primary', C.blue)] : [],
+  }));
+}
+
+// ── 主管電話決定（事後補登） ──
+const phoneRows = (insp, managerName, recorderName) => [
+  row('主管決定', `${insp.result}（電話）`, insp.result === '退回' ? C.orange : C.green),
+  row('決定者', managerName), row('決定時間', mdhm(insp.decided_at)),
+  row('改用電話原因', insp.phone_reason), row('補登人', recorderName),
+  ...(insp.late_entry ? [row('實際檢測', mdhm(insp.created_at)), txt('※ 出廠檢測為事後補登', { size: 'xs', color: C.gray })] : []),
+];
+function phoneDecided(insp, ship, managerName, recorderName) {
+  return flex(`電話決定補登 ${insp.ship_no}`, bubble({
+    title: `📞 電話決定補登：${insp.result}`, color: insp.result === '退回' ? C.orange : C.green,
+    sub: `${insp.ship_no} · ${insp.phone_confirmed_at ? '主管已確認' : '待主管確認'}`,
+    rows: [...shipRows(ship), { type: 'separator', margin: 'md' }, ...judgeRows(insp.judge_detail),
+      { type: 'separator', margin: 'md' }, ...phoneRows(insp, managerName, recorderName)],
+  }));
+}
+function phoneConfirmRequest(insp, ship, recorderName) {
+  return flex(`請確認電話決定 ${insp.ship_no}`, bubble({
+    title: '📞 請確認您的電話決定', color: C.blue, sub: `${insp.ship_no} · 車號 ${insp.truck_no}`,
+    rows: [row('客戶', ship.customer_name), row('工地', ship.site_name), ...judgeRows(insp.judge_detail),
+      { type: 'separator', margin: 'md' },
+      row('補登內容', `${insp.result}（${mdhm(insp.decided_at)}）`, C.blue), row('改用電話原因', insp.phone_reason),
+      row('補登人', recorderName)],
+    buttons: [postBtn('內容正確，確認', `a=phoneok&id=${insp.id}`, 'primary', C.green),
+      uriBtn('查看紀錄', `decide?id=${insp.id}`)],
+    footerNote: '內容不符時請在網頁後台作廢該筆，再請品管人員重新補登',
   }));
 }
 
@@ -196,6 +224,7 @@ function weeklyReport(w) {
 
 module.exports = {
   inspectionFail, inspectionDecided, inspectionResultToInspector, mixerAdjustRequest, resupplyNotice,
+  phoneDecided, phoneConfirmRequest,
   siteReport, adjustRequest, adjustDecided, adjustExecRequest, adjustExecuted,
   complaintCard, dailySummary, majorAlert, weeklyReport, HANDLERS, C,
 };
