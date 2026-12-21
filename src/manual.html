@@ -150,7 +150,7 @@ footer img{height:30px;width:auto}
  <table class="stack">
   <thead><tr><th>資源</th><th>名稱</th><th>內容</th></tr></thead>
   <tbody>
-   <tr><td><b class="t">Cloud Run</b></td><td><code>sincheng-qc</code></td><td>後端程式、LIFF 表單、網頁後台。啟動時自動建立或更新資料表</td></tr>
+   <tr><td><b class="t">Cloud Run</b></td><td><code>rmc-qc</code></td><td>後端程式、LIFF 表單、網頁後台。啟動時自動建立或更新資料表</td></tr>
    <tr><td><b class="t">Cloud SQL</b></td><td><code>sincheng-qc</code></td><td>PostgreSQL 16，資料庫 <code>sincheng_qc</code>，每日備份保留 30 天</td></tr>
    <tr><td><b class="t">Cloud Storage</b></td><td><code>&lt;專案 ID&gt;-qc-photos</code></td><td>照片值區，不公開，照片只能用 15 分鐘有效的限時網址開啟</td></tr>
    <tr><td><b class="t">Secret Manager</b></td><td><code>qc-db-url</code> 等 4 項</td><td>資料庫連線、LINE 金鑰、定時工作密鑰，存放位置限台灣</td></tr>
@@ -434,7 +434,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
 
  <h3 id="s11-2">11.2　查看執行紀錄</h3>
  <div class="codebox"><div class="codehd"><span>最近 100 筆系統紀錄</span><button type="button" data-copy="c8">複製</button></div>
-<pre><code id="c8">gcloud run services logs read sincheng-qc --region asia-east1 --limit 100</code></pre></div>
+<pre><code id="c8">gcloud run services logs read rmc-qc --region asia-east1 --limit 100</code></pre></div>
  <p>推播失敗會出現 <code>[push]</code> 開頭的紀錄，常見原因是訊息則數超過方案上限。網頁後台的「操作紀錄」分頁則可查每筆資料的修改歷程。</p>
 
  <h3 id="s11-3">11.3　備份與還原</h3>
@@ -502,8 +502,8 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
    <tr><td>建立圖文選單</td><td><code>bash deploy/setup-line.sh</code></td></tr>
    <tr><td>建立管理者</td><td><code>bash deploy/bootstrap-admin.sh 員編 姓名</code></td></tr>
    <tr><td>取得最新程式</td><td><code>git pull</code></td></tr>
-   <tr><td>查看紀錄</td><td><code>gcloud run services logs read sincheng-qc --region asia-east1</code></td></tr>
-   <tr><td>服務網址</td><td><code>gcloud run services describe sincheng-qc --region asia-east1 --format='value(status.url)'</code></td></tr>
+   <tr><td>查看紀錄</td><td><code>gcloud run services logs read rmc-qc --region asia-east1</code></td></tr>
+   <tr><td>服務網址</td><td><code>gcloud run services describe rmc-qc --region asia-east1 --format='value(status.url)'</code></td></tr>
    <tr><td>手動執行每日彙總</td><td><code>gcloud scheduler jobs run qc-daily-summary --location asia-east1</code></td></tr>
    <tr><td>備份清單</td><td><code>gcloud sql backups list --instance sincheng-qc</code></td></tr>
   </tbody>

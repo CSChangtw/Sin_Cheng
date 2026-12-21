@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PROJECT_ID=${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null)}
 env_of() {
-  gcloud run services describe sincheng-qc --region asia-east1 --project "$PROJECT_ID" --format=json | \
+  gcloud run services describe rmc-qc --region asia-east1 --project "$PROJECT_ID" --format=json | \
     python3 -c "import json,sys; d=json.load(sys.stdin)
 for e in d['spec']['template']['spec']['containers'][0]['env']:
   if e['name']=='$1': print(e.get('value',''))"
