@@ -15,7 +15,7 @@
 set -euo pipefail
 
 REGION=asia-east1
-SERVICE=${SERVICE:-rmc-qc}   # Cloud Run 服務名稱（決定網址開頭）
+SERVICE=${SERVICE:-rmc-qcline}   # Cloud Run 服務名稱（決定網址開頭）
 SQL_INSTANCE=sincheng-qc
 DB_NAME=sincheng_qc
 DB_USER=qc_app
