@@ -15,7 +15,7 @@
 set -euo pipefail
 
 REGION=asia-east1
-SERVICE=sincheng-qc
+SERVICE=${SERVICE:-rmc-qc}   # Cloud Run 服務名稱（決定網址開頭）
 SQL_INSTANCE=sincheng-qc
 DB_NAME=sincheng_qc
 DB_USER=qc_app
@@ -139,7 +139,7 @@ job qc-complaint-overdue "0 8 * * 1-6"  /cron/complaint-overdue
 job qc-weekly-report     "0 8 * * 1"    /cron/weekly-report
 
 step "檢查"
-curl -fsS "$RUN_URL/healthz" >/dev/null && echo "  ✔ 服務正常：$RUN_URL"
+curl -fsS "$RUN_URL/health" >/dev/null && echo "  ✔ 服務正常：$RUN_URL" || echo "  ✘ 服務沒有回應，請到 Cloud Run 的「記錄」查看錯誤"
 
 cat <<MSG
 

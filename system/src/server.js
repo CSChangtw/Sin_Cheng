@@ -12,7 +12,8 @@ app.set('trust proxy', true);
 app.use(require('./routes/webhook'));
 app.use(express.json({ limit: '1mb' }));
 
-app.get('/healthz', (req, res) => res.send('ok'));
+// Cloud Run 保留以 z 結尾的路徑（/healthz 會被 Google 前端回 404），雲端檢查請用 /health
+app.get(['/health', '/healthz'], (req, res) => res.send('ok'));
 
 const pub = path.join(__dirname, '..', 'public');
 const noCache = { setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') };
