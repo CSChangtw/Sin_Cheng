@@ -1,0 +1,157 @@
+<!-- 測試環境建置與驗收手冊的示意畫面（樣式沿用 manual-mock.html，由 test-shots.js 組合後截圖） -->
+<style>
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+.lane{border:2px dashed #c9c6bf;border-radius:12px;padding:12px 14px 14px}
+.lane>p{margin:0 0 10px;font-weight:700;font-size:15px}
+.lane>p small{font-weight:400;color:#5b6068;margin-left:8px}
+.lane.a{border-color:#e8861e;background:#fffaf3}.lane.a>p{color:#b5620a}
+.lane.b{border-color:#06c755;background:#f6fdf8}.lane.b>p{color:#079a43}
+.can{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:13px}
+.can div{background:#fff;border:1px solid #e1ded8;border-radius:8px;padding:7px 10px;line-height:1.5}
+.can b{display:block;font-size:12.5px}
+.can .y b{color:#079a43}.can .n b{color:#d9400f}
+.pv{position:absolute;right:58px;top:40px;width:300px;background:#fff;border:1px solid #ccc;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px;color:#222;z-index:2}
+.pv div{padding:9px 14px}.pv div.on{background:#eaf1fb}
+.stb{display:flex;align-items:center;gap:12px;background:#f8f9fa;border-bottom:1px solid #ddd;padding:7px 12px;font-size:13.5px;color:#333}
+.stb .sp{flex:1}
+.stb .ic{width:28px;height:28px;border-radius:5px;display:grid;place-items:center;font-size:14px;color:#444}
+.stb .ic.hi{outline:3px solid #d9400f;outline-offset:2px;background:#fff1ea}
+.envs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.env{border:2px solid #9a978f;border-radius:12px;padding:12px 14px;background:#faf9f6}
+.env h5{margin:0 0 10px;font-size:16px}
+.env.t{border-color:#e8861e;background:#fffaf3}.env.t h5{color:#b5620a}
+.env.p{border-color:#1f4fd1;background:#f3f6ff}.env.p h5{color:#1f4fd1}
+.env .it{background:#fff;border:1px solid #e1ded8;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:13.5px;line-height:1.5}
+.env .it b{display:block;font-size:12.5px;color:#5b6068;font-weight:500}
+.wall{text-align:center;margin-top:14px;font-size:14px;color:#d9400f;font-weight:700}
+.np{background:#fff;padding:22px 26px;font-size:14px}
+.np h3{margin:0 0 14px;font-size:19px;font-weight:500}
+.np .fld{border:1px solid #bbb;border-radius:4px;padding:8px 12px;margin:4px 0 2px;width:430px;position:relative}
+.np .fld small{position:absolute;top:-9px;left:10px;background:#fff;padding:0 4px;font-size:11.5px;color:#1a73e8}
+.np .hint{font-size:12.5px;color:#5f6368;margin:4px 0 16px}
+.np .btns{display:flex;gap:10px;margin-top:8px}
+.np .bt{border-radius:4px;padding:8px 18px;font-weight:700}
+.np .bt.b{background:#1a73e8;color:#fff}.np .bt.w{color:#1a73e8}
+</style>
+
+<!-- 兩階段測試 -->
+<div class="blk dg" id="d-stages">
+ <h4>兩階段測試</h4>
+ <div class="two">
+  <div class="lane a"><p>第一階段　Cloud Shell 開發模式<small>半天，不需 LINE，不建立雲端資源</small></p>
+   <div class="flow">
+    <div class="st g"><b>步驟 1</b><span>開啟 Cloud Shell</span><small>Google Cloud 主控台右上角</small></div>
+    <div class="st g"><b>步驟 2</b><span>建資料庫</span><small>Docker 啟動 PostgreSQL，匯入示意資料</small></div>
+    <div class="st g"><b>步驟 3</b><span>啟動開發模式</span><small>npm run dev</small></div>
+    <div class="st"><b>步驟 4</b><span>網頁預覽</span><small>通訊埠 8080，表單與後台</small></div>
+    <div class="st k end"><b>步驟 5</b><span>依測試腳本操作</span><small>切換七種身分走完流程</small></div>
+   </div>
+   <div class="can"><div class="y"><b>測得到</b>判定規則、退回補車與重新檢測、坍度調整、客訴、電話決定補登、權限、後台查詢匯出統計與匯入</div>
+    <div class="n"><b>測不到</b>LINE 推播與卡片按鈕、圖文選單、LINE 登入、照片存 Cloud Storage、定時工作</div></div>
+  </div>
+  <div class="lane b"><p>第二階段　獨立的雲端測試環境<small>1～2 天，用手機和真正的 LINE</small></p>
+   <div class="flow">
+    <div class="st g"><b>步驟 1</b><span>新的測試專案</span><small>sincheng-qc-test，連結帳單</small></div>
+    <div class="st l"><b>步驟 2</b><span>測試用官方帳號</span><small>Messaging API、LINE Login、LIFF</small></div>
+    <div class="st g"><b>步驟 3</b><span>部署</span><small>db-g1-small，兩次部署、圖文選單</small></div>
+    <div class="st"><b>步驟 4</b><span>主檔與綁定</span><small>測試人員加好友、輸入員編</small></div>
+    <div class="st k end"><b>步驟 5</b><span>手機實測驗收</span><small>依驗收清單逐項打勾</small></div>
+   </div>
+  </div>
+ </div>
+ <div class="leg"><span><i style="border-color:#06c755;background:#ecfaf1"></i>LINE 平台操作</span><span><i style="border-color:#1f4fd1;background:#eef2ff"></i>Google Cloud 操作</span><span><i style="border-color:#d9400f;background:#fff1ea"></i>測試與驗收</span></div>
+</div>
+
+<!-- 測試環境與正式環境 -->
+<div class="blk dg" id="d-envs">
+ <h4>測試環境與正式環境完全分開</h4>
+ <div class="envs">
+  <div class="env t"><h5>測試環境</h5>
+   <div class="it"><b>Google Cloud 專案</b>sincheng-qc-test</div>
+   <div class="it"><b>LINE 官方帳號</b>新晟水泥 品管系統（測試）　輕用量方案</div>
+   <div class="it"><b>資料庫規格</b>db-g1-small（共用核心）</div>
+   <div class="it"><b>使用者</b>測試小組 3～6 人</div>
+   <div class="it"><b>通知群組</b>品管異常通知（測試）</div>
+   <div class="it"><b>資料</b>測試用主檔與出貨單，測完整個專案刪除</div>
+  </div>
+  <div class="env p"><h5>正式環境</h5>
+   <div class="it"><b>Google Cloud 專案</b>sincheng-qc-prod</div>
+   <div class="it"><b>LINE 官方帳號</b>新晟水泥 品管系統　依推播量選方案</div>
+   <div class="it"><b>資料庫規格</b>db-custom-1-3840（1 vCPU）</div>
+   <div class="it"><b>使用者</b>全廠員工</div>
+   <div class="it"><b>通知群組</b>品管異常通知</div>
+   <div class="it"><b>資料</b>正式紀錄，不可刪除，每日備份</div>
+  </div>
+ </div>
+ <div class="wall">兩邊的金鑰、LIFF ID、網址、群組都不同，不要混用</div>
+</div>
+
+<!-- 第一階段：Cloud Shell 指令 -->
+<div class="blk con" id="m-shell-dev" style="width:960px">
+ <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~</span>$ <span class="w">git clone https://github.com/CSChangtw/Sin_Cheng &amp;&amp; cd Sin_Cheng/system</span>
+Cloning into 'Sin_Cheng'...
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker run -d --name qcdb -p 5432:5432 -e POSTGRES_PASSWORD=dev postgres:16</span>
+Unable to find image 'postgres:16' locally
+16: Pulling from library/postgres
+<span class="m">…</span>
+3f9c2b7e41d0a5…
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">sleep 8; docker exec -i qcdb psql -U postgres -c "CREATE DATABASE qc"</span>
+CREATE DATABASE
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc &lt; db/schema.sql</span>
+<span class="m">NOTICE:  trigger "no_delete" for relation "qc_inspection" does not exist, skipping</span>
+<span class="m">…</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc &lt; db/seed-demo.sql</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">docker exec -i qcdb psql -U postgres -d qc -c "INSERT INTO line_binding …"</span>
+INSERT 0 12
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">npm install</span>
+added … packages in 12s
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span>$ <span class="w">DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</span>
+
+&gt; sincheng-qc-line@1.0.0 dev
+&gt; DEV_MODE=1 LINE_DRY_RUN=1 node --watch src/server.js
+
+<span class="g">品管系統啟動 :8080（開發模式）</span>
+█</div>
+</div>
+
+<!-- 網頁預覽選單 -->
+<div class="blk con" id="m-preview" style="width:900px;position:relative">
+ <div class="stb"><b>CLOUD SHELL</b><span>終端機</span><span class="m" style="color:#777">(sincheng-qc-test)</span><span class="sp"></span>
+  <span class="ic">✎</span><span class="ic hi" title="網頁預覽">⧉</span><span class="ic">⚙</span><span class="ic">⋮</span><span class="ic">✕</span></div>
+ <div class="pv"><div class="on">透過以下通訊埠預覽：8080</div><div>變更通訊埠</div><div style="border-top:1px solid #eee;color:#777">關於網頁預覽</div></div>
+ <div class="term" style="min-height:190px">&gt; DEV_MODE=1 LINE_DRY_RUN=1 node --watch src/server.js
+
+<span class="g">品管系統啟動 :8080（開發模式）</span>
+█</div>
+ <span class="callout" style="left:430px;top:6px">① 按「網頁預覽」</span><span class="callout" style="left:290px;top:52px">② 選「透過以下通訊埠預覽：8080」→</span>
+</div>
+
+<!-- 新增專案 -->
+<div class="blk con" id="m-newproject" style="width:760px">
+ <div class="tb"><div class="ham"></div><b>Google Cloud</b><div class="sr">搜尋資源、文件、產品</div></div>
+ <div class="np"><h3>新增專案</h3>
+  <div class="fld mk"><small>專案名稱 *</small>新晟水泥 品管系統 測試</div>
+  <div class="hint">專案 ID：<b>sincheng-qc-test</b>。專案 ID 建立後無法變更。<span style="color:#1a73e8">編輯</span></div>
+  <div class="fld"><small>帳單帳戶 *</small>新晟水泥 帳單帳戶</div>
+  <div class="hint">這個專案的費用會由這個帳單帳戶支付</div>
+  <div class="fld"><small>機構</small>無機構</div>
+  <div class="hint"></div>
+  <div class="btns"><span class="bt b">建立</span><span class="bt w">取消</span></div>
+ </div>
+</div>
+
+<!-- 手動執行定時工作 -->
+<div class="blk con" id="m-shell-sched" style="width:900px">
+ <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-test)</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-daily-summary --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-complaint-overdue --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-weekly-report --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs list --location asia-east1</span>
+ID                    LOCATION     SCHEDULE (TZ)                  TARGET_TYPE  STATE
+qc-complaint-overdue  asia-east1   0 8 * * 1-6 (Asia/Taipei)      HTTP         ENABLED
+qc-daily-summary      asia-east1   0 17 * * 1-6 (Asia/Taipei)     HTTP         ENABLED
+qc-weekly-report      asia-east1   0 8 * * 1 (Asia/Taipei)        HTTP         ENABLED
+<span class="m">執行成功時沒有輸出；約 10 秒內 LINE 會收到彙總、提醒或週報</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/Sin_Cheng/system</span> (sincheng-qc-test)$ █</div>
+</div>

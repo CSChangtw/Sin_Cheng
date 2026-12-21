@@ -11,6 +11,10 @@
 - 首頁（各文件入口）：https://cschangtw.github.io/Sin_Cheng/
 - 企劃書：https://cschangtw.github.io/Sin_Cheng/proposal.html
 - LINE 模擬示範：https://cschangtw.github.io/Sin_Cheng/demo.html
+- 部署安裝手冊：https://cschangtw.github.io/Sin_Cheng/manual.html
+- 使用者操作手冊：https://cschangtw.github.io/Sin_Cheng/user-manual.html
+- 網頁後台管理者操作手冊：https://cschangtw.github.io/Sin_Cheng/admin-manual.html
+- 測試環境建置與驗收手冊：https://cschangtw.github.io/Sin_Cheng/test-manual.html
 
 也可以直接用瀏覽器開啟 `index.html`（首頁）或 `proposal.html`（企劃書）。圖片都以 base64 內嵌，單一檔案即可傳送或離線開啟。頁面中的單號、車號、客戶、人名皆為示意資料。
 
@@ -34,6 +38,7 @@
 - 內容請改 `src/index.html`、`src/demo.html`（圖片以 `%%名稱%%` 代表）。
 - `python3 tools/build.py`：把 `assets/shots/` 的圖片轉成 base64，輸出 `index.html` 與 `demo.html`。
 - `node tools/shots.js`：重新拍攝手機畫面截圖與解說圖（需 Playwright），之後再執行一次 build。
+- `node tools/test-shots.js`：重新產生測試環境建置與驗收手冊的示意圖（`tools/test-mock.html`）與開發模式截圖，需先在本機以開發模式啟動系統（預設 `http://localhost:8097`）。
 - 文字標示：專業名詞 `<b class="t">`（寶藍粗體）、重點與注意事項 `<strong class="k">`（橙紅粗體）、連結為紫色、程式碼 `<code>` 為棕色。
 
 ## 標誌檔案（assets/）
