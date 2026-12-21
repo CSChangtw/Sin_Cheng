@@ -65,6 +65,7 @@ section.blk{padding:clamp(40px,5vw,64px) 0 8px}
 .tag.o{background:#fdecd8;color:#9a4f00}
 .card p{color:var(--mut);font-size:15px;line-height:1.65;flex:1}
 .card .go{font-size:14px;font-weight:700;color:var(--link)}
+@media(min-width:621px){.card.span{grid-column:1/-1;flex-direction:row}.card.span img{width:min(40%,420px);flex:none;border-bottom:0;border-right:1px solid var(--line)}}
 
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -99,8 +100,8 @@ footer img{height:30px;width:auto;flex:none}
    <h1>預拌廠品管 LINE 系統</h1>
    <p class="lead">品管人員在 <b class="t">LINE</b> 裡填出廠檢測，系統當場判定坍度、溫度、氯離子；<strong class="k">不合格立即通知品管主管，決定放行或退回後才能出車</strong>。現場回報、坍度調整與客訴也都在同一個官方帳號完成，紀錄集中在公司自己的資料庫。</p>
    <div class="btns">
-    <a class="btn pri" href="https://cschangtw.github.io/Sin_Cheng/demo.html">開啟 LINE 模擬示範</a>
-    <a class="btn sec" href="https://cschangtw.github.io/Sin_Cheng/proposal.html">閱讀企劃書</a>
+    <a class="btn pri" href="https://cschangtw.github.io/rmc-qcline/demo.html">開啟 LINE 模擬示範</a>
+    <a class="btn sec" href="https://cschangtw.github.io/rmc-qcline/proposal.html">閱讀企劃書</a>
    </div>
    <div class="facts"><span>第一階段</span><span>七種身分</span><span>Google Cloud 台灣機房</span><span>紀錄只能作廢、不能刪除</span></div>
   </div>
@@ -113,27 +114,31 @@ footer img{height:30px;width:auto;flex:none}
  <h2>文件與示範</h2>
  <p class="sub">每份都是單一網頁檔，圖片已內嵌，可直接轉寄或離線開啟。</p>
  <div class="cards">
-  <a class="card" href="https://cschangtw.github.io/Sin_Cheng/proposal.html">
+  <a class="card" href="https://cschangtw.github.io/rmc-qcline/proposal.html">
    <img src="%%th-proposal%%" alt="系統架構圖" width="640" height="400" loading="lazy">
    <div class="bd"><span class="tag o">規劃</span><h3>品管系統導入 LINE 官方帳號企劃書</h3>
    <p>為什麼選 LINE、申設與費用、資料庫方案比較、三種表單的欄位與判定規則、風險與時程。</p><span class="go">閱讀企劃書 →</span></div></a>
-  <a class="card" href="https://cschangtw.github.io/Sin_Cheng/demo.html">
+  <a class="card" href="https://cschangtw.github.io/rmc-qcline/demo.html">
    <img src="%%th-demo%%" alt="LINE 模擬示範畫面" width="640" height="400" loading="lazy">
    <div class="bd"><span class="tag o">示範</span><h3>LINE 模擬示範</h3>
    <p>在瀏覽器切換七種身分，照十三步示範腳本走完不合格退回、補車、加水回報到客訴結案。不需要 LINE 帳號。</p><span class="go">開始操作 →</span></div></a>
-  <a class="card" href="https://cschangtw.github.io/Sin_Cheng/manual.html">
+  <a class="card" href="https://cschangtw.github.io/rmc-qcline/manual.html">
    <img src="%%th-deploy%%" alt="部署流程圖" width="640" height="400" loading="lazy">
    <div class="bd"><span class="tag">手冊</span><h3>部署安裝手冊</h3>
    <p>建立 LINE 頻道與 LIFF、用 <b class="t">Cloud Shell</b> 執行部署腳本、設定第一位管理者、上線驗收與日常維運。</p><span class="go">給資訊人員 →</span></div></a>
-  <a class="card" href="https://cschangtw.github.io/Sin_Cheng/user-manual.html">
+  <a class="card" href="https://cschangtw.github.io/rmc-qcline/user-manual.html">
    <img src="%%th-user%%" alt="使用者手機畫面" width="640" height="400" loading="lazy">
    <div class="bd"><span class="tag">手冊</span><h3>使用者操作手冊</h3>
    <p>依身分分章：品管人員、司機、拌合、調度、業務、品管主管、高層主管，各自只要讀自己那一章。</p><span class="go">給第一線同仁 →</span></div></a>
-  <a class="card" href="https://cschangtw.github.io/Sin_Cheng/admin-manual.html">
+  <a class="card" href="https://cschangtw.github.io/rmc-qcline/admin-manual.html">
    <img src="%%th-admin%%" alt="網頁後台統計畫面" width="640" height="400" loading="lazy">
    <div class="bd"><span class="tag">手冊</span><h3>網頁後台管理者操作手冊</h3>
    <p>查詢與匯出 Excel、統計圖表、出貨清單匯入、主檔維護、身分綁定核准、判定標準設定與操作紀錄。</p><span class="go">給品管主管與管理者 →</span></div></a>
-  <a class="card" href="https://github.com/CSChangtw/Sin_Cheng/tree/main/system">
+  <a class="card" href="https://cschangtw.github.io/rmc-qcline/test-manual.html">
+   <img src="%%th-test%%" alt="兩階段測試流程圖" width="640" height="400" loading="lazy">
+   <div class="bd"><span class="tag">手冊</span><h3>測試環境建置與驗收手冊</h3>
+   <p>上線前先在 <b class="t">Cloud Shell</b> 開發模式跑 38 項測試腳本，再建獨立的雲端測試環境，用手機逐項驗收。</p><span class="go">給測試小組 →</span></div></a>
+  <a class="card span" href="https://github.com/CSChangtw/rmc-qcline/tree/main/system">
    <img src="%%th-code%%" alt="部署完成畫面" width="640" height="400" loading="lazy">
    <div class="bd"><span class="tag">程式</span><h3>系統程式碼</h3>
    <p><b class="t">Node.js</b> 後端、<b class="t">PostgreSQL</b> 資料表、LIFF 表單、網頁後台、部署腳本與自動測試，放在 GitHub 的 <code>system/</code> 資料夾。</p><span class="go">前往 GitHub →</span></div></a>
@@ -146,13 +151,13 @@ footer img{height:30px;width:auto;flex:none}
  <table class="stack">
   <thead><tr><th>你的角色</th><th>先看</th><th>再看</th></tr></thead>
   <tbody>
-   <tr><td>決定是否導入的主管</td><td data-l="先看"><a href="https://cschangtw.github.io/Sin_Cheng/proposal.html">企劃書</a></td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/demo.html">LINE 模擬示範</a></td></tr>
-   <tr><td>負責架設系統的資訊人員</td><td data-l="先看"><a href="https://cschangtw.github.io/Sin_Cheng/manual.html">部署安裝手冊</a></td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/admin-manual.html#s7">後台手冊 第七章 設定</a></td></tr>
-   <tr><td>品管人員</td><td data-l="先看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s1">使用者手冊 第一章</a>、<a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s2">第二章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s9">第九章 通知一覽</a></td></tr>
-   <tr><td>司機、現場人員</td><td data-l="先看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s1">使用者手冊 第一章</a>、<a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s3">第三章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s10">第十章 常見問題</a></td></tr>
-   <tr><td>拌合、調度、業務</td><td data-l="先看">使用者手冊 第一章，再讀自己那一章（<a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s4">拌合</a>、<a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s5">調度</a>、<a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s6">業務</a>）</td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s9">第九章 通知一覽</a></td></tr>
-   <tr><td>品管主管、系統管理者</td><td data-l="先看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s7">使用者手冊 第七章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/admin-manual.html">網頁後台管理者操作手冊</a></td></tr>
-   <tr><td>高層主管</td><td data-l="先看"><a href="https://cschangtw.github.io/Sin_Cheng/user-manual.html#s8">使用者手冊 第八章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/Sin_Cheng/admin-manual.html#s3">後台手冊 第三章 統計</a></td></tr>
+   <tr><td>決定是否導入的主管</td><td data-l="先看"><a href="https://cschangtw.github.io/rmc-qcline/proposal.html">企劃書</a></td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/demo.html">LINE 模擬示範</a></td></tr>
+   <tr><td>負責架設系統的資訊人員</td><td data-l="先看"><a href="https://cschangtw.github.io/rmc-qcline/manual.html">部署安裝手冊</a></td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/test-manual.html">測試環境建置與驗收手冊</a>、<a href="https://cschangtw.github.io/rmc-qcline/admin-manual.html#s7">後台手冊 第七章 設定</a></td></tr>
+   <tr><td>品管人員</td><td data-l="先看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s1">使用者手冊 第一章</a>、<a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s2">第二章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s9">第九章 通知一覽</a></td></tr>
+   <tr><td>司機、現場人員</td><td data-l="先看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s1">使用者手冊 第一章</a>、<a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s3">第三章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s10">第十章 常見問題</a></td></tr>
+   <tr><td>拌合、調度、業務</td><td data-l="先看">使用者手冊 第一章，再讀自己那一章（<a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s4">拌合</a>、<a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s5">調度</a>、<a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s6">業務</a>）</td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s9">第九章 通知一覽</a></td></tr>
+   <tr><td>品管主管、系統管理者</td><td data-l="先看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s7">使用者手冊 第七章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/admin-manual.html">網頁後台管理者操作手冊</a></td></tr>
+   <tr><td>高層主管</td><td data-l="先看"><a href="https://cschangtw.github.io/rmc-qcline/user-manual.html#s8">使用者手冊 第八章</a></td><td data-l="再看"><a href="https://cschangtw.github.io/rmc-qcline/admin-manual.html#s3">後台手冊 第三章 統計</a></td></tr>
   </tbody>
  </table>
 </div></section>
