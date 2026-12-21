@@ -47,7 +47,7 @@ async function api(method, url, body, { form = false } = {}) {
     res = await fetch(url, { method, headers, body: body ? (form ? body : JSON.stringify(body)) : undefined });
   } catch (e) { throw new NetError('網路連線中斷'); }
   const data = (res.headers.get('content-type') || '').includes('json') ? await res.json() : await res.text();
-  if (!res.ok) throw Object.assign(new Error(data.error || `錯誤 ${res.status}`), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(data.error || `錯誤 ${res.status}`), { status: res.status, code: data.code });
   return data;
 }
 const GET = (u) => api('GET', u);
@@ -884,6 +884,21 @@ function devBar() {
   return h('div', { class: 'devbar' }, '開發模式　模擬身分：', sel);
 }
 
+// LIFF 會沿用快取的 ID Token；過期（或伺服器判定過期）時登出重新登入一次，避免卡在「登入已失效」
+function liffRelogin() {
+  // LINE App 內（LIFF 瀏覽器）不能呼叫 liff.login()，只能請使用者關閉重開
+  if (liff.isInClient() || sessionStorage.getItem('liffRelogin')) return false;
+  sessionStorage.setItem('liffRelogin', '1');
+  try { liff.logout(); } catch (e) { /* 略過 */ }
+  liff.login({ redirectUri: location.href });
+  return true;
+}
+function liffToken() {
+  const t = liff.getDecodedIDToken();
+  if (!t || t.exp * 1000 < Date.now() + 60000) { if (liffRelogin()) return null; }
+  return liff.getIDToken();
+}
+
 (async function boot() {
   try {
     S.cfg = await GET('/api/config');
@@ -894,9 +909,11 @@ function devBar() {
     } else {
       await liff.init({ liffId: S.cfg.liffId });
       if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
-      S.token = liff.getIDToken();
+      S.token = liffToken();
+      if (!S.token) return;
     }
     S.me = await GET('/api/me');
+    sessionStorage.removeItem('liffRelogin');
     if (!S.me.bound) {
       setTitle('身分綁定', false);
       const st = S.me.binding?.status;
@@ -909,6 +926,7 @@ function devBar() {
     await render();
     flushQueue();
   } catch (e) {
+    if (/^token_(expired|invalid)$/.test(e.code) && !S.dev && liffRelogin()) return;
     fill(view, h('div', { class: 'banner ng' }, '無法載入：' + e.message));
   }
 })();

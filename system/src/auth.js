@@ -13,7 +13,16 @@ async function verifyIdToken(idToken) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ id_token: idToken, client_id: config.loginChannelId }),
   });
-  if (!res.ok) throw httpError(401, 'LINE 登入已失效，請重新開啟表單');
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    const why = String(body.error_description || body.error || res.status);
+    console.warn('[auth] LINE ID Token 驗證失敗：', why);
+    if (/expired/i.test(why)) throw httpError(401, 'LINE 登入已過期，請關閉後重新開啟', 'token_expired');
+    if (/audience|client_id|channel/i.test(why) || !/^\d+$/.test(config.loginChannelId)) {
+      throw httpError(500, '系統設定錯誤：LINE Login 頻道 ID 與 LIFF 所屬頻道不符，請管理者檢查部署設定（LINE_LOGIN_CHANNEL_ID）', 'login_channel_mismatch');
+    }
+    throw httpError(401, 'LINE 登入驗證失敗，請關閉後重新開啟', 'token_invalid');
+  }
   const p = await res.json();
   const info = { sub: p.sub, name: p.name, exp: p.exp };
   tokenCache.set(idToken, info);
@@ -21,8 +30,8 @@ async function verifyIdToken(idToken) {
   return info;
 }
 
-function httpError(status, message) {
-  return Object.assign(new Error(message), { status });
+function httpError(status, message, code) {
+  return Object.assign(new Error(message), { status, expose: true, ...(code ? { appCode: code } : {}) });
 }
 
 async function userByLineId(lineUserId) {

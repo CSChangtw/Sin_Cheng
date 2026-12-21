@@ -31,7 +31,7 @@ function headers(json) {
 async function api(method, url, body, form) {
   const res = await fetch(url, { method, headers: headers(body && !form), body: body ? (form ? body : JSON.stringify(body)) : undefined });
   const data = (res.headers.get('content-type') || '').includes('json') ? await res.json() : await res.text();
-  if (!res.ok) throw new Error(data.error || `錯誤 ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(data.error || `錯誤 ${res.status}`), { code: data.code });
   return data;
 }
 async function download(url, name) {
@@ -413,6 +413,21 @@ PAGES.usage = async (q) => {
   run();
 };
 
+// LIFF 會沿用快取的 ID Token；過期（或伺服器判定過期）時登出重新登入一次，避免卡在「登入已失效」
+function liffRelogin() {
+  // LINE App 內（LIFF 瀏覽器）不能呼叫 liff.login()，只能請使用者關閉重開
+  if (liff.isInClient() || sessionStorage.getItem('liffRelogin')) return false;
+  sessionStorage.setItem('liffRelogin', '1');
+  try { liff.logout(); } catch (e) { /* 略過 */ }
+  liff.login({ redirectUri: location.href });
+  return true;
+}
+function liffToken() {
+  const t = liff.getDecodedIDToken();
+  if (!t || t.exp * 1000 < Date.now() + 60000) { if (liffRelogin()) return null; }
+  return liff.getIDToken();
+}
+
 // ───────────── 啟動 ─────────────
 (async function boot() {
   try {
@@ -423,11 +438,16 @@ PAGES.usage = async (q) => {
     } else {
       await liff.init({ liffId: S.cfg.liffId });
       if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
-      S.token = liff.getIDToken();
+      S.token = liffToken();
+      if (!S.token) return;
     }
     S.me = await api('GET', '/api/me');
+    sessionStorage.removeItem('liffRelogin');
     if (!S.me.bound) { fill(main, h('div', { class: 'card' }, '尚未完成 LINE 身分綁定，無法使用後台。')); return; }
     $('#who').textContent = `${S.me.name}・${S.me.roleName}${S.me.is_admin ? '・管理者' : ''}${S.dev ? '（開發模式）' : ''}`;
     render();
-  } catch (e) { fill(main, h('div', { class: 'card' }, '無法載入：' + e.message)); }
+  } catch (e) {
+    if (/^token_(expired|invalid)$/.test(e.code) && !S.dev && liffRelogin()) return;
+    fill(main, h('div', { class: 'card' }, '無法載入：' + e.message));
+  }
 })();
