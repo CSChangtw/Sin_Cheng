@@ -45,8 +45,8 @@ async function history(db) {
     for (let k = 0; k < n; k++) {
       const no = `S-${ymd(day).slice(5).replace('-', '')}-0${101 + k}`;
       const [truck, driver] = trucks[k % 3]; const [cust, site] = pick(sites); const mix = mixes[pick(mixPool)];
-      await db.query(`INSERT INTO shipment(ship_no, ship_date, truck_no, mix_code, customer_code, site_code, volume_m3, created_by)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,'D001')`, [no, ymd(day), truck, mix.code, cust, site, pick([5, 6, 6, 7])]);
+      await db.query(`INSERT INTO shipment(ship_no, ship_date, order_no, mix_code, customer_code, site_code, volume_m3, strength, slump_design, agg_size, created_by)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'20','D001')`, [no, ymd(day), `OR${ymd(day).slice(2).replace(/-/g, '')}001`, mix.code, cust, site, pick([50, 60, 60, 70]), String(mix.strength), mix.slump_design]);
       const hr = 6 + Math.floor(k * 14 / n); const mm = Math.floor(rnd() * 50);
       const t = at(day, hr, mm);
       // 午後溫度較高；年底氣溫約 18～26 °C
@@ -74,11 +74,11 @@ async function history(db) {
       }
       if (rnd() < 0.6) {
         const cat = rnd() < 0.86 ? '正常' : pick(['等候過久', '等候過久', '坍度不符', '泵送問題', '要求加水', '其他']);
-        await db.query(`INSERT INTO site_report(ship_no, pour_location, category, field_slump, water_requester, description, reporter, occurred_at, created_at, gps_lat, gps_lng)
-          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$8,$9,$10)`,
+        await db.query(`INSERT INTO site_report(ship_no, truck_no, pour_location, category, field_slump, water_requester, description, reporter, occurred_at, created_at, gps_lat, gps_lng)
+          VALUES ($1,$11,$2,$3,$4,$5,$6,$7,$8,$8,$9,$10)`,
           [no, pick(['1F 柱', '2F 樓板', '3F 樓板', 'B1 筏基', '屋頂']), cat, cat === '坍度不符' ? +mix.slump_design - 4 : null, cat === '要求加水' ? '工地 領班' : null,
             cat === '正常' ? null : { 等候過久: '到場等候 50 分鐘', 坍度不符: '坍度偏低', 泵送問題: '泵浦車堵管', 要求加水: '工地要求加水約 15 L', 其他: '工地入口改道' }[cat],
-            driver, at(day, hr + 1, mm), 24.17 + rnd() * 0.05, 120.68 + rnd() * 0.05]);
+            driver, at(day, hr + 1, mm), 24.17 + rnd() * 0.05, 120.68 + rnd() * 0.05, truck]);
       }
     }
   }
@@ -134,14 +134,14 @@ async function history(db) {
     if (sr && !sr.voided) await api('M001', 'POST', '/api/admin/void', { table: 'site_report', id: sr.id, reason: '司機選錯出貨單，已重新回報' });
   } catch (e) { console.log('略過：', e.message); }
 
-  // 出貨清單匯入用的 Excel（第 3 列故意用主檔沒有的配比）
-  const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('出貨清單');
-  ws.addRow(['出貨單號', '日期', '車號', '配比編號', '客戶代號', '工地代號', '方量']);
-  const td = new Date().toLocaleDateString('en-CA'); const p = td.slice(5).replace('-', '');
-  ws.addRow([`S-${p}-0201`, td, 'KLA-1234', '280-15', 'C001', 'W001', 6]);
-  ws.addRow([`S-${p}-0202`, td, 'KLA-5678', '210-08', 'C002', 'W002', 6]);
-  ws.addRow([`S-${p}-0203`, td, 'KLB-2468', '245-18', 'C001', 'W001', 5]);
-  ws.addRow([`S-${p}-0204`, td, 'KLA-1234', '280-15', 'C002', '', 6]);
+  // 出貨清單匯入用的 Excel（ERP 匯出格式；第 4 列故意用主檔沒有的配比、第 5 列缺送貨地址）
+  const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('Sheet1');
+  ws.addRow(['單號', '日期', '客戶代號', '客戶簡稱', '訂單單號', '配比代號', '強度代號', '送貨地址', '坍度', '骨材', '數量']);
+  const td = new Date().toLocaleDateString('en-CA').replace(/-/g, '/'); const p = `SH${td.slice(2).replace(/\//g, '')}`;
+  ws.addRow([`${p}001`, td, 'C001', '大成營造', 'OR261201001', '280-15', '280', '台中市北屯區 大成 A 案 2F 樓板', '15', '20', 0]);
+  ws.addRow([`${p}002`, td, '12345678', '範例營造', 'OR261205002', '210-08', '210', '台中市西屯區 範例路 地坪', '8', '20', 0]);
+  ws.addRow([`${p}003`, td, 'C002', '永福建設', 'OR261203001', '245-18', '245', '台中市大雅區 永福 B 案', '18', '20', 0]);
+  ws.addRow([`${p}004`, td, 'C002', '永福建設', 'OR261203001', '280-15', '280', '', '15', '20', 0]);
   const xlsx = path.join(require('os').tmpdir(), 'ship-import-demo.xlsx'); await wb.xlsx.writeFile(xlsx);
 
   const b = await chromium.launch();

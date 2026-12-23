@@ -3,15 +3,17 @@ const { httpError } = require('../auth');
 const { ymd } = require('../util');
 
 const SHIP_SELECT = `
-  SELECT s.ship_no, s.ship_date, s.truck_no, s.mix_code, s.customer_code, s.site_code, s.volume_m3,
-         c.name AS customer_name, st.name AS site_name, st.temp_max AS site_temp_max,
-         m.slump_design, m.flow_design, m.is_scc, m.is_rc, m.strength,
-         t.driver_emp_no, c.sales_emp_no
+  SELECT s.ship_no, s.ship_date, s.order_no, s.truck_no, s.mix_code, s.customer_code, s.site_code, s.volume_m3,
+         s.address, s.agg_size, s.slump_design AS order_slump,
+         c.name AS customer_name, coalesce(st.name, s.address) AS site_name, st.temp_max AS site_temp_max,
+         CASE WHEN m.is_scc THEN NULL ELSE coalesce(s.slump_design, m.slump_design) END AS slump_design,
+         m.flow_design, m.is_scc, m.is_rc, coalesce(s.strength, m.strength::text) AS strength, c.sales_emp_no,
+         (SELECT count(*)::int FROM qc_inspection i
+           WHERE i.ship_no = s.ship_no AND NOT i.voided AND i.retest_of IS NULL) AS inspected_trucks
     FROM shipment s
     LEFT JOIN customer c ON c.code = s.customer_code
     LEFT JOIN site st ON st.code = s.site_code
-    LEFT JOIN mix_design m ON m.code = s.mix_code
-    LEFT JOIN truck t ON t.truck_no = s.truck_no`;
+    LEFT JOIN mix_design m ON m.code = s.mix_code`;
 
 async function getShipment(shipNo, q = db) {
   const r = await q.query(`${SHIP_SELECT} WHERE s.ship_no = $1`, [shipNo]);
@@ -36,9 +38,24 @@ async function attachPhotos(q, recordType, recordId, photoIds, empNo) {
   return r.rowCount;
 }
 
-/** 司機只看得到自己車輛的出貨單：清單限今日；單筆與回報另容許昨日（離線補登跨過午夜） */
+/** 決定紀錄的車號：表單所選優先，舊資料沿用出貨單上的車號；須為使用中的車輛 */
+async function resolveTruck(b, ship) {
+  const no = String(b.truck_no || ship.truck_no || '').trim();
+  if (!no) throw httpError(400, '請選擇車號');
+  const t = await db.one('SELECT truck_no, driver_emp_no FROM truck WHERE truck_no = $1 AND active', [no]);
+  if (!t) throw httpError(400, `車號 ${no} 不在主檔中或已停用`);
+  return t;
+}
+/** 車輛主檔上的司機（通知用） */
+async function driverOf(truckNo) {
+  const t = truckNo && await db.one('SELECT driver_emp_no FROM truck WHERE truck_no = $1', [truckNo]);
+  return t ? t.driver_emp_no : null;
+}
+async function trucksOf(empNo) {
+  return (await db.many('SELECT truck_no FROM truck WHERE driver_emp_no = $1', [empNo])).map((t) => t.truck_no);
+}
+/** 出貨單匯入時沒有車號，司機看得到當日所有出貨單；單筆與回報另容許昨日（離線補登跨過午夜） */
 function driverCanSee(user, ship) {
-  if (ship.driver_emp_no !== user.emp_no) return false;
   const today = ymd();
   const yesterday = ymd(new Date(Date.now() - 86400_000));
   return ship.ship_date === today || ship.ship_date === yesterday;
@@ -53,4 +70,5 @@ function requireFields(body, fields) {
   }
 }
 
-module.exports = { SHIP_SELECT, getShipment, empName, attachPhotos, num, requireFields, driverCanSee };
+module.exports = { SHIP_SELECT, getShipment, empName, attachPhotos, num, requireFields, driverCanSee,
+  resolveTruck, driverOf, trucksOf };

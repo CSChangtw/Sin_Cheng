@@ -7,7 +7,7 @@ const storage = require('../storage');
 const settings = require('../settings');
 const { identify, requireUser, httpError } = require('../auth');
 const { asyncH, ymd, ROLE_NAMES } = require('../util');
-const { SHIP_SELECT, getShipment, driverCanSee } = require('../services/common');
+const { SHIP_SELECT, getShipment, driverCanSee, trucksOf } = require('../services/common');
 const inspection = require('../services/inspection');
 const site = require('../services/site');
 const adjust = require('../services/adjust');
@@ -37,7 +37,7 @@ router.get('/api/masters', requireUser(...ALL), asyncH(async (req, res) => {
     db.many('SELECT code, strength, slump_design, is_scc, flow_design, is_rc FROM mix_design WHERE active ORDER BY code'),
     db.many('SELECT code, name FROM customer WHERE active ORDER BY name'),
     db.many('SELECT code, name, customer_code FROM site WHERE active ORDER BY name'),
-    db.many('SELECT truck_no FROM truck WHERE active ORDER BY truck_no'),
+    db.many('SELECT truck_no, driver_emp_no IS NOT DISTINCT FROM $1 AS mine FROM truck WHERE active ORDER BY truck_no', [req.user.emp_no]),
     db.many(`SELECT emp_no, name, role FROM employee WHERE active AND role IN ('qc','qc_manager','sales','dispatch') ORDER BY role, name`),
   ]);
   const s = await settings.all();
@@ -52,18 +52,20 @@ function canViewShipment(u, s) {
   return true;
 }
 
-// 出貨單清單：司機只看得到自己當天的出貨單（不接受指定日期）；業務只看得到自己或未指定業務的客戶
+/** 司機只能看自己車輛的檢測與調整紀錄 */
+const canViewTruck = async (u, r) => u.role !== 'driver' || (await trucksOf(u.emp_no)).includes(r.truck_no);
+
+// 出貨單清單：司機只看得到當天的出貨單（不接受指定日期）；業務只看得到自己或未指定業務的客戶
 router.get('/api/shipments', requireUser(...ALL), asyncH(async (req, res) => {
   const date = req.user.role === 'driver' ? ymd() : (req.query.date || ymd());
   const params = [date];
   let where = 's.ship_date = $1';
-  if (req.user.role === 'driver') { params.push(req.user.emp_no); where += ` AND t.driver_emp_no = $2`; }
   if (req.user.role === 'sales' && req.query.mine) { params.push(req.user.emp_no); where += ` AND c.sales_emp_no = $2`; }
   const rows = await db.many(`${SHIP_SELECT} WHERE ${where} ORDER BY s.ship_no DESC LIMIT 500`, params);
   res.json(rows.filter((s) => canViewShipment(req.user, s)));
 }));
 
-// 單一出貨單：串接出廠檢測、現場回報、坍度調整、客訴
+// 單一出貨單：串接出廠檢測、現場回報、坍度調整、客訴（司機只看得到自己車輛的檢測與調整、自己的回報）
 router.get('/api/shipments/:no', requireUser(...ALL), asyncH(async (req, res) => {
   const s = await getShipment(req.params.no);
   if (!canViewShipment(req.user, s)) throw httpError(403, '沒有查看此出貨單的權限');
@@ -83,6 +85,9 @@ async function withPhotos(type, rows) {
 }
 
 async function shipmentBundle(s, onlyReporter) {
+  const own = onlyReporter ? await trucksOf(onlyReporter) : null;
+  const ownSql = own ? 'AND x.truck_no = ANY($2)' : '';
+  const ownParams = own ? [s.ship_no, own] : [s.ship_no];
   const names = `LEFT JOIN employee e1 ON e1.emp_no = x.%s`;
   const inspections = await withPhotos('inspection', await db.many(
     `SELECT x.*, e1.name AS inspector_name, e2.name AS decided_name, e3.name AS adjusted_name, e4.name AS dispatch_name,
@@ -90,7 +95,7 @@ async function shipmentBundle(s, onlyReporter) {
        FROM qc_inspection x ${names.replace('%s', 'inspector')}
        LEFT JOIN employee e2 ON e2.emp_no = x.decided_by LEFT JOIN employee e3 ON e3.emp_no = x.adjusted_by
        LEFT JOIN employee e4 ON e4.emp_no = x.dispatch_by LEFT JOIN employee e5 ON e5.emp_no = x.phone_recorded_by
-      WHERE x.ship_no = $1 ORDER BY x.id`, [s.ship_no]));
+      WHERE x.ship_no = $1 ${ownSql} ORDER BY x.id`, ownParams));
   const reportsRows = await withPhotos('site_report', await db.many(
     `SELECT x.*, e1.name AS reporter_name FROM site_report x ${names.replace('%s', 'reporter')}
       WHERE x.ship_no = $1 ${onlyReporter ? 'AND x.reporter = $2' : ''} ORDER BY x.id`,
@@ -99,7 +104,7 @@ async function shipmentBundle(s, onlyReporter) {
     `SELECT x.*, e1.name AS applicant_name, e2.name AS approved_name, e3.name AS operator_name
        FROM slump_adjust x ${names.replace('%s', 'applicant')}
        LEFT JOIN employee e2 ON e2.emp_no = x.approved_by LEFT JOIN employee e3 ON e3.emp_no = x.operator
-      WHERE x.ship_no = $1 ORDER BY x.id`, [s.ship_no]));
+      WHERE x.ship_no = $1 ${ownSql} ORDER BY x.id`, ownParams));
   const complaints = onlyReporter ? [] : await db.many(
     `SELECT c.id, c.complaint_no, c.category, c.status, c.description FROM complaint c
        JOIN complaint_ship cs ON cs.complaint_id = c.id WHERE cs.ship_no = $1 ORDER BY c.id`, [s.ship_no]);
@@ -131,7 +136,7 @@ router.get('/api/inspections/:id', requireUser(...ALL), asyncH(async (req, res) 
      WHERE x.id = $1`, [req.params.id]);
   if (!r) throw httpError(404, '查無紀錄');
   const s = await getShipment(r.ship_no);
-  if (!canViewShipment(req.user, s)) throw httpError(403, '沒有權限');
+  if (!canViewShipment(req.user, s) || !(await canViewTruck(req.user, r))) throw httpError(403, '沒有權限');
   res.json({ ...(await withPhotos('inspection', [r]))[0], shipment: s });
 }));
 router.post('/api/inspections/:id/decide', requireUser('qc_manager'), asyncH(async (req, res) => {
@@ -173,7 +178,7 @@ router.get('/api/adjusts/:id', requireUser(...ALL), asyncH(async (req, res) => {
     LEFT JOIN employee e ON e.emp_no = x.applicant WHERE x.id = $1`, [req.params.id]);
   if (!r) throw httpError(404, '查無申請');
   const s = await getShipment(r.ship_no);
-  if (!canViewShipment(req.user, s)) throw httpError(403, '沒有權限');
+  if (!canViewShipment(req.user, s) || !(await canViewTruck(req.user, r))) throw httpError(403, '沒有權限');
   res.json({ ...(await withPhotos('slump_adjust', [r]))[0], shipment: s });
 }));
 router.post('/api/adjusts/:id/decide', requireUser(...ALL), asyncH(async (req, res) => {
@@ -239,7 +244,7 @@ router.get('/api/todo', requireUser(...ALL), asyncH(async (req, res) => {
       `SELECT id, ship_no, truck_no, mix_code, created_at FROM qc_inspection
         WHERE result = '退回' AND adjust_note IS NULL AND NOT voided ORDER BY id`));
     add('adjust-exec', '坍度調整待執行', await db.many(
-      `SELECT id, ship_no, target_slump, created_at FROM slump_adjust WHERE status = '已認可' AND NOT voided ORDER BY id`));
+      `SELECT id, ship_no, truck_no, target_slump, created_at FROM slump_adjust WHERE status = '已認可' AND NOT voided ORDER BY id`));
   }
   if (u.role === 'dispatch') {
     add('resupply', '退回待安排補車', await db.many(
@@ -248,7 +253,7 @@ router.get('/api/todo', requireUser(...ALL), asyncH(async (req, res) => {
   }
   if (u.role === 'qc_manager' || await adjust.canApprove(u)) {
     add('adjust', '坍度調整待認可', await db.many(
-      `SELECT id, ship_no, target_slump, reason, created_at FROM slump_adjust WHERE status = '待認可' AND NOT voided ORDER BY id`));
+      `SELECT id, ship_no, truck_no, target_slump, reason, created_at FROM slump_adjust WHERE status = '待認可' AND NOT voided ORDER BY id`));
   }
   if (u.role === 'qc_manager') {
     add('phone', '電話決定待您確認', await db.many(
@@ -274,7 +279,7 @@ router.get('/api/todo', requireUser(...ALL), asyncH(async (req, res) => {
     const p = [today]; let extra = '';
     if (u.role === 'sales') { p.push(u.emp_no); extra = 'AND c.sales_emp_no = $2'; }
     add('site', '今日現場異常', await db.many(
-      `SELECT r.id, r.ship_no, r.category, r.created_at FROM site_report r
+      `SELECT r.id, r.ship_no, r.truck_no, r.category, r.created_at FROM site_report r
          JOIN shipment s ON s.ship_no = r.ship_no LEFT JOIN customer c ON c.code = s.customer_code
         WHERE r.category <> '正常' AND NOT r.voided AND r.created_at::date = $1 ${extra} ORDER BY r.id DESC`, p));
   }
@@ -285,16 +290,16 @@ router.get('/api/records', requireUser(...ALL), asyncH(async (req, res) => {
   const u = req.user; const date = req.query.date || ymd();
   if (u.role === 'driver') {
     return res.json({ siteReports: await db.many(
-      `SELECT id, ship_no, category, pour_location, created_at FROM site_report
+      `SELECT id, ship_no, truck_no, category, pour_location, created_at FROM site_report
         WHERE reporter = $1 AND NOT voided AND created_at::date >= $2::date - 6 ORDER BY id DESC`, [u.emp_no, date]) });
   }
   const inspections = await db.many(
     `SELECT i.id, i.ship_no, i.truck_no, i.mix_code, i.slump_actual, i.flow_actual, i.temp_c, i.chloride,
-            i.result, i.retest_of, i.created_at, e.name AS inspector_name
+            i.result, i.retest_of, i.trip_no, i.created_at, e.name AS inspector_name
        FROM qc_inspection i LEFT JOIN employee e ON e.emp_no = i.inspector
       WHERE NOT i.voided AND i.created_at::date = $1 ORDER BY i.id DESC`, [date]);
   const siteReports = u.role === 'mixer' ? [] : await db.many(
-    `SELECT id, ship_no, category, pour_location, created_at FROM site_report
+    `SELECT id, ship_no, truck_no, category, pour_location, created_at FROM site_report
       WHERE NOT voided AND created_at::date = $1 ORDER BY id DESC`, [date]);
   res.json({ inspections, siteReports });
 }));
@@ -307,7 +312,8 @@ router.get('/api/search', requireUser(...ALL), asyncH(async (req, res) => {
   const q = String(req.query.q || '').trim();
   if (q.length < 2) return res.json([]);
   const like = `%${q}%`;
-  const ships = (await db.many(`${SHIP_SELECT} WHERE s.ship_no ILIKE $1 OR s.truck_no ILIKE $1 OR c.name ILIKE $1 OR st.name ILIKE $1
+  const ships = (await db.many(`${SHIP_SELECT} WHERE s.ship_no ILIKE $1 OR s.order_no ILIKE $1 OR c.name ILIKE $1 OR st.name ILIKE $1 OR s.address ILIKE $1
+      OR s.truck_no ILIKE $1 OR EXISTS (SELECT 1 FROM qc_inspection i WHERE i.ship_no = s.ship_no AND NOT i.voided AND i.truck_no ILIKE $1)
       ORDER BY s.ship_date DESC, s.ship_no DESC LIMIT 30`, [like])).filter((s) => canViewShipment(req.user, s));
   res.json(ships);
 }));

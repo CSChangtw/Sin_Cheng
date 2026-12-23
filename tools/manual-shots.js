@@ -43,14 +43,14 @@ const IMG = process.env.IMG || path.join(root, 'tools/sample.jpg');
 
   let q = await ctx('Q001', 390, 844);
   await q.goto(APP + '/app/inspection'); await q.waitForSelector('select[name=ship_no]');
-  await q.selectOption('select[name=ship_no]', shipNo(150)); await q.waitForTimeout(400);
+  await q.selectOption('select[name=ship_no]', shipNo(150)); await q.selectOption('select[name=truck_no]', 'KLA-1234'); await q.waitForTimeout(400);
   await q.fill('input[name=slump_actual]', '21'); await q.fill('input[name=temp_c]', '28'); await q.fill('input[name=chloride]', '0.05');
   await q.setInputFiles('.ph-add input', IMG); await q.waitForTimeout(900);
   await q.evaluate(() => window.scrollTo(0, 0)); await q.screenshot({ path: `${out}/ma-inspection.png` });
   await q.click('button[type=submit]'); await q.waitForSelector('.banner');
   // 一筆合格紀錄
   await q.goto(APP + '/app/inspection'); await q.waitForSelector('select[name=ship_no]');
-  await q.selectOption('select[name=ship_no]', shipNo(153)); await q.waitForTimeout(400);
+  await q.selectOption('select[name=ship_no]', shipNo(153)); await q.selectOption('select[name=truck_no]', 'KLA-1234'); await q.waitForTimeout(400);
   await q.fill('input[name=slump_actual]', '16'); await q.fill('input[name=temp_c]', '27'); await q.fill('input[name=chloride]', '0.04');
   await q.setInputFiles('.ph-add input', IMG); await q.waitForTimeout(900);
   await q.click('button[type=submit]'); await q.waitForSelector('.banner.ok'); await q.screenshot({ path: `${out}/ma-inspection-ok.png` });
@@ -66,7 +66,7 @@ const IMG = process.env.IMG || path.join(root, 'tools/sample.jpg');
   await d.click('text=3F 樓板'); await d.click('.chips[data-name=category] >> text=要求加水');
   await d.fill('input[name=water_requester]', '工地主任 林先生'); await d.fill('textarea[name=description]', '工地要求加水約 20 L');
   await d.setInputFiles('.ph-add input', IMG); await d.waitForTimeout(900);
-  await d.evaluate(() => window.scrollTo(0, 260)); await d.screenshot({ path: `${out}/ma-site.png` });
+  await d.evaluate(() => window.scrollTo(0, 375)); await d.screenshot({ path: `${out}/ma-site.png` });
   await d.click('button[type=submit]'); await d.waitForSelector('.banner.ok');
 
   const x = await ctx('M001', 1280, 820, 1.5);

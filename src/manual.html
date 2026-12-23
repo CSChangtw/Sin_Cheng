@@ -384,7 +384,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
    <tr><td class="nw">1</td><td>員工</td><td>員工編號、姓名、<b class="t">身分</b>（七選一）。身分決定選單與權限，第二位管理者勾選「系統管理者」</td></tr>
    <tr><td class="nw">2</td><td>客戶</td><td>客戶代號、名稱、負責業務員編。業務只看得到自己負責客戶的回報與客訴</td></tr>
    <tr><td class="nw">3</td><td>工地</td><td>工地代號、名稱、所屬客戶。契約溫度上限不同時填「溫度上限」，否則留空</td></tr>
-   <tr><td class="nw">4</td><td>車輛</td><td>車號、司機員編。<strong class="k">司機只看得到自己車號的出貨單</strong>，換車時要更新</td></tr>
+   <tr><td class="nw">4</td><td>車輛</td><td>車號、司機員編。<strong class="k">司機回報時只能選自己的車</strong>，換車時要更新</td></tr>
    <tr><td class="nw">5</td><td>配比</td><td>配比編號、強度、設計坍度。自充填混凝土勾 SCC 並填設計坍流度；無筋混凝土取消「鋼筋混凝土」</td></tr>
   </tbody>
  </table>
@@ -414,9 +414,9 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
  <div class="box-k"><p><strong class="k">上線前，品管主管必須逐項確認判定標準。</strong>表內預設值只是起點，坍流度與無筋混凝土氯離子上限尚未依本公司規範確認。每次修改都會留下修改人與時間。</p></div>
 
  <h3 id="s9-4">9.4　匯入出貨清單</h3>
- <p>第一階段的出貨單由調度每天匯入。「出貨清單」分頁先按「下載範本」，依範本欄位填好再匯入。出貨單號重複時會更新該筆。</p>
+ <p>第一階段的出貨單由調度每天匯入。在「出貨清單」分頁直接匯入 ERP 匯出的 Excel，欄位為單號、日期、客戶代號、客戶簡稱、訂單單號、配比代號、強度代號、送貨地址、坍度、骨材、數量；也可以按「下載範本」照格式填寫。單號重複時會更新該筆。清單裡沒有車號，車號在檢測和現場回報時選擇。</p>
  <figure class="wide"><img src="%%mx-import%%" alt="網頁後台出貨清單畫面：上方匯入 Excel 與下載範本，下方為逐筆建立表單與主檔代號提示" width="1100" height="705"><figcaption>圖 9-4　出貨清單匯入（實際畫面）</figcaption></figure>
- <p>匯入失敗的列會顯示原因，最常見的是車號、配比、客戶或工地代號不在主檔中。先補主檔再重新匯入即可。</p>
+ <p>匯入失敗的列會顯示原因，最常見的是配比代號不在主檔中，先補配比主檔再重新匯入即可。主檔沒有的客戶會自動建立，記得到客戶主檔補上負責業務。</p>
 </section>
 
 <section id="s10">

@@ -7,9 +7,10 @@ async function daily(date = ymd()) {
   const r = await db.one(`
     WITH i AS (SELECT * FROM qc_inspection WHERE NOT voided AND created_at::date = $1)
     SELECT
-      (SELECT count(*)::int FROM shipment WHERE ship_date = $1) AS trucks,
+      (SELECT count(*)::int FROM shipment WHERE ship_date = $1) AS ships,
+      (SELECT count(*)::int FROM i WHERE retest_of IS NULL) AS trucks,
       (SELECT count(*)::int FROM i) AS inspections,
-      (SELECT count(DISTINCT ship_no)::int FROM i WHERE result <> '合格') AS fails,
+      (SELECT count(DISTINCT (ship_no, truck_no, trip_no))::int FROM i WHERE result <> '合格') AS fails,
       (SELECT count(*)::int FROM i WHERE result = '放行') AS released,
       (SELECT count(*)::int FROM i WHERE result = '退回') AS rejected,
       (SELECT count(*)::int FROM i WHERE result = '待決定') AS pending,
@@ -24,7 +25,7 @@ async function weekly(to = ymd()) {
   const r = await db.one(`
     WITH i AS (SELECT * FROM qc_inspection WHERE NOT voided AND created_at::date BETWEEN $1 AND $2 AND retest_of IS NULL)
     SELECT
-      (SELECT count(*)::int FROM shipment WHERE ship_date BETWEEN $1 AND $2) AS trucks,
+      (SELECT count(*)::int FROM shipment WHERE ship_date BETWEEN $1 AND $2) AS ships,
       (SELECT count(*)::int FROM i) AS n,
       (SELECT count(*)::int FROM i WHERE result = '合格') AS pass,
       (SELECT count(*)::int FROM i WHERE result <> '合格') AS fails,

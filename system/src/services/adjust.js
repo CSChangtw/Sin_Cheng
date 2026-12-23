@@ -5,7 +5,7 @@ const settings = require('../settings');
 const notify = require('../notify');
 const flex = require('../flex');
 const { httpError } = require('../auth');
-const { getShipment, empName, attachPhotos, num, requireFields } = require('./common');
+const { getShipment, empName, attachPhotos, num, requireFields, resolveTruck, driverOf } = require('./common');
 
 const BUYER_SOURCES = ['買方工程人員', '工地主任', '監造'];
 const METHODS = ['現場加強塑劑', '回廠調整', '未調整退回'];
@@ -25,18 +25,20 @@ async function create(user, b) {
   }
   if (!['坍度損失', '施工需要放大坍度'].includes(b.reason)) throw httpError(400, '調整原因不正確');
   const ship = await getShipment(b.ship_no);
-  let siteReportId = null;
+  let siteReportId = null; let reportTruck = null;
   if (b.site_report_id) {
-    const sr = await db.one('SELECT id, ship_no FROM site_report WHERE id = $1 AND NOT voided', [b.site_report_id]);
+    const sr = await db.one('SELECT id, ship_no, truck_no FROM site_report WHERE id = $1 AND NOT voided', [b.site_report_id]);
     if (!sr || sr.ship_no !== ship.ship_no) throw httpError(400, '現場回報與出貨單號不符');
-    siteReportId = sr.id;
+    siteReportId = sr.id; reportTruck = sr.truck_no;
   }
+  // 由現場回報帶入時以回報的車號為準
+  const { truck_no: truckNo } = await resolveTruck({ truck_no: reportTruck || b.truck_no }, ship);
   const rec = await db.tx(async (q) => {
     const r = (await q.query(
       `INSERT INTO slump_adjust(ship_no, site_report_id, applicant, field_slump, source, reason, target_slump,
-         suggest_method, note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+         suggest_method, note, truck_no) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
       [ship.ship_no, siteReportId, user.emp_no, num(b.field_slump), b.source, b.reason,
-        num(b.target_slump), b.suggest_method || null, b.note])).rows[0];
+        num(b.target_slump), b.suggest_method || null, b.note, truckNo])).rows[0];
     await attachPhotos(q, 'slump_adjust', r.id, b.photo_ids, user.emp_no);
     await audit.log(q, { table: 'slump_adjust', id: r.id, action: 'insert', actor: user.emp_no, after: r });
     return r;
@@ -98,9 +100,8 @@ async function execute(user, id, b) {
       before: { status: before.status }, after: r });
     return r;
   });
-  const ship = await getShipment(rec.ship_no);
   const card = flex.adjustExecuted(rec, user.name);
-  await notify.toEmps([rec.applicant, ship.driver_emp_no], card, 'adjust_executed');
+  await notify.toEmps([rec.applicant, await driverOf(rec.truck_no)], card, 'adjust_executed');
   await notify.toGroup(card, 'adjust_executed');
   return rec;
 }

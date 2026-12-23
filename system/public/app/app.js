@@ -254,7 +254,7 @@ const phoneSelfNote = () => S.me.role === 'qc_manager' ? '您是做決定的主�
 async function shipPicker(value, onPick) {
   const ships = await GET('/api/shipments');
   const sel = select('ship_no', [['', ships.length ? '請選擇出貨單' : '今日尚無出貨單'],
-    ...ships.map((s) => [s.ship_no, `${s.ship_no}｜${s.truck_no}｜${s.site_name || ''}`])], value, { required: true });
+    ...ships.map((s) => [s.ship_no, `${s.ship_no}｜${s.customer_name || ''}｜${s.site_name || ''}`])], value, { required: true });
   if (value && !ships.find((s) => s.ship_no === value)) sel.append(h('option', { value, selected: true }, value));
   const pick = async () => {
     const no = sel.value; if (!no) return onPick(null);
@@ -278,8 +278,17 @@ async function shipPicker(value, onPick) {
 }
 function shipInfo(s) {
   if (!s) return h('div');
-  return h('dl', { class: 'kv' }, h('dt', null, '車號'), h('dd', null, s.truck_no), h('dt', null, '配比'), h('dd', null, s.mix_code),
+  return h('dl', { class: 'kv' }, h('dt', null, '配比'), h('dd', { style: 'word-break:keep-all' }, mixText(s)),
     h('dt', null, '客戶'), h('dd', null, s.customer_name || '—'), h('dt', null, '工地'), h('dd', null, s.site_name || '—'));
+}
+const mixText = (s) => [s.mix_code, s.strength && `強度\u00a0${s.strength}`, s.is_scc ? `坍流度\u00a0${s.flow_design}` : s.slump_design != null && `坍度\u00a0${s.slump_design}`, s.agg_size && `骨材\u00a0${s.agg_size}`].filter(Boolean).join('　');
+const truckText = (r) => `${r.truck_no || '—'}${r.trip_no > 1 ? `（第 ${r.trip_no} 車次）` : ''}`;
+/** 車號下拉：一張出貨單可出多車，由填表人選擇；司機只列自己的車，只有一台時自動帶入 */
+function truckSelect(value) {
+  const all = S.masters.trucks; const mine = all.filter((t) => t.mine);
+  const list = (S.me.role === 'driver' ? mine : all).map((t) => t.truck_no);
+  if (value && !list.includes(value)) list.unshift(value);
+  return select('truck_no', [['', list.length ? '請選擇車號' : '車輛主檔尚未設定您的車'], ...list], value || (S.me.role === 'driver' && list.length === 1 ? list[0] : ''), { required: true });
 }
 
 // ───────────── 頁面 ─────────────
@@ -311,11 +320,14 @@ PAGES.inspection = async (q) => {
   }
   const form = h('form', { novalidate: true });
   const info = h('div');
+  const truck = truckSelect(orig?.truck_no);
+  if (orig) truck.disabled = true;
+  const tripChk = h('input', { type: 'checkbox' });
   const mixSel = select('mix_code', [['', '—'], ...M.mixes.map((m) => [m.code, `${m.code}（${m.is_scc ? `SCC 坍流度 ${m.flow_design}` : `坍度 ${m.slump_design}`}）`])], '');
   const sd = num('slump_design'); const sa = num('slump_actual'); const fa = num('flow_actual', { inputMode: 'numeric' });
   const temp = num('temp_c'); const cl = num('chloride', { step: '0.001' });
   const jSlump = h('div', { class: 'judge' }); const jTemp = h('div', { class: 'judge' }); const jCl = h('div', { class: 'judge' });
-  const slumpBox = h('div', { class: 'row2' }, field('設計坍度 cm', sd, { hint: '由配比帶出，修改會留紀錄' }), field('實測坍度 cm', h('div', null, sa, jSlump), { req: true }));
+  const slumpBox = h('div', { class: 'row2' }, field('設計坍度 cm', sd, { hint: '由出貨單帶出，修改會留紀錄' }), field('實測坍度 cm', h('div', null, sa, jSlump), { req: true }));
   const flowBox = h('div', { hidden: true }, field('實測坍流度 mm', h('div', null, fa, h('div', { class: 'judge', id: 'jflow' })), { req: true }));
   const tempHint = h('span');
   const photos = photoField('inspection', { tag: '坍度試驗/氯離子' });
@@ -355,7 +367,7 @@ PAGES.inspection = async (q) => {
     lastJudge = r; syncPhone();
     return r;
   }
-  mixSel.onchange = () => { const m = mix(); sd.value = m ? (m.slump_design ?? '') : ''; rejudge(); };
+  mixSel.onchange = () => { const m = mix(); sd.value = m ? ((!m.is_scc && ship?.order_slump) || (m.slump_design ?? '')) : ''; rejudge(); };
   form.addEventListener('input', rejudge);
 
   const picker = await shipPicker(orig ? orig.ship_no : q.get('ship'), (s) => {
@@ -367,7 +379,9 @@ PAGES.inspection = async (q) => {
   const btn = h('button', { class: 'btn', type: 'submit' }, '送出');
   add(form, 
     orig ? h('div', { class: 'banner info' }, `重新檢測：原紀錄 #${orig.id} 已退回。`, h('br'), `調整內容：${orig.adjust_note || '（拌合人員尚未登錄）'}`) : null,
-    h('div', { class: 'card' }, field('出貨單號', picker, { req: true }), info),
+    h('div', { class: 'card' }, field('出貨單號', picker, { req: true }), info,
+      field('車號', truck, { req: true }),
+      orig ? null : h('label', { class: 'chk' }, tripChk, ' 同一台車的下一車次（這張出貨單此車已檢測過）')),
     h('div', { class: 'card' },
       field('配比編號', mixSel, { hint: '由出貨單帶出，可修改' }), slumpBox, flowBox,
       h('div', { class: 'row2' },
@@ -379,6 +393,7 @@ PAGES.inspection = async (q) => {
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (!ship) return toast('請選擇出貨單號');
+    if (!truck.value) return toast('請選擇車號');
     const r = rejudge();
     if (!photos.count()) return toast(lateChk.checked ? '請附上照片（可拍紙本記錄）' : '請拍攝坍度試驗與氯離子讀數照片');
     const late = lateChk.checked;
@@ -389,18 +404,18 @@ PAGES.inspection = async (q) => {
     const v = formVal(form);
     const lateBody = late ? { late_entry: true, occurred_at: new Date(lateAt.value).toISOString(), ...(usePhone ? { phone_decision: phone.val() } : {}) } : {};
     const rec = await submit(btn, { url: '/api/inspections', recordType: 'inspection', photos,
-      body: { ...v, ship_no: ship.ship_no, retest_of: orig && orig.id, ...lateBody },
-      label: `出廠檢測 ${ship.ship_no}`, confirm: `已送出出廠檢測 ${ship.ship_no}` });
+      body: { ...v, ship_no: ship.ship_no, truck_no: truck.value, new_trip: tripChk.checked, retest_of: orig && orig.id, ...lateBody },
+      label: `出廠檢測 ${ship.ship_no} ${truck.value}`, confirm: `已送出出廠檢測 ${ship.ship_no} ${truck.value}` });
     if (rec) inspectionDone(rec);
   };
   fill(view, form);
 };
 function inspectionDone(rec) {
-  const ok = rec.result === '合格';
+  const ok = rec.result === '合格'; const no = `${rec.ship_no} ${truckText(rec)}`;
   fill(view, 
-    h('div', { class: 'banner ' + (ok ? 'ok' : rec.decide_channel === '電話' ? 'info' : 'ng') }, ok ? `✔ ${rec.ship_no} 判定合格${rec.late_entry ? '（事後補登）' : '，可出車'}。`
-      : rec.decide_channel === '電話' ? `📞 ${rec.ship_no} 判定不合格，已補登主管電話決定「${rec.result}」。${rec.phone_confirmed_at ? '' : '已請主管在 LINE 確認。'}`
-      : `✕ ${rec.ship_no} 判定不合格，已通知品管主管。決定前此車不得出車。`),
+    h('div', { class: 'banner ' + (ok ? 'ok' : rec.decide_channel === '電話' ? 'info' : 'ng') }, ok ? `✔ ${no} 判定合格${rec.late_entry ? '（事後補登）' : '，可出車'}。`
+      : rec.decide_channel === '電話' ? `📞 ${no} 判定不合格，已補登主管電話決定「${rec.result}」。${rec.phone_confirmed_at ? '' : '已請主管在 LINE 確認。'}`
+      : `✕ ${no} 判定不合格，已通知品管主管。決定前此車不得出車。`),
     h('div', { class: 'card' }, h('ul', { class: 'list' }, rec.judge_detail.items.map((i) =>
       h('li', null, h('div', { class: 'grow' }, i.label, h('small', null, i.limit)), h('b', { class: i.pass ? '' : 'red' }, `${i.value} ${i.unit}`))))),
     h('button', { class: 'btn', onclick: () => nav('inspection', true) }, '下一車'),
@@ -412,6 +427,7 @@ PAGES['site-report'] = async () => {
   setTitle('現場回報');
   const M = S.masters;
   let ship = null; let pos = null;
+  const truck = truckSelect();
   navigator.geolocation?.getCurrentPosition((p) => { pos = { lat: p.coords.latitude, lng: p.coords.longitude }; }, () => {}, { timeout: 8000 });
   const form = h('form', { novalidate: true });
   const info = h('div');
@@ -425,7 +441,7 @@ PAGES['site-report'] = async () => {
   const btn = h('button', { class: 'btn', type: 'submit' }, '送出');
   add(form, 
     queue().length ? h('div', { class: 'banner warn' }, `有 ${queue().length} 筆暫存資料待補送。`) : null,
-    h('div', { class: 'card' }, field('出貨單號', await shipPicker(null, (s) => { ship = s; info.replaceChildren(shipInfo(s)); }), { req: true, hint: S.me.role === 'driver' ? '只顯示您車輛今日的出貨單' : null }), info),
+    h('div', { class: 'card' }, field('出貨單號', await shipPicker(null, (s) => { ship = s; info.replaceChildren(shipInfo(s)); }), { req: true, hint: S.me.role === 'driver' ? '顯示今日所有出貨單，請選您載的那一張' : null }), info, field('車號', truck, { req: true })),
     h('div', { class: 'card' }, field('澆置位置', h('div', null, loc, h('div', { style: 'margin-top:6px' }, common)), { req: true }),
       field('狀況類別', cat, { req: true }), slumpF, waterF,
       field('狀況簡述', h('textarea', { name: 'description', placeholder: '可用手機鍵盤的麥克風語音輸入' }))),
@@ -434,13 +450,14 @@ PAGES['site-report'] = async () => {
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (!ship) return toast('請選擇出貨單號');
+    if (!truck.value) return toast('請選擇車號');
     if (!loc.value.trim()) return toast('請填寫澆置位置');
     if (!cat.value) return toast('請選擇狀況類別');
     const v = formVal(form);
     if (cat.value === '要求加水' && (!v.water_requester || !photos.count())) return toast('現場要求加水，必須拍照並填寫要求人');
     if (cat.value === '坍度不符' && !v.field_slump) return toast('請填寫現場實測坍度');
     const rec = await submit(btn, { url: '/api/site-reports', recordType: 'site_report', photos,
-      body: { ...v, ship_no: ship.ship_no, category: cat.value, gps_lat: pos?.lat, gps_lng: pos?.lng },
+      body: { ...v, ship_no: ship.ship_no, truck_no: truck.value, category: cat.value, gps_lat: pos?.lat, gps_lng: pos?.lng },
       label: `現場回報 ${ship.ship_no}`, confirm: `已送出現場回報 ${ship.ship_no} ${cat.value}` });
     if (rec) done(rec.category === '正常' ? '已存檔。' : '已送出，相關主管已收到通知。', 'site-report');
   };
@@ -463,6 +480,8 @@ PAGES.adjust = async (q) => {
   const form = h('form', { novalidate: true });
   const info = h('div');
   const target = num('target_slump');
+  const truck = truckSelect(report?.truck_no);
+  if (report?.truck_no) truck.disabled = true;
   const fs = num('field_slump', { value: report?.field_slump ?? '' });
   const reason = chips('reason', ['坍度損失', '施工需要放大坍度'], '坍度損失', (v) => {
     if (v === '坍度損失' && ship) target.value = ship.slump_design ?? ship.flow_design ?? '';
@@ -478,7 +497,7 @@ PAGES.adjust = async (q) => {
     h('div', { class: 'card' }, field('出貨單號', await shipPicker(report?.ship_no, (s) => {
       ship = s; info.replaceChildren(shipInfo(s), s ? h("div", { class: "hint" }, `設計坍度：${s.slump_design ?? `坍流度 ${s.flow_design}`}`) : '');
       if (s && reason.value === '坍度損失' && !target.value) target.value = s.slump_design ?? s.flow_design ?? '';
-    }), { req: true }), info),
+    }), { req: true }), info, field('車號', truck, { req: true })),
     h('div', { class: 'card' },
       field('現場實測坍度（cm）或坍流度（mm）', fs, { req: true }),
       field('要求來源', source, { req: true }), buyerWarn,
@@ -492,9 +511,10 @@ PAGES.adjust = async (q) => {
     e.preventDefault();
     const v = formVal(form);
     if (!ship) return toast('請選擇出貨單號');
+    if (!truck.value) return toast('請選擇車號');
     for (const [k, l] of [['field_slump', '現場實測坍度'], ['source', '要求來源'], ['target_slump', '目標坍度'], ['note', '說明']]) if (!v[k]) return toast(`請填寫${l}`);
     const rec = await submit(btn, { url: '/api/adjusts', recordType: 'slump_adjust', photos,
-      body: { ...v, ship_no: ship.ship_no, reason: reason.value, site_report_id: report?.id },
+      body: { ...v, ship_no: ship.ship_no, truck_no: truck.value, reason: reason.value, site_report_id: report?.id },
       label: `坍度調整申請 ${ship.ship_no}`, confirm: `已送出坍度調整申請 ${ship.ship_no}` });
     if (rec) done('已送出申請，待品管主管認可。未經認可不得調整。');
   };
@@ -506,7 +526,7 @@ async function adjustCard(a) {
   const s = a.shipment;
   return h('div', { class: 'card' }, h('h2', null, `${a.ship_no} `, h('span', { class: 'tag ' + a.status }, a.status)),
     h('dl', { class: 'kv' },
-      ...[['車號', s.truck_no], ['工地', s.site_name], ['設計坍度', s.slump_design ?? s.flow_design], ['現場實測', a.field_slump],
+      ...[['車號', truckText(a)], ['工地', s.site_name], ['設計坍度', s.slump_design ?? s.flow_design], ['現場實測', a.field_slump],
         ['調整原因', a.reason], ['目標坍度', a.target_slump], ['要求來源', a.source], ['建議方式', a.suggest_method || '—'],
         ['說明', a.note], ['申請人', `${a.applicant_name}　${fmtDT(a.created_at)}`]].flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v ?? '—')])),
     photoStrip(a.photos));
@@ -556,7 +576,7 @@ PAGES['adjust-exec'] = async (q) => {
 // ── 出廠不合格：決定（品管主管）、退回調整（拌合人員）、補車（調度） ──
 function inspCard(r) {
   return h('div', { class: 'card' }, h('h2', null, `${r.ship_no}　`, h('span', { class: 'tag ' + r.result }, r.result), r.retest_of ? h('small', { class: 'muted' }, `　重測 #${r.retest_of}`) : ''),
-    h('dl', { class: 'kv' }, h('dt', null, '車號'), h('dd', null, r.truck_no), h('dt', null, '配比'), h('dd', null, r.mix_code),
+    h('dl', { class: 'kv' }, h('dt', null, '車號'), h('dd', null, truckText(r)), h('dt', null, '配比'), h('dd', null, r.mix_code),
       h('dt', null, '檢測'), h('dd', null, `${r.inspector_name || r.inspector}　${fmtDT(r.created_at)}`),
       ...(r.judge_detail?.items || []).flatMap((i) => [h('dt', null, i.label), h('dd', { class: i.pass ? '' : 'red' }, `${i.value} ${i.unit}（${i.limit}）${i.pass ? '' : ' ✕'}`)]),
       ...(r.decided_by ? [h('dt', null, '決定'), h('dd', null, `${r.decided_name || r.decided_by} ${fmtDT(r.decided_at)}${r.decide_channel === '電話' ? '（電話）' : ''}`)] : []),
@@ -572,7 +592,7 @@ PAGES.decide = async (q) => {
   if (S.me.role !== 'qc_manager') return deny();
   const r = await GET(`/api/inspections/${q.get('id')}`);
   const act = async (value, btn) => {
-    if (!confirm(`確定「${value}」${r.ship_no}？`)) return;
+    if (!confirm(`確定「${value}」${r.ship_no} ${truckText(r)}？`)) return;
     btn.disabled = true;
     try { await POST(`/api/inspections/${r.id}/decide`, { value }); done(value === '放行' ? '已放行，已通知品管人員。' : '已退回，已通知品管人員與拌合人員。'); } catch (e) { toast(e.message); btn.disabled = false; }
   };
@@ -597,7 +617,7 @@ PAGES.phone = async (q) => {
   const btn = h('button', { class: 'btn' }, '送出補登');
   btn.onclick = async () => {
     const err = phone.check(); if (err) return toast(err);
-    if (!confirm(`補登：${phone.val().value === '放行' ? '放行' : '退回'} ${r.ship_no}？`)) return;
+    if (!confirm(`補登：${phone.val().value === '放行' ? '放行' : '退回'} ${r.ship_no} ${truckText(r)}？`)) return;
     btn.disabled = true;
     try {
       const rec = await POST(`/api/inspections/${r.id}/phone-decision`, phone.val());
@@ -646,7 +666,7 @@ PAGES.complaint = async (q) => {
     for (const s of ships) {
       try {
         const b = await GET(`/api/shipments/${encodeURIComponent(s)}`);
-        for (const i of b.inspections.filter((x) => !x.voided)) items.push(h('li', null, h('div', { class: 'grow' }, `${s}　出廠 ${fmtDT(i.created_at)}`,
+        for (const i of b.inspections.filter((x) => !x.voided)) items.push(h('li', null, h('div', { class: 'grow' }, `${s}　${truckText(i)}　出廠 ${fmtDT(i.created_at)}`,
           h('small', null, i.judge_detail.items.map((x) => `${x.label} ${x.value}`).join('、'))), h('span', { class: 'tag ' + i.result }, i.result)));
       } catch (e) { items.push(h('li', { class: 'red' }, `${s}：${e.message}`)); }
     }
@@ -665,7 +685,7 @@ PAGES.complaint = async (q) => {
       field('關聯出貨單號（可多筆）', h('div', null, h('div', { style: 'display:flex;gap:6px' }, shipIn, addShip), dl, h('div', { class: 'chips', style: 'margin-top:6px' }, shipList))),
       outgoing),
     h('div', { class: 'card' }, field('問題類別', cat, { req: true }),
-      field('問題簡述', h('textarea', { name: 'description', required: true, value: report ? `[現場回報] ${report.pour_location}｜${report.description || ''}${report.water_requester ? `｜要求加水者：${report.water_requester}` : ''}` : '' }), { req: true }),
+      field('問題簡述', h('textarea', { name: 'description', required: true, value: report ? `[現場回報] 車號 ${report.truck_no || '—'}｜${report.pour_location}｜${report.description || ''}${report.water_requester ? `｜要求加水者：${report.water_requester}` : ''}` : '' }), { req: true }),
       field('照片', photos.el, { hint: report ? '現場回報的照片會自動附上' : null })),
     btn);
   form.onsubmit = async (e) => {
@@ -716,7 +736,7 @@ async function complaintDetail(id) {
         ['結案日期', c.closed_date || '—']].flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v || '—')])),
       photoStrip(c.photos)),
     c.outgoing.length ? h('div', { class: 'card' }, h('h2', null, '出廠檢測紀錄'), c.outgoing.map((i) => h('div', { class: 'note' },
-      `${i.ship_no}　${fmtDT(i.created_at)}　`, h('span', { class: 'tag ' + i.result }, i.result), h('br'),
+      `${i.ship_no}　${truckText(i)}　${fmtDT(i.created_at)}　`, h('span', { class: 'tag ' + i.result }, i.result), h('br'),
       i.judge_detail.items.map((x) => `${x.label} ${x.value}${x.unit}`).join('、'), photoStrip(i.photos)))) : null,
     h('div', { class: 'card' }, h('h2', null, '處理歷程'), c.notes.length ? c.notes.map((n) => h('div', { class: 'note' }, h('small', { class: 'muted' }, `${fmtDT(n.created_at)}　${n.author_name}`), h('div', null, n.note))) : h('p', { class: 'muted' }, '尚無處理紀錄')),
     ...actions);
@@ -749,10 +769,10 @@ PAGES.todo = async () => {
       case 'phone': return [`decide?id=${r.id}`, `${r.ship_no}　${r.truck_no}`, `電話決定 ${fmtDT(r.created_at)}`, r.result];
       case 'retest': return [`inspection?retest=${r.id}`, `${r.ship_no}　${r.truck_no}`, r.adjust_note ? `調整：${r.adjust_note}` : '拌合人員尚未登錄調整', '重新檢測'];
       case 'mixer': return [`mixer?insp=${r.id}`, `${r.ship_no}　${r.truck_no}`, `${r.mix_code}　${t}`, '登錄調整'];
-      case 'adjust-exec': return [`adjust-exec?id=${r.id}`, r.ship_no, `目標坍度 ${r.target_slump}`, '執行'];
-      case 'adjust': return [`approve?id=${r.id}`, r.ship_no, `${r.reason}　目標 ${r.target_slump}　${t}`, '待認可'];
+      case 'adjust-exec': return [`adjust-exec?id=${r.id}`, `${r.ship_no}　${r.truck_no || ''}`, `目標坍度 ${r.target_slump}`, '執行'];
+      case 'adjust': return [`approve?id=${r.id}`, `${r.ship_no}　${r.truck_no || ''}`, `${r.reason}　目標 ${r.target_slump}　${t}`, '待認可'];
       case 'complaint': return [`complaint?id=${r.id}`, `${r.complaint_no}　${r.category}`, fmtDT(r.created_at), r.status];
-      case 'site': return [`ship?no=${r.ship_no}`, `${r.ship_no}　${r.category}`, t, r.category];
+      case 'site': return [`ship?no=${r.ship_no}`, `${r.ship_no}　${r.truck_no || ''}`, t, r.category];
       case 'resupply': return [null, `${r.ship_no}　${r.truck_no}`, `退回 ${t}`, '補車', r.id];
       default: return [null, JSON.stringify(r)];
     }
@@ -778,11 +798,11 @@ PAGES.records = async (q) => {
   fill(view, 
     S.me.role !== 'driver' ? h('div', { class: 'card' }, dateIn, h('div', { class: 'hint' }, `出廠檢測 ${ins.length} 筆，合格 ${passN}，不合格 ${ins.length - passN}`)) : null,
     ins.length ? h('div', { class: 'card' }, h('h2', null, '出廠檢測'), h('ul', { class: 'list' }, ins.map((i) => h('li', null,
-      link(`ship?no=${i.ship_no}`, h('div', { class: 'grow' }, `${i.ship_no}　${i.truck_no}`, h('small', null,
+      link(`ship?no=${i.ship_no}`, h('div', { class: 'grow' }, `${i.ship_no}　${truckText(i)}`, h('small', null,
         `${fmtT(i.created_at)}　${i.mix_code}　${i.slump_actual != null ? `坍度 ${i.slump_actual}` : `坍流度 ${i.flow_actual}`}　${i.temp_c}°C　${i.inspector_name}${i.retest_of ? '　重測' : ''}`))),
       h('span', { class: 'tag ' + i.result }, i.result))))) : null,
     (d.siteReports || []).length ? h('div', { class: 'card' }, h('h2', null, '現場回報'), h('ul', { class: 'list' }, d.siteReports.map((r) => h('li', null,
-      link(`ship?no=${r.ship_no}`, h('div', { class: 'grow' }, `${r.ship_no}　${r.pour_location}`, h('small', null, fmtDT(r.created_at)))),
+      link(`ship?no=${r.ship_no}`, h('div', { class: 'grow' }, `${r.ship_no}　${r.truck_no || ''}`, h('small', null, `${r.pour_location}　${fmtDT(r.created_at)}`))),
       h('span', { class: 'tag ' + (r.category === '正常' ? 'ok' : 'ng') }, r.category))))) : null,
     !ins.length && !(d.siteReports || []).length ? h('p', { class: 'muted center' }, '沒有紀錄') : null);
   view.querySelectorAll('.list a').forEach((a) => { a.style.cssText = 'flex:1;color:inherit;text-decoration:none'; });
@@ -790,9 +810,10 @@ PAGES.records = async (q) => {
 PAGES.shipments = async () => {
   setTitle(S.me.role === 'driver' ? '今日出貨' : '今日出車');
   const rows = await GET('/api/shipments');
-  fill(view, h('div', { class: 'card' }, h('h2', null, `共 ${rows.length} 車`), h('ul', { class: 'list' },
-    rows.length ? rows.map((s) => h('li', null, link(`ship?no=${s.ship_no}`, h('div', { class: 'grow' }, `${s.ship_no}　${s.truck_no}`,
-      h('small', null, `${s.mix_code}　${s.customer_name || ''}　${s.site_name || ''}　${s.volume_m3 ?? ''} m³`))))) : h('li', { class: 'muted' }, '今日尚無出貨單'))),
+  fill(view, h('div', { class: 'card' }, h('h2', null, `共 ${rows.length} 張出貨單`), h('ul', { class: 'list' },
+    rows.length ? rows.map((s) => h('li', null, link(`ship?no=${s.ship_no}`, h('div', { class: 'grow' }, `${s.ship_no}　${s.customer_name || ''}`,
+      h('small', null, `${mixText(s)}${s.volume_m3 ? `　${s.volume_m3} m³` : ''}`), h('small', null, s.site_name || ''),
+      S.me.role === 'driver' ? null : h('small', null, `已檢測 ${s.inspected_trucks} 車`))))) : h('li', { class: 'muted' }, '今日尚無出貨單'))),
     S.me.role === 'dispatch' ? h('a', { class: 'btn sec', href: '/app/admin?tab=import' }, '📥 匯入出貨清單（Excel）') : null);
   view.querySelectorAll('.list a').forEach((a) => { a.style.cssText = 'flex:1;color:inherit;text-decoration:none'; });
 };
@@ -802,7 +823,7 @@ PAGES.mixes = async () => {
   const cnt = {}; ships.forEach((s) => { cnt[s.mix_code] = (cnt[s.mix_code] || 0) + 1; });
   fill(view, h('div', { class: 'card' }, h('ul', { class: 'list' }, S.masters.mixes.map((m) => h('li', null,
     h('div', { class: 'grow' }, m.code, h('small', null, `${m.strength ?? ''} kgf/cm²　${m.is_scc ? `坍流度 ${m.flow_design} mm（SCC）` : `坍度 ${m.slump_design} cm`}${m.is_rc ? '' : '　無筋'}`)),
-    h('span', { class: 'tag' }, `今日 ${cnt[m.code] || 0} 車`))))));
+    h('span', { class: 'tag' }, `今日 ${cnt[m.code] || 0} 張`))))));
 };
 PAGES.search = async () => {
   setTitle('查詢');
@@ -811,8 +832,8 @@ PAGES.search = async () => {
   let t;
   input.oninput = () => { clearTimeout(t); t = setTimeout(async () => {
     const rows = await GET('/api/search?q=' + encodeURIComponent(input.value));
-    list.replaceChildren(...rows.map((s) => h('li', null, link(`ship?no=${s.ship_no}`, h('div', { class: 'grow' }, `${s.ship_no}　${s.truck_no}`,
-      h('small', null, `${s.ship_date}　${s.customer_name || ''}　${s.site_name || ''}`))))));
+    list.replaceChildren(...rows.map((s) => h('li', null, link(`ship?no=${s.ship_no}`, h('div', { class: 'grow' }, `${s.ship_no}　${s.customer_name || ''}`,
+      h('small', null, `${s.ship_date}　${s.site_name || ''}`))))));
     list.querySelectorAll('a').forEach((a) => { a.style.cssText = 'flex:1;color:inherit;text-decoration:none'; });
   }, 300); };
   fill(view, h('div', { class: 'card' }, input), h('div', { class: 'card' }, list));
@@ -826,8 +847,9 @@ PAGES.ship = async (q) => {
   const b = await GET(`/api/shipments/${encodeURIComponent(q.get('no'))}`);
   const s = b.shipment;
   fill(view, 
-    h('div', { class: 'card' }, h('h2', null, s.ship_no), h('dl', { class: 'kv' }, ...[['日期', s.ship_date], ['車號', s.truck_no], ['配比', s.mix_code],
-      ['客戶', s.customer_name], ['工地', s.site_name], ['方量', s.volume_m3 && `${s.volume_m3} m³`]].flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v || '—')]))),
+    h('div', { class: 'card' }, h('h2', null, s.ship_no), h('dl', { class: 'kv' }, ...[['日期', s.ship_date], ['訂單單號', s.order_no], ['配比', h('span', { style: 'word-break:keep-all' }, mixText(s))],
+      ['客戶', s.customer_name], ['工地', s.site_name], ['數量', s.volume_m3 ? `${s.volume_m3} m³` : null],
+      ['已檢測', S.me.role === 'driver' ? null : `${s.inspected_trucks} 車`]].filter(([k, v]) => v || k !== '已檢測').flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v || '—')]))),
     ...b.inspections.map((i) => {
       const c = inspCard(i);
       if (i.voided) c.prepend(h('div', { class: 'banner warn' }, `已作廢：${i.void_reason}`));
@@ -837,12 +859,12 @@ PAGES.ship = async (q) => {
       return c;
     }),
     ...b.siteReports.map((r) => h('div', { class: 'card' }, h('h2', null, '現場回報　', h('span', { class: 'tag ' + (r.category === '正常' ? 'ok' : 'ng') }, r.category), r.late_entry ? h('small', { class: 'muted' }, '　補登') : ''),
-      h('dl', { class: 'kv' }, ...[['澆置位置', r.pour_location], ['現場坍度', r.field_slump], ['要求加水者', r.water_requester], ['簡述', r.description], ['回報', `${r.reporter_name}　${fmtDT(r.created_at)}`]]
+      h('dl', { class: 'kv' }, ...[['車號', r.truck_no], ['澆置位置', r.pour_location], ['現場坍度', r.field_slump], ['要求加水者', r.water_requester], ['簡述', r.description], ['回報', `${r.reporter_name}　${fmtDT(r.created_at)}`]]
         .filter(([, v]) => v != null && v !== '').flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)])), photoStrip(r.photos),
       ['sales', 'qc', 'qc_manager'].includes(S.me.role) && r.category !== '正常' ? h('button', { class: 'btn sec', onclick: () => nav(`complaint?from_report=${r.id}`) }, '轉成客訴') : null,
       ['sales', 'qc'].includes(S.me.role) && r.category === '坍度不符' ? h('button', { class: 'btn blue', onclick: () => nav(`adjust?report=${r.id}`) }, '提出坍度調整申請') : null)),
     ...b.adjusts.map((a) => h('div', { class: 'card' }, h('h2', null, '坍度調整　', h('span', { class: 'tag ' + a.status }, a.status)),
-      h('dl', { class: 'kv' }, ...[['現場實測', a.field_slump], ['目標坍度', a.target_slump], ['原因', a.reason], ['申請', `${a.applicant_name}　${fmtDT(a.created_at)}`],
+      h('dl', { class: 'kv' }, ...[['車號', a.truck_no], ['現場實測', a.field_slump], ['目標坍度', a.target_slump], ['原因', a.reason], ['申請', `${a.applicant_name}　${fmtDT(a.created_at)}`],
         ['認可', a.approved_name && `${a.approved_name}　${fmtDT(a.approved_at)}`], ['執行', a.operator_name && `${a.operator_name}　${a.method}　${a.dose_l ?? ''}${a.dose_l != null ? ' L' : ''}`],
         ['調整後坍度', a.after_slump]].filter(([, v]) => v != null && v !== '').flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)])), photoStrip(a.photos))),
     ...b.complaints.map((c) => h('div', { class: 'card' }, link(`complaint?id=${c.id}`, `客訴 ${c.complaint_no}　${c.category}　`, h('span', { class: 'tag ' + c.status }, c.status)))));
@@ -852,7 +874,7 @@ PAGES.summary = async () => {
   const { daily: d, weekly: w } = await GET('/api/summary');
   const box = (v, l) => h('div', null, h('b', null, v), h('small', null, l));
   fill(view, 
-    h('div', { class: 'card' }, h('h2', null, `今日 ${d.date}`), h('div', { class: 'stat' }, box(`${d.trucks} 車`, '出車'), box(`${d.fails} 車`, `不合格（放行 ${d.released}、退回 ${d.rejected}、待決定 ${d.pending}）`),
+    h('div', { class: 'card' }, h('h2', null, `今日 ${d.date}`), h('div', { class: 'stat' }, box(`${d.trucks} 車`, `出廠檢測（出貨單 ${d.ships} 張）`), box(`${d.fails} 車`, `不合格（放行 ${d.released}、退回 ${d.rejected}、待決定 ${d.pending}）`),
       box(`${d.siteIssues} 件`, '現場異常'), box(`${d.openComplaints} 件`, '客訴待處理'))),
     h('div', { class: 'card' }, h('h2', null, `近 7 日 ${w.from}～${w.to}`), h('div', { class: 'stat' }, box(`${w.passRate}%`, '出廠合格率'), box(`${w.fails} 車`, '不合格'),
       box(`${w.newComplaints} 件`, '新客訴'), box(w.avgCloseDays != null ? `${w.avgCloseDays} 天` : '—', '平均結案天數'))),

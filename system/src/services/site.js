@@ -4,7 +4,7 @@ const audit = require('../audit');
 const notify = require('../notify');
 const flex = require('../flex');
 const { httpError } = require('../auth');
-const { getShipment, attachPhotos, num, requireFields, driverCanSee } = require('./common');
+const { getShipment, attachPhotos, num, requireFields, driverCanSee, resolveTruck } = require('./common');
 
 const CATEGORIES = ['正常', '等候過久', '要求加水', '坍度不符', '泵送問題', '其他'];
 
@@ -13,8 +13,10 @@ async function create(user, b) {
   if (!CATEGORIES.includes(b.category)) throw httpError(400, '狀況類別不正確');
   const ship = await getShipment(b.ship_no);
   if (user.role === 'driver' && !driverCanSee(user, ship)) {
-    throw httpError(403, '只能回報自己車輛今日（或昨日補登）的出貨單');
+    throw httpError(403, '只能回報今日（或昨日補登）的出貨單');
   }
+  const truck = await resolveTruck(b, ship);
+  if (user.role === 'driver' && truck.driver_emp_no !== user.emp_no) throw httpError(403, '只能回報自己的車輛；臨時換車請洽調度或系統管理者更新車輛主檔');
   const photoIds = b.photo_ids || [];
   if (b.category === '要求加水') {
     if (!b.water_requester || !String(b.water_requester).trim()) throw httpError(400, '現場要求加水，必須填寫要求人');
@@ -31,11 +33,11 @@ async function create(user, b) {
   const rec = await db.tx(async (q) => {
     const r = (await q.query(
       `INSERT INTO site_report(ship_no, pour_location, category, field_slump, water_requester, description,
-         gps_lat, gps_lng, reporter, late_entry, occurred_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
+         gps_lat, gps_lng, reporter, late_entry, occurred_at, truck_no)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
       [ship.ship_no, b.pour_location.trim(), b.category, num(b.field_slump),
         b.category === '要求加水' ? b.water_requester.trim() : (b.water_requester || null),
-        b.description || null, num(b.gps_lat), num(b.gps_lng), user.emp_no, late, occurred])).rows[0];
+        b.description || null, num(b.gps_lat), num(b.gps_lng), user.emp_no, late, occurred, truck.truck_no])).rows[0];
     await attachPhotos(q, 'site_report', r.id, photoIds, user.emp_no);
     await audit.log(q, { table: 'site_report', id: r.id, action: 'insert', actor: user.emp_no, after: r });
     return r;
