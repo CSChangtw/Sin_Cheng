@@ -6,8 +6,8 @@ const notify = require('../notify');
 const flex = require('../flex');
 const { judgeInspection } = require('../../public/shared/rules');
 const { httpError } = require('../auth');
-const { getShipment, empName, attachPhotos, num, requireFields } = require('./common');
-const { ymd, liffUrl } = require('../util');
+const { getShipment, empName, attachPhotos, num, requireFields, resolveTruck, driverOf } = require('./common');
+const { ymd, liffUrl, truckLabel } = require('../util');
 
 // ── 主管電話決定的事後補登 ──
 // 系統或網路故障時，不合格車輛以電話請品管主管決定，事後由品管人員或主管本人補登。
@@ -76,10 +76,15 @@ async function create(user, b) {
   const photoIds = b.photo_ids || [];
   if (photoIds.length < 1) throw httpError(400, '請至少拍攝坍度試驗與氯離子讀數照片');
 
-  const slumpDesign = num(b.slump_design) ?? mix.slump_design;
-  const slumpChanged = !isScc && slumpDesign !== mix.slump_design;
+  // 設計坍度以出貨單（訂單坍度）為準，出貨單沒有時用配比主檔
+  const orderSlump = ship.order_slump ?? mix.slump_design;
+  const slumpDesign = num(b.slump_design) ?? orderSlump;
+  const slumpChanged = !isScc && slumpDesign !== orderSlump;
 
   const retestOf = b.retest_of ? Number(b.retest_of) : null;
+  const newTrip = b.new_trip === true || b.new_trip === 'true' || b.new_trip === '1';
+  let truckNo = retestOf ? null : (await resolveTruck(b, ship)).truck_no;
+  let tripNo = 1;
 
   // 事後補登：實際檢測時間寫入 created_at（統計與當日彙總依此日期），實際輸入時間寫入 entered_at
   const late = b.late_entry === true || b.late_entry === 'true' || b.late_entry === '1';
@@ -96,7 +101,7 @@ async function create(user, b) {
   const phone = late && !judge.pass && b.phone_decision ? await parsePhone(b.phone_decision, inspectedAt) : null;
 
   const rec = await db.tx(async (q) => {
-    // 鎖住出貨單，避免同一車同時送出兩筆（例如離線補送與重新送出重疊）
+    // 一張出貨單可出多車，以「出貨單＋車號＋車次」區分；鎖住出貨單，避免同一車同時送出兩筆（例如離線補送與重新送出重疊）
     await q.query('SELECT 1 FROM shipment WHERE ship_no = $1 FOR UPDATE', [ship.ship_no]);
     if (retestOf) {
       const orig = (await q.query('SELECT * FROM qc_inspection WHERE id = $1', [retestOf])).rows[0];
@@ -104,29 +109,40 @@ async function create(user, b) {
       if (orig.ship_no !== ship.ship_no) throw httpError(400, '重新檢測的出貨單號須與原紀錄相同');
       const dup = (await q.query('SELECT id FROM qc_inspection WHERE retest_of = $1 AND NOT voided', [retestOf])).rows[0];
       if (dup) throw httpError(409, `此退回紀錄已重新檢測（#${dup.id}），不可重複送出`);
+      truckNo = orig.truck_no; tripNo = orig.trip_no; // 重新檢測沿用原紀錄的車號與車次
     } else {
       const prev = (await q.query(
-        `SELECT id, result FROM qc_inspection WHERE ship_no = $1 AND NOT voided ORDER BY id DESC LIMIT 1`, [ship.ship_no])).rows[0];
+        `SELECT id, result, trip_no FROM qc_inspection WHERE ship_no = $1 AND truck_no = $2 AND NOT voided ORDER BY id DESC LIMIT 1`,
+        [ship.ship_no, truckNo])).rows[0];
       if (prev) {
-        throw httpError(409, prev.result === '退回'
-          ? `${ship.ship_no} 已被退回（#${prev.id}），請從退回紀錄按「重新檢測」`
-          : `${ship.ship_no} 已有出廠檢測紀錄（#${prev.id}，${prev.result}），不可重複送出；登錄錯誤請主管作廢後重填`);
+        const which = `${ship.ship_no} 的 ${truckNo} `;
+        if (prev.result === '退回') throw httpError(409, `${which}已被退回（#${prev.id}），請從退回紀錄按「重新檢測」`);
+        if (prev.result === '待決定') throw httpError(409, `${which}前一筆檢測（#${prev.id}）還在等主管決定，不可重複送出`);
+        if (!newTrip) {
+          throw httpError(409, `${which}已有出廠檢測紀錄（#${prev.id}，${prev.result}），不可重複送出。同一台車再載一趟時請勾選「同一台車的下一車次」；登錄錯誤請主管作廢後重填`);
+        }
+        // 離線補送與重新送出重疊時照片相同，不可當成下一車次
+        const used = (await q.query(
+          `SELECT record_id FROM photo WHERE id = ANY($1) AND record_type = 'inspection' AND record_id IS NOT NULL LIMIT 1`,
+          [photoIds.map(Number).filter(Boolean)])).rows[0];
+        if (used) throw httpError(409, `${which}這筆檢測已送出過（#${used.record_id}），不可重複送出`);
+        tripNo = prev.trip_no + 1;
       }
     }
     const r = (await q.query(
       `INSERT INTO qc_inspection(ship_no, truck_no, mix_code, slump_design, slump_design_changed, slump_actual,
          flow_design, flow_actual, temp_c, chloride, judge_detail, result, retest_of, inspector,
-         late_entry, entered_at, created_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16, coalesce($17, now())) RETURNING *`,
-      [ship.ship_no, ship.truck_no, mixCode, isScc ? null : slumpDesign, slumpChanged,
+         late_entry, entered_at, created_at, trip_no)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16, coalesce($17, now()), $18) RETURNING *`,
+      [ship.ship_no, truckNo, mixCode, isScc ? null : slumpDesign, slumpChanged,
         isScc ? null : num(b.slump_actual), isScc ? mix.flow_design : null, isScc ? num(b.flow_actual) : null,
         num(b.temp_c), num(b.chloride), JSON.stringify(judge), result, retestOf, user.emp_no,
-        late, late ? new Date() : null, inspectedAt])).rows[0];
+        late, late ? new Date() : null, inspectedAt, tripNo])).rows[0];
     await attachPhotos(q, 'inspection', r.id, photoIds, user.emp_no);
     await audit.log(q, { table: 'qc_inspection', id: r.id, action: 'insert', actor: user.emp_no, after: r });
     if (slumpChanged) {
       await audit.log(q, { table: 'qc_inspection', id: r.id, action: 'slump_design_change', actor: user.emp_no,
-        before: { slump_design: mix.slump_design }, after: { slump_design: slumpDesign } });
+        before: { slump_design: orderSlump }, after: { slump_design: slumpDesign } });
     }
     if (phone) {
       const p = await writePhone(q, r.id, phone, user);
@@ -186,7 +202,7 @@ async function checkMajorFails() {
   const s = await settings.all();
   const today = ymd();
   const r = await db.one(
-    `SELECT count(DISTINCT ship_no)::int AS n FROM qc_inspection
+    `SELECT count(DISTINCT (ship_no, truck_no, trip_no))::int AS n FROM qc_inspection
       WHERE NOT voided AND result IN ('待決定','放行','退回') AND created_at::date = $1`, [today]);
   if (r.n >= s.majorFailCount && await notify.once(`major-fail-${today}`)) {
     await notify.toRole('executive', flex.majorAlert(`當日不合格達 ${r.n} 車`,
@@ -230,7 +246,7 @@ async function mixerAdjust(user, id, note) {
     return r;
   });
   await notify.toEmp(rec.inspector, {
-    type: 'text', text: `拌合人員 ${user.name} 已登錄 ${rec.ship_no} 的調整內容：${rec.adjust_note}\n請重新檢測。`,
+    type: 'text', text: `拌合人員 ${user.name} 已登錄 ${rec.ship_no} 車號 ${truckLabel(rec)} 的調整內容：${rec.adjust_note}\n請重新檢測。`,
     quickReply: { items: [{ type: 'action', action: { type: 'uri', label: '重新檢測',
       uri: liffUrl(`inspection?retest=${rec.id}`) } }] },
   }, 'mixer_adjusted');
@@ -249,9 +265,8 @@ async function resupply(user, id, note) {
     await audit.log(q, { table: 'qc_inspection', id, action: 'resupply', actor: user.emp_no, after: { dispatch_note: r.dispatch_note } });
     return r;
   });
-  const ship = await getShipment(rec.ship_no);
   const card = flex.resupplyNotice(rec, user.name, rec.dispatch_note);
-  await notify.toEmps([rec.inspector, ship.driver_emp_no], card, 'resupply');
+  await notify.toEmps([rec.inspector, await driverOf(rec.truck_no)], card, 'resupply');
   return rec;
 }
 

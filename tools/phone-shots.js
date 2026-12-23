@@ -44,6 +44,7 @@ const SAMPLE = path.join(__dirname, 'sample.jpg');
     await pg.goto(APP + '/app/inspection'); await pg.waitForSelector('select[name=ship_no]');
     const no = await free(pg);
     await pg.selectOption('select[name=ship_no]', no); await pg.waitForTimeout(400);
+    await pg.selectOption('select[name=truck_no]', 'KLA-5678');
     for (const [k, v] of Object.entries(vals)) await pg.fill(`input[name=${k}]`, v);
     await pg.setInputFiles('.photos input[type=file]', SAMPLE); await pg.waitForTimeout(800);
     return no;

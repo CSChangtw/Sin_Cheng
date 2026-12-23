@@ -77,6 +77,12 @@ CREATE TABLE IF NOT EXISTS shipment (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS shipment_date ON shipment(ship_date);
+-- 出貨清單改用 ERP 匯出格式：一張單號可出多車，車號改記在各筆檢測、回報、調整紀錄（truck_no 只供舊資料使用）
+ALTER TABLE shipment ADD COLUMN IF NOT EXISTS order_no TEXT;               -- 訂單單號
+ALTER TABLE shipment ADD COLUMN IF NOT EXISTS strength TEXT;               -- 強度代號，例如 210 II
+ALTER TABLE shipment ADD COLUMN IF NOT EXISTS address TEXT;                -- 送貨地址（含現場聯絡電話）
+ALTER TABLE shipment ADD COLUMN IF NOT EXISTS slump_design NUMERIC(4,1);   -- 訂單坍度，優先於配比主檔
+ALTER TABLE shipment ADD COLUMN IF NOT EXISTS agg_size TEXT;               -- 骨材
 
 -- ───────────── 作業紀錄 ─────────────
 CREATE TABLE IF NOT EXISTS qc_inspection (        -- 出廠檢測
@@ -118,6 +124,8 @@ ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS phone_confirmed_at TIMESTAMPT
 -- 出廠檢測事後補登：created_at 記實際檢測時間，entered_at 記實際輸入時間
 ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS late_entry BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS entered_at TIMESTAMPTZ;
+-- 同一出貨單、同一車號的第幾車次
+ALTER TABLE qc_inspection ADD COLUMN IF NOT EXISTS trip_no INTEGER NOT NULL DEFAULT 1;
 DO $$ BEGIN
   ALTER TABLE qc_inspection ADD CONSTRAINT qc_inspection_phone_reason
     CHECK (decide_channel IS DISTINCT FROM '電話' OR (phone_reason IS NOT NULL AND phone_recorded_by IS NOT NULL));
@@ -147,6 +155,9 @@ CREATE TABLE IF NOT EXISTS site_report (           -- 現場回報
   CHECK (category <> '坍度不符' OR field_slump IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS site_report_ship ON site_report(ship_no);
+ALTER TABLE site_report ADD COLUMN IF NOT EXISTS truck_no VARCHAR(10);
+UPDATE site_report r SET truck_no = s.truck_no FROM shipment s
+ WHERE s.ship_no = r.ship_no AND r.truck_no IS NULL AND s.truck_no IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS slump_adjust (          -- 坍度調整申請
   id            BIGSERIAL PRIMARY KEY,
@@ -175,6 +186,9 @@ CREATE TABLE IF NOT EXISTS slump_adjust (          -- 坍度調整申請
   void_reason   TEXT,
   CHECK (status <> '已執行' OR approved_by IS NOT NULL)
 );
+ALTER TABLE slump_adjust ADD COLUMN IF NOT EXISTS truck_no VARCHAR(10);
+UPDATE slump_adjust a SET truck_no = s.truck_no FROM shipment s
+ WHERE s.ship_no = a.ship_no AND a.truck_no IS NULL AND s.truck_no IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS complaint (             -- 客訴
   id            BIGSERIAL PRIMARY KEY,

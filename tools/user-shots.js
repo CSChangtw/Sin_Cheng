@@ -15,6 +15,8 @@ const { MENUS } = require(path.join(root, 'system/public/shared/menus.js'));
 
 const today = new Date().toLocaleDateString('en-CA');
 const shipNo = (n) => `S-${today.slice(5).replace('-', '')}-0${n}`;
+// 出貨單沒有車號，檢測與回報時選擇；示意資料以單號尾數對應車輛
+const truckOf = (n) => ['KLA-1234', 'KLA-5678', 'KLB-2468'][n % 3];
 
 // ── API（開發模式以 X-Dev-User 模擬身分）──
 async function api(user, method, url, body) {
@@ -101,12 +103,12 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
   const b = await chromium.launch();
 
   // ── 1. 建立情境資料（不需截圖的步驟以 API 完成）──
-  const pass = async (no, body) => api('Q001', 'POST', '/api/inspections', { ship_no: shipNo(no), temp_c: 27, chloride: 0.04, photo_ids: [await photo('Q001', 'inspection')], ...body });
+  const pass = async (no, body) => api('Q001', 'POST', '/api/inspections', { ship_no: shipNo(no), truck_no: truckOf(no), temp_c: 27, chloride: 0.04, photo_ids: [await photo('Q001', 'inspection')], ...body });
   await pass(152, { mix_code: '210-08', slump_design: 8, slump_actual: 9 });
   await pass(151, { mix_code: '350-SCC', flow_actual: 620 });
   await pass(155, { mix_code: '280-15', slump_design: 15, slump_actual: 16 });
-  const fail = await api('Q001', 'POST', '/api/inspections', { ship_no: shipNo(150), mix_code: '280-15', slump_design: 15, slump_actual: 21, temp_c: 28, chloride: 0.05, photo_ids: [await photo('Q001', 'inspection')] });
-  const sr = await api('V001', 'POST', '/api/site-reports', { ship_no: shipNo(153), pour_location: '2F 樓板', category: '坍度不符', field_slump: 10, description: '到場坍度偏低，泵送困難', photo_ids: [await photo('V001', 'site_report')] });
+  const fail = await api('Q001', 'POST', '/api/inspections', { ship_no: shipNo(150), truck_no: truckOf(150), mix_code: '280-15', slump_design: 15, slump_actual: 21, temp_c: 28, chloride: 0.05, photo_ids: [await photo('Q001', 'inspection')] });
+  const sr = await api('V001', 'POST', '/api/site-reports', { ship_no: shipNo(153), truck_no: truckOf(153), pour_location: '2F 樓板', category: '坍度不符', field_slump: 10, description: '到場坍度偏低，泵送困難', photo_ids: [await photo('V001', 'site_report')] });
 
   // ── 2. 系統畫面 ──
   const ctx = async (user, w = 390, hgt = 844) => {
@@ -118,7 +120,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
     pg.on('load', () => pg.addStyleTag({ content: '.devbar{display:none!important}' }).catch(() => {}));
     return pg;
   };
-  const shot = async (pg, name, full = false) => { await pg.waitForTimeout(500); await pg.screenshot({ path: `${out}/${name}.png`, fullPage: full }); };
+  const shot = async (pg, name, full = false) => { if (full) await pg.evaluate(() => window.scrollTo(0, 0)); await pg.waitForTimeout(500); await pg.screenshot({ path: `${out}/${name}.png`, fullPage: full }); };
   const go = async (pg, p, sel) => { await pg.goto(APP + '/app/' + p); await pg.waitForSelector(sel || '#view > *:not(p)'); await pg.waitForTimeout(300); };
 
   const q = await ctx('Q001');
@@ -173,7 +175,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
   // 司機：今日出貨、要求加水回報
   const v = await ctx('V001');
   await go(v, 'shipments', '.list'); await shot(v, 'ua-driver-ships');
-  const water = await api('V001', 'POST', '/api/site-reports', { ship_no: shipNo(156), pour_location: '3F 樓板', category: '要求加水', water_requester: '工地主任 林先生', description: '工地要求加水約 20 L', photo_ids: [await photo('V001', 'site_report')] });
+  const water = await api('V001', 'POST', '/api/site-reports', { ship_no: shipNo(156), truck_no: truckOf(156), pour_location: '3F 樓板', category: '要求加水', water_requester: '工地主任 林先生', description: '工地要求加水約 20 L', photo_ids: [await photo('V001', 'site_report')] });
 
   // 業務：由現場回報轉成客訴
   await go(s, `complaint?from_report=${water.id}`, 'input[name=complainant]');
@@ -201,16 +203,16 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
   const ship150 = { ship_no: shipNo(150), truck_no: 'KLA-1234', mix_code: '280-15', customer_name: '大成營造', site_name: '大成 A 案（北屯）' };
   const ship153 = { ship_no: shipNo(153), truck_no: 'KLA-1234', mix_code: '280-15', customer_name: '永福建設', site_name: '永福 B 案（大雅）', slump_design: 15 };
   const judge = { items: [{ label: '坍度', value: 21, unit: 'cm', limit: '15 ± 4 cm', pass: false }, { label: '溫度', value: 28, unit: '°C', limit: '≤ 32 °C', pass: true }, { label: '氯離子', value: 0.05, unit: 'kg/m³', limit: '≤ 0.15 kg/m³', pass: true }] };
-  const insp = { id: 1, ...ship150, created_at: t('09', '42'), judge_detail: judge };
+  const insp = { id: 1, ...ship150, trip_no: 1, created_at: t('09', '42'), judge_detail: judge };
   const back = { ...insp, result: '退回', decided_at: t('09', '45') };
-  const adjA = { id: 1, ship_no: shipNo(153), created_at: t('10', '20'), field_slump: 10, reason: '坍度損失', target_slump: 15, source: '司機回報', suggest_method: '現場加強塑劑', note: '工地反映坍度損失，泵送困難', status: '已認可', approved_at: t('10', '23'), method: '現場加強塑劑', dose_l: 2.5, after_slump: 15, executed_at: t('10', '41'), exec_note: '加藥後轉鼓 3 分鐘再量測' };
-  const siteR = { id: 1, ship_no: shipNo(153), category: '坍度不符', created_at: t('10', '12'), pour_location: '2F 樓板', field_slump: 10, description: '到場坍度偏低，泵送困難' };
-  const cmp = { id: 1, complaint_no: 'C-' + today.replace(/-/g, '') + '-001', category: '現場加水', complainant: '大成營造 工務所 陳主任', customer_name: '大成營造', description: '[現場回報] 3F 樓板｜工地要求加水約 20 L｜要求加水者：工地主任 林先生', handler_name: '黃建宏' };
+  const adjA = { id: 1, ship_no: shipNo(153), truck_no: truckOf(153), created_at: t('10', '20'), field_slump: 10, reason: '坍度損失', target_slump: 15, source: '司機回報', suggest_method: '現場加強塑劑', note: '工地反映坍度損失，泵送困難', status: '已認可', approved_at: t('10', '23'), method: '現場加強塑劑', dose_l: 2.5, after_slump: 15, executed_at: t('10', '41'), exec_note: '加藥後轉鼓 3 分鐘再量測' };
+  const siteR = { id: 1, ship_no: shipNo(153), truck_no: truckOf(153), category: '坍度不符', created_at: t('10', '12'), pour_location: '2F 樓板', field_slump: 10, description: '到場坍度偏低，泵送困難' };
+  const cmp = { id: 1, complaint_no: 'C-' + today.replace(/-/g, '') + '-001', category: '現場加水', complainant: '大成營造 工務所 陳主任', customer_name: '大成營造', description: '[現場回報] 車號 KLA-1234｜3F 樓板｜工地要求加水約 20 L｜要求加水者：工地主任 林先生', handler_name: '黃建宏' };
   const lines = judge.items.map((i) => `${i.pass ? '○' : '✕'} ${i.label} ${i.value} ${i.unit}（${i.limit}）`).join('\n');
   const html = [
     phone('uc-qc', { title: 'RMC品管系統', sub: '官方帳號', menu: 'qc', items: [
-      ['me', `已送出出廠檢測 ${shipNo(150)}（#4）`, '09:42'],
-      ['in', `✕ ${shipNo(150)} 判定不合格，已通知品管主管決定放行或退回。\n決定前此車不得出車。\n${lines}`, '09:42'],
+      ['me', `已送出出廠檢測 ${shipNo(150)} KLA-1234（#4）`, '09:42'],
+      ['in', `✕ ${shipNo(150)} 車號 KLA-1234 判定不合格，已通知品管主管決定放行或退回。\n決定前此車不得出車。\n${lines}`, '09:42'],
       ['card', flex.inspectionResultToInspector(back, '王經理'), '09:45'],
       ['card', flex.resupplyNotice(back, '張調度', '改派 KLB-2468 補車'), '09:51']] }),
     phone('uc-group-fail', { title: '品管異常通知', sub: '品管主管、調度、業務（5）', avatar: '群', avBg: '#5a6068', h: 980, items: [
@@ -234,10 +236,10 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:5px 0}
     phone('uc-mgr', { title: 'RMC品管系統', sub: '官方帳號', menu: 'qc_manager', h: 1110, items: [
       ['card', flex.complaintCard({ ...cmp, status: '登錄', handler_name: null }, '📝 新客訴，請指派處理人'), '11:05'],
       ['card', flex.complaintCard({ ...cmp, status: '待覆核' }, '🔎 客訴待覆核'), '16:30'],
-      ['card', flex.dailySummary({ date: today, trucks: 16, inspections: 6, fails: 1, released: 0, rejected: 1, pending: 0, siteIssues: 2, adjusts: 1, openComplaints: 1 }), '17:00']] }),
+      ['card', flex.dailySummary({ date: today, ships: 16, trucks: 4, inspections: 5, fails: 1, released: 0, rejected: 1, pending: 0, siteIssues: 2, adjusts: 1, openComplaints: 1 }), '17:00']] }),
     phone('uc-exec', { title: 'RMC品管系統', sub: '官方帳號', menu: 'executive', h: 900, items: [
       ['card', flex.majorAlert('客訴（現場加水）', [['客訴編號', cmp.complaint_no], ['客戶', '大成營造'], ['出貨單', shipNo(156)], ['簡述', cmp.description]]), '11:05'],
-      ['card', flex.weeklyReport({ from: '12/14', to: '12/20', trucks: 96, passRate: 97.9, fails: 2, siteIssues: 5, newComplaints: 1, closed: 2, openComplaints: 1, avgCloseDays: 2.5 }), '08:00']] }),
+      ['card', flex.weeklyReport({ from: '12/14', to: '12/20', ships: 58, n: 96, passRate: 97.9, fails: 2, siteIssues: 5, newComplaints: 1, closed: 2, openComplaints: 1, avgCloseDays: 2.5 }), '08:00']] }),
     phone('uc-sales', { title: 'RMC品管系統', sub: '官方帳號', menu: 'sales', items: [
       ['me', '已送出客訴（#1）', '11:05'],
       ['in', '✔ 已登錄客訴，已通知品管主管指派處理人。（#1）', '11:05'],

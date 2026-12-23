@@ -26,6 +26,9 @@ function liffUrl(pathAndQuery) {
   return config.liffId ? `https://liff.line.me/${config.liffId}/${p}` : `${config.baseUrl}/app/${p}`;
 }
 
+/** 卡片與訊息上的車號；同車第 2 趟以後註明車次 */
+const truckLabel = (r) => `${r.truck_no || '—'}${r.trip_no > 1 ? `（第 ${r.trip_no} 車次）` : ''}`;
+
 const asyncH = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 const ROLE_NAMES = {
@@ -33,4 +36,4 @@ const ROLE_NAMES = {
   sales: '業務、客服', qc_manager: '品管主管', executive: '高層主管',
 };
 
-module.exports = { hhmm, ymd, mdhm, hourOf, shiftOf, liffUrl, asyncH, ROLE_NAMES };
+module.exports = { hhmm, ymd, mdhm, hourOf, shiftOf, liffUrl, asyncH, ROLE_NAMES, truckLabel };

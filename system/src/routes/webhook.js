@@ -8,7 +8,7 @@ const { userByLineId } = require('../auth');
 const inspection = require('../services/inspection');
 const adjust = require('../services/adjust');
 const reports = require('../services/reports');
-const { ROLE_NAMES, liffUrl } = require('../util');
+const { ROLE_NAMES, liffUrl, truckLabel } = require('../util');
 
 const router = express.Router();
 
@@ -100,8 +100,8 @@ async function confirmReply(kind, id, u) {
     if (!r || r.inspector !== u.emp_no) return text('查無紀錄');
     const lines = r.judge_detail.items.map((i) => `${i.pass ? '○' : '✕'} ${i.label} ${i.value} ${i.unit}（${i.limit}）`);
     return text(r.result === '合格'
-      ? `✔ ${r.ship_no} 判定合格，可出車。\n${lines.join('\n')}`
-      : `✕ ${r.ship_no} 判定不合格，已通知品管主管決定放行或退回。\n決定前此車不得出車。\n${lines.join('\n')}`);
+      ? `✔ ${r.ship_no} 車號 ${truckLabel(r)} 判定合格，可出車。\n${lines.join('\n')}`
+      : `✕ ${r.ship_no} 車號 ${truckLabel(r)} 判定不合格，已通知品管主管決定放行或退回。\n決定前此車不得出車。\n${lines.join('\n')}`);
   }
   const map = {
     現場回報: '已收到現場回報，相關主管已收到通知。',

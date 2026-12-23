@@ -1,5 +1,5 @@
 {
-  "name": "sincheng-qc-line",
+  "name": "rmc-qc-line",
   "version": "1.0.0",
   "description": "RMC品管 LINE 系統（第一階段）",
   "main": "src/server.js",

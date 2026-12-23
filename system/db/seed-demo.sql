@@ -34,11 +34,13 @@ INSERT INTO mix_design(code, strength, slump_design, is_scc, flow_design, is_rc,
   ('350-SCC', 350, NULL, true, 600, true, '自充填')
 ON CONFLICT DO NOTHING;
 
-INSERT INTO shipment(ship_no, ship_date, truck_no, mix_code, customer_code, site_code, volume_m3, created_by)
+INSERT INTO shipment(ship_no, ship_date, order_no, mix_code, customer_code, site_code, address, strength, slump_design, agg_size, volume_m3, created_by)
 SELECT 'S-' || to_char(CURRENT_DATE, 'MMDD') || '-' || lpad(g::text, 4, '0'), CURRENT_DATE,
-       (ARRAY['KLA-1234','KLA-5678','KLB-2468'])[1 + g % 3],
+       'OR' || to_char(CURRENT_DATE, 'YYMMDD') || lpad((1 + g % 2)::text, 3, '0'),
        (ARRAY['280-15','350-SCC','210-08','280-15','140-04'])[1 + g % 5],
-       (ARRAY['C001','C002'])[1 + g % 2], (ARRAY['W001','W002'])[1 + g % 2], 6, 'seed'
+       (ARRAY['C001','C002'])[1 + g % 2], (ARRAY['W001','W002'])[1 + g % 2],
+       (ARRAY['台中市北屯區 大成 A 案','台中市大雅區 永福 B 案'])[1 + g % 2],
+       (ARRAY['280','350','210','280','140'])[1 + g % 5], (ARRAY[15,NULL,8,15,4])[1 + g % 5], '20', 60, 'seed'
   FROM generate_series(150, 165) g
 ON CONFLICT DO NOTHING;
 COMMIT;
