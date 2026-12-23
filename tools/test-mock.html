@@ -51,7 +51,7 @@
   </div>
   <div class="lane b"><p>第二階段　獨立的雲端測試環境<small>1～2 天，用手機和真正的 LINE</small></p>
    <div class="flow">
-    <div class="st g"><b>步驟 1</b><span>新的測試專案</span><small>sincheng-qc-test，連結帳單</small></div>
+    <div class="st g"><b>步驟 1</b><span>新的測試專案</span><small>rmc-qc-test，連結帳單</small></div>
     <div class="st l"><b>步驟 2</b><span>測試用官方帳號</span><small>Messaging API、LINE Login、LIFF</small></div>
     <div class="st g"><b>步驟 3</b><span>部署</span><small>db-g1-small，兩次部署、圖文選單</small></div>
     <div class="st"><b>步驟 4</b><span>主檔與綁定</span><small>測試人員加好友、輸入員編</small></div>
@@ -67,7 +67,7 @@
  <h4>測試環境與正式環境完全分開</h4>
  <div class="envs">
   <div class="env t"><h5>測試環境</h5>
-   <div class="it"><b>Google Cloud 專案</b>sincheng-qc-test</div>
+   <div class="it"><b>Google Cloud 專案</b>rmc-qc-test</div>
    <div class="it"><b>LINE 官方帳號</b>RMC品管系統（測試）　輕用量方案</div>
    <div class="it"><b>資料庫規格</b>db-g1-small（共用核心）</div>
    <div class="it"><b>使用者</b>測試小組 3～6 人</div>
@@ -75,7 +75,7 @@
    <div class="it"><b>資料</b>測試用主檔與出貨單，測完整個專案刪除</div>
   </div>
   <div class="env p"><h5>正式環境</h5>
-   <div class="it"><b>Google Cloud 專案</b>sincheng-qc-prod</div>
+   <div class="it"><b>Google Cloud 專案</b>rmc-qc-prod</div>
    <div class="it"><b>LINE 官方帳號</b>RMC品管系統　依推播量選方案</div>
    <div class="it"><b>資料庫規格</b>db-custom-1-3840（1 vCPU）</div>
    <div class="it"><b>使用者</b>全廠員工</div>
@@ -108,7 +108,7 @@ INSERT 0 12
 added … packages in 12s
 <span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</span>
 
-&gt; sincheng-qc-line@1.0.0 dev
+&gt; rmc-qc-line@1.0.0 dev
 &gt; DEV_MODE=1 LINE_DRY_RUN=1 node --watch src/server.js
 
 <span class="g">品管系統啟動 :8080（開發模式）</span>
@@ -117,7 +117,7 @@ added … packages in 12s
 
 <!-- 網頁預覽選單 -->
 <div class="blk con" id="m-preview" style="width:900px;position:relative">
- <div class="stb"><b>CLOUD SHELL</b><span>終端機</span><span class="m" style="color:#777">(sincheng-qc-test)</span><span class="sp"></span>
+ <div class="stb"><b>CLOUD SHELL</b><span>終端機</span><span class="m" style="color:#777">(rmc-qc-test)</span><span class="sp"></span>
   <span class="ic">✎</span><span class="ic hi" title="網頁預覽">⧉</span><span class="ic">⚙</span><span class="ic">⋮</span><span class="ic">✕</span></div>
  <div class="pv"><div class="on">透過以下通訊埠預覽：8080</div><div>變更通訊埠</div><div style="border-top:1px solid #eee;color:#777">關於網頁預覽</div></div>
  <div class="term" style="min-height:190px">&gt; DEV_MODE=1 LINE_DRY_RUN=1 node --watch src/server.js
@@ -132,7 +132,7 @@ added … packages in 12s
  <div class="tb"><div class="ham"></div><b>Google Cloud</b><div class="sr">搜尋資源、文件、產品</div></div>
  <div class="np"><h3>新增專案</h3>
   <div class="fld mk"><small>專案名稱 *</small>RMC品管系統 測試</div>
-  <div class="hint">專案 ID：<b>sincheng-qc-test</b>。專案 ID 建立後無法變更。<span style="color:#1a73e8">編輯</span></div>
+  <div class="hint">專案 ID：<b>rmc-qc-test</b>。專案 ID 建立後無法變更。<span style="color:#1a73e8">編輯</span></div>
   <div class="fld"><small>帳單帳戶 *</small>RMC 帳單帳戶</div>
   <div class="hint">這個專案的費用會由這個帳單帳戶支付</div>
   <div class="fld"><small>機構</small>無機構</div>
@@ -143,15 +143,15 @@ added … packages in 12s
 
 <!-- 手動執行定時工作 -->
 <div class="blk con" id="m-shell-sched" style="width:900px">
- <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-test)</span><span>＋　✕</span></div>
- <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-daily-summary --location asia-east1</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-complaint-overdue --location asia-east1</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs run qc-weekly-report --location asia-east1</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ <span class="w">gcloud scheduler jobs list --location asia-east1</span>
+ <div class="tlab"><span>CLOUD SHELL　終端機　(rmc-qc-test)</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (rmc-qc-test)$ <span class="w">gcloud scheduler jobs run qc-daily-summary --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (rmc-qc-test)$ <span class="w">gcloud scheduler jobs run qc-complaint-overdue --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (rmc-qc-test)$ <span class="w">gcloud scheduler jobs run qc-weekly-report --location asia-east1</span>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (rmc-qc-test)$ <span class="w">gcloud scheduler jobs list --location asia-east1</span>
 ID                    LOCATION     SCHEDULE (TZ)                  TARGET_TYPE  STATE
 qc-complaint-overdue  asia-east1   0 8 * * 1-6 (Asia/Taipei)      HTTP         ENABLED
 qc-daily-summary      asia-east1   0 17 * * 1-6 (Asia/Taipei)     HTTP         ENABLED
 qc-weekly-report      asia-east1   0 8 * * 1 (Asia/Taipei)        HTTP         ENABLED
 <span class="m">執行成功時沒有輸出；約 10 秒內 LINE 會收到彙總、提醒或週報</span>
-<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-test)$ █</div>
+<span class="p">chen@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (rmc-qc-test)$ █</div>
 </div>

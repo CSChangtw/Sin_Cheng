@@ -155,7 +155,7 @@ footer img{height:32px;width:auto}
    <tr><td><b class="t">Cloud Storage</b></td><td><code>&lt;專案 ID&gt;-qc-photos</code></td><td>照片值區，不公開，照片只能用 15 分鐘有效的限時網址開啟</td></tr>
    <tr><td><b class="t">Secret Manager</b></td><td><code>qc-db-url</code> 等 4 項</td><td>資料庫連線、LINE 金鑰、定時工作密鑰，存放位置限台灣</td></tr>
    <tr><td><b class="t">Cloud Scheduler</b></td><td><code>qc-daily-summary</code> 等 3 項</td><td>每日 17:00 品管彙總、每日 08:00 客訴逾期提醒、每週一 08:00 週報</td></tr>
-   <tr><td>服務帳戶</td><td><code>sincheng-qc-run</code></td><td>Cloud Run 執行身分，只給連資料庫、讀密鑰、存照片所需的權限</td></tr>
+   <tr><td>服務帳戶</td><td><code>rmc-qc-run</code></td><td>Cloud Run 執行身分，只給連資料庫、讀密鑰、存照片所需的權限</td></tr>
   </tbody>
  </table>
  <h3 id="s1-2">1.2　每月費用（估）</h3>
@@ -261,26 +261,26 @@ footer img{height:32px;width:auto}
  <h3 id="s4-1">4.1　建立專案並連結帳單</h3>
  <ol class="steps">
   <li>以公司 Google 帳號登入 <a href="https://console.cloud.google.com/">Google Cloud 主控台</a>。</li>
-  <li>上方專案選單 →「新增專案」，名稱「RMC品管系統」。<b class="t">專案 ID</b> 建立後不能改，例如 <code>sincheng-qc-prod</code>。<strong class="k">你輸入的名稱已被別人用過時，Google 會自動在後面加上數字</strong>（例如 <code>rmc-qcline-123456</code>），之後所有指令都要用加了數字的完整 ID。</li>
+  <li>上方專案選單 →「新增專案」，名稱「RMC品管系統」。<b class="t">專案 ID</b> 建立後不能改，例如 <code>rmc-qc-prod</code>。<strong class="k">你輸入的名稱已被別人用過時，Google 會自動在後面加上數字</strong>（例如 <code>rmc-qcline-123456</code>），之後所有指令都要用加了數字的完整 ID。</li>
   <li>左側選單「帳單」→ 將專案連結到公司的帳單帳戶。<strong class="k">沒有連結帳單，部署腳本第一步就會失敗。</strong></li>
   <li>「IAM 與管理 → IAM」：加入第二位管理者，角色選「擁有者」。</li>
  </ol>
  <p>不確定專案 ID 或帳單有沒有連好，開啟 Cloud Shell（4.2 節）後用下面的指令檢查。Cloud Shell 開啟時第一行「Your Cloud Platform project in this session is set to …」後面就是目前專案的完整 ID。</p>
  <div class="codebox"><div class="codehd"><span>Cloud Shell（專案 ID 換成自己的）</span><button type="button" data-copy="c1b">複製</button></div>
-<pre><code id="c1b">gcloud billing projects describe sincheng-qc-prod
+<pre><code id="c1b">gcloud billing projects describe rmc-qc-prod
 gcloud billing accounts list
-gcloud billing projects link sincheng-qc-prod --billing-account=01AB23-45CD67-89EF01</code></pre></div>
+gcloud billing projects link rmc-qc-prod --billing-account=01AB23-45CD67-89EF01</code></pre></div>
  <p>第一行顯示 <code>billingEnabled: true</code> 就不用做後兩行；是 <code>false</code> 時，第二行列出帳單帳戶，把 <code>ACCOUNT_ID</code> 換進第三行執行。第二行什麼都沒列出，表示還沒有帳單帳戶，要先到「帳單」頁建立。</p>
  <figure class="wide"><img src="%%mm-err-project%%" alt="Cloud Shell 示意：設定專案時少打 Google 自動加的數字，出現沒有權限或專案不存在的 WARNING；改用完整專案 ID 後，查詢帳單顯示 billingEnabled false，列出帳單帳戶並連結後變成 true" width="1100" height="615"><figcaption>圖 4-1　專案 ID 打錯與帳單未連結（示意畫面）</figcaption></figure>
  <h3 id="s4-2">4.2　開啟 Cloud Shell</h3>
  <p><b class="t">Cloud Shell</b> 是主控台內建的終端機，已經登入你的帳號，也裝好了部署需要的 <code>gcloud</code>、<code>git</code>、Node.js。按主控台右上角的 <code>&gt;_</code> 圖示，下方會開出終端機視窗。</p>
  <figure class="wide"><img src="%%mm-console%%" alt="Google Cloud 主控台示意：右上角的 Cloud Shell 圖示、專案 ID、下方開啟的終端機視窗，已執行設定專案與下載程式的指令" width="1100" height="760"><figcaption>圖 4-2　開啟 Cloud Shell 並下載程式（示意畫面）</figcaption></figure>
- <p>在終端機依序輸入（把 <code>sincheng-qc-prod</code> 換成你的專案 ID）：</p>
+ <p>在終端機依序輸入（把 <code>rmc-qc-prod</code> 換成你的專案 ID）：</p>
  <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c1">複製</button></div>
-<pre><code id="c1">gcloud config set project sincheng-qc-prod
+<pre><code id="c1">gcloud config set project rmc-qc-prod
 git clone https://github.com/CSChangtw/rmc-qcline
 cd rmc-qcline/system</code></pre></div>
- <div class="box-k"><p><strong class="k">指令一律用複製貼上，不要手打。</strong>手打最常見的錯誤是專案 ID 少一個字，或漏了 Google 加的數字。在 Cloud Shell 貼上用 <code>Ctrl+V</code> 或按滑鼠右鍵選「貼上」。提示字元括號內的專案（例如 <code>(sincheng-qc-prod)</code>）才是指令實際使用的專案；主控台上方專案選單顯示別的專案不影響。</p></div>
+ <div class="box-k"><p><strong class="k">指令一律用複製貼上，不要手打。</strong>手打最常見的錯誤是專案 ID 少一個字，或漏了 Google 加的數字。在 Cloud Shell 貼上用 <code>Ctrl+V</code> 或按滑鼠右鍵選「貼上」。提示字元括號內的專案（例如 <code>(rmc-qc-prod)</code>）才是指令實際使用的專案；主控台上方專案選單顯示別的專案不影響。</p></div>
  <p>第一次使用 Cloud Shell 會跳出「授權 Cloud Shell」視窗，按「授權」。之後每次重新開啟 Cloud Shell，都要先 <code>cd rmc-qcline/system</code> 再執行本手冊的指令。</p>
 </section>
 

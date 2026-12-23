@@ -159,7 +159,7 @@ figure.menu img{border-radius:8px}
  <table class="stack">
   <thead><tr><th>項目</th><th>第一階段：開發模式</th><th>第二階段：雲端測試環境</th></tr></thead>
   <tbody>
-   <tr><td>在哪裡</td><td>Cloud Shell 裡臨時啟動的系統</td><td>獨立的 Google Cloud 專案 <code>sincheng-qc-test</code></td></tr>
+   <tr><td>在哪裡</td><td>Cloud Shell 裡臨時啟動的系統</td><td>獨立的 Google Cloud 專案 <code>rmc-qc-test</code></td></tr>
    <tr><td>LINE</td><td>不需要。畫面上方可切換七種身分</td><td>另開一個測試用官方帳號，測試人員用自己的手機</td></tr>
    <tr><td>資料</td><td>內建的示意資料（員工、配比、客戶、工地、車輛、當天 16 張出貨單）</td><td>在後台自己建立的主檔，匯入的出貨單</td></tr>
    <tr><td>誰來做</td><td>資訊人員與品管主管，一人就能走完</td><td>測試小組 3～6 人，各自用手機</td></tr>
@@ -398,7 +398,7 @@ DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</code></pre><
 
 <section id="s4">
  <h2>四、第二階段：建立雲端測試環境</h2>
- <figure class="wide"><img src="%%tm-envs%%" alt="測試環境與正式環境對照：測試環境為專案 sincheng-qc-test、測試用官方帳號、db-g1-small、測試小組、測試群組；正式環境為 sincheng-qc-prod、正式官方帳號、1 vCPU、全廠員工、正式群組；兩邊金鑰、LIFF ID、網址、群組都不同" width="1056" height="576"><figcaption>圖 4-1　測試環境與正式環境完全分開</figcaption></figure>
+ <figure class="wide"><img src="%%tm-envs%%" alt="測試環境與正式環境對照：測試環境為專案 rmc-qc-test、測試用官方帳號、db-g1-small、測試小組、測試群組；正式環境為 rmc-qc-prod、正式官方帳號、1 vCPU、全廠員工、正式群組；兩邊金鑰、LIFF ID、網址、群組都不同" width="1056" height="576"><figcaption>圖 4-1　測試環境與正式環境完全分開</figcaption></figure>
  <p>第二階段的建置步驟和正式部署相同，只是換成另一個專案和另一個官方帳號。<strong class="k">每一步都要確認自己在測試專案、測試帳號裡操作</strong>，金鑰和網址不要和正式環境混用。</p>
 
  <h3 id="s4-1">4.1　建立測試專案</h3>
@@ -406,12 +406,12 @@ DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</code></pre><
   <div>
    <ol class="steps">
     <li>Google Cloud 主控台左上角的專案選單 →「新增專案」。</li>
-    <li>專案名稱填「RMC品管系統 測試」，專案 ID 改成 <code>sincheng-qc-test</code>。ID 已被使用時，系統會提示，改成 <code>sincheng-qc-test-2</code> 之類，後面的指令一律換成實際的 ID。</li>
+    <li>專案名稱填「RMC品管系統 測試」，專案 ID 改成 <code>rmc-qc-test</code>。ID 已被使用時，系統會提示，改成 <code>rmc-qc-test-2</code> 之類，後面的指令一律換成實際的 ID。</li>
     <li>帳單帳戶選公司的帳單帳戶，按「建立」。</li>
     <li>到「帳單 → 預算與快訊」，為這個專案設一個每月 1,500 元的預算警示。</li>
    </ol>
   </div>
-  <figure><img src="%%tm-newproject%%" alt="Google Cloud 新增專案頁：專案名稱RMC品管系統 測試，專案 ID sincheng-qc-test，帳單帳戶，建立按鈕" width="762" height="402"><figcaption>圖 4-2　新增測試專案（示意畫面）</figcaption></figure>
+  <figure><img src="%%tm-newproject%%" alt="Google Cloud 新增專案頁：專案名稱RMC品管系統 測試，專案 ID rmc-qc-test，帳單帳戶，建立按鈕" width="762" height="402"><figcaption>圖 4-2　新增測試專案（示意畫面）</figcaption></figure>
  </div>
 
  <h3 id="s4-2">4.2　建立測試用 LINE 官方帳號</h3>
@@ -433,7 +433,7 @@ DATABASE_URL=postgres://postgres:dev@localhost:5432/qc npm run dev</code></pre><
  <ol class="steps">
   <li>開啟 Cloud Shell，切到測試專案並更新程式：
    <div class="codebox"><div class="codehd"><span>Cloud Shell</span><button type="button" data-copy="c6">複製</button></div>
-<pre><code id="c6">gcloud config set project sincheng-qc-test
+<pre><code id="c6">gcloud config set project rmc-qc-test
 cd ~/rmc-qcline/system 2&gt;/dev/null || { git clone https://github.com/CSChangtw/rmc-qcline &amp;&amp; cd rmc-qcline/system; }
 git pull
 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
@@ -442,7 +442,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
   <li>帶入測試帳號的四個值，再部署一次，接著建立圖文選單（部署安裝手冊<a href="https://cschangtw.github.io/rmc-qcline/manual.html#s7-1">7.1</a>、<a href="https://cschangtw.github.io/rmc-qcline/manual.html#s7-2">7.2 節</a>）。第二次部署同樣要在指令前面加 <code>SQL_TIER=db-g1-small</code>。</li>
   <li>建立第一位系統管理者，由召集人（品管主管）擔任（部署安裝手冊<a href="https://cschangtw.github.io/rmc-qcline/manual.html#s8-1">8.1 節</a>）。</li>
  </ol>
- <div class="box-k"><p><strong class="k">每次下指令前看一眼終端機提示字元括號裡的專案 ID</strong>，例如 <code>(sincheng-qc-test)</code>。如果同一個 Cloud Shell 也用來管理正式環境，測完要切回正式專案時再執行 <code>gcloud config set project</code>。</p></div>
+ <div class="box-k"><p><strong class="k">每次下指令前看一眼終端機提示字元括號裡的專案 ID</strong>，例如 <code>(rmc-qc-test)</code>。如果同一個 Cloud Shell 也用來管理正式環境，測完要切回正式專案時再執行 <code>gcloud config set project</code>。</p></div>
  <p>實際部署時最常卡住的地方如下，遇到時直接看對應的說明：</p>
  <table class="stack">
   <thead><tr><th>卡住的地方</th><th>重點</th><th>說明</th></tr></thead>
@@ -547,7 +547,7 @@ SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</code></pre></div>
 <pre><code id="c7">gcloud scheduler jobs run qc-daily-summary --location asia-east1
 gcloud scheduler jobs run qc-complaint-overdue --location asia-east1
 gcloud scheduler jobs run qc-weekly-report --location asia-east1</code></pre></div>
- <figure class="wide"><img src="%%tm-shell-sched%%" alt="Cloud Shell 終端機：在 sincheng-qc-test 專案手動執行三個定時工作，再列出定時工作清單，三個工作皆為啟用，時區 Asia/Taipei" width="902" height="273"><figcaption>圖 5-1　手動觸發定時工作（示意畫面）</figcaption></figure>
+ <figure class="wide"><img src="%%tm-shell-sched%%" alt="Cloud Shell 終端機：在 rmc-qc-test 專案手動執行三個定時工作，再列出定時工作清單，三個工作皆為啟用，時區 Asia/Taipei" width="902" height="273"><figcaption>圖 5-1　手動觸發定時工作（示意畫面）</figcaption></figure>
  <p>客訴逾期提醒只會提醒指派後超過 3 天沒有更新的客訴，剛建立的客訴不會出現在提醒裡。要測這一項，可在後台「設定」暫時把逾期天數改成 1，隔天再觸發。</p>
 
  <h3 id="s5-6">5.6　驗收簽認</h3>
@@ -577,9 +577,9 @@ gcloud scheduler jobs run qc-weekly-report --location asia-east1</code></pre></d
   </tbody>
  </table>
  <div class="codebox"><div class="codehd"><span>Cloud Shell（測試專案）</span><button type="button" data-copy="c8">複製</button></div>
-<pre><code id="c8">gcloud sql instances patch rmc-qcline --activation-policy=NEVER --project sincheng-qc-test
-gcloud sql instances patch rmc-qcline --activation-policy=ALWAYS --project sincheng-qc-test</code></pre></div>
- <div class="box-k"><p><strong class="k">指令裡一定要帶 <code>--project sincheng-qc-test</code>。</strong>正式環境的資料庫也叫 <code>rmc-qcline</code>，少了這個參數可能停到正式的資料庫。</p></div>
+<pre><code id="c8">gcloud sql instances patch rmc-qcline --activation-policy=NEVER --project rmc-qc-test
+gcloud sql instances patch rmc-qcline --activation-policy=ALWAYS --project rmc-qc-test</code></pre></div>
+ <div class="box-k"><p><strong class="k">指令裡一定要帶 <code>--project rmc-qc-test</code>。</strong>正式環境的資料庫也叫 <code>rmc-qcline</code>，少了這個參數可能停到正式的資料庫。</p></div>
 
  <h3 id="s6-2">6.2　測試帳號與群組</h3>
  <ul class="plain">

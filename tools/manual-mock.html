@@ -134,33 +134,33 @@ svg.ar text{font-size:12.5px;fill:#5b6068}
 
 <!-- 主控台：開啟 Cloud Shell -->
 <div class="blk con" id="m-console" style="position:relative">
- <div class="tb"><div class="ham"></div><b>Google Cloud</b><div class="pj">▾ sincheng-qc-prod</div><div class="sr">搜尋資源、文件、產品</div>
+ <div class="tb"><div class="ham"></div><b>Google Cloud</b><div class="pj">▾ rmc-qc-prod</div><div class="sr">搜尋資源、文件、產品</div>
   <div class="ic hi" title="啟用 Cloud Shell">&gt;_</div><div class="ic">?</div><div class="ic">⋮</div><div class="ic" style="background:#e8861e;color:#fff">王</div></div>
  <div class="body"><div class="nav"><div>Cloud 總覽</div><div>IAM 與管理</div><div>帳單</div><div>Cloud Run</div><div>SQL</div><div>Cloud Storage</div></div>
-  <div class="main"><div class="card"><b>專案資訊</b><br>專案名稱　RMC品管系統<br>專案 ID　<span class="mk" style="padding:1px 4px">sincheng-qc-prod</span></div></div></div>
- <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-prod)</span><span>＋　✕</span></div>
- <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">gcloud config set project sincheng-qc-prod</span>
+  <div class="main"><div class="card"><b>專案資訊</b><br>專案名稱　RMC品管系統<br>專案 ID　<span class="mk" style="padding:1px 4px">rmc-qc-prod</span></div></div></div>
+ <div class="tlab"><span>CLOUD SHELL　終端機　(rmc-qc-prod)</span><span>＋　✕</span></div>
+ <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~</span> (rmc-qc-prod)$ <span class="w">gcloud config set project rmc-qc-prod</span>
 Updated property [core/project].
-<span class="p">wang@cloudshell</span>:<span class="c">~</span> (sincheng-qc-prod)$ <span class="w">git clone https://github.com/CSChangtw/rmc-qcline &amp;&amp; cd rmc-qcline/system</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> (rmc-qc-prod)$ <span class="w">git clone https://github.com/CSChangtw/rmc-qcline &amp;&amp; cd rmc-qcline/system</span>
 Cloning into 'rmc-qcline'...
-<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (sincheng-qc-prod)$ █</div>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> (rmc-qc-prod)$ █</div>
  <span class="callout" style="right:136px;top:48px">① 點這裡開啟 Cloud Shell</span>
  <span class="callout" style="left:470px;top:118px">② 確認專案 ID</span>
 </div>
 
 <!-- 第一次部署輸出 -->
 <div class="blk con" id="m-shell-run" style="width:900px">
- <div class="tlab"><span>CLOUD SHELL　終端機　(sincheng-qc-prod)</span><span>＋　✕</span></div>
+ <div class="tlab"><span>CLOUD SHELL　終端機　(rmc-qc-prod)</span><span>＋　✕</span></div>
  <div class="term"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
 
-<span class="g">▶ 專案 sincheng-qc-prod：啟用所需服務（第一次約 1～2 分鐘）</span>
+<span class="g">▶ 專案 rmc-qc-prod：啟用所需服務（第一次約 1～2 分鐘）</span>
 Operation "operations/acf.p2-…" finished successfully.
 
-<span class="g">▶ 服務帳戶 sincheng-qc-run@sincheng-qc-prod.iam.gserviceaccount.com</span>
-Created service account [sincheng-qc-run].
+<span class="g">▶ 服務帳戶 rmc-qc-run@rmc-qc-prod.iam.gserviceaccount.com</span>
+Created service account [rmc-qc-run].
 
-<span class="g">▶ 照片值區 gs://sincheng-qc-prod-qc-photos（台灣、不公開）</span>
-Creating gs://sincheng-qc-prod-qc-photos/...
+<span class="g">▶ 照片值區 gs://rmc-qc-prod-qc-photos（台灣、不公開）</span>
+Creating gs://rmc-qc-prod-qc-photos/...
 
 <span class="g">▶ 資料庫 Cloud SQL rmc-qcline（第一次建立約 5～10 分鐘）</span>
 Creating Cloud SQL instance for POSTGRES_16...<span class="m">⠼</span>
@@ -301,21 +301,21 @@ Channel access token：<span class="m">（輸入時不會顯示）</span>
 <div class="blk con" id="m-err-project" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
  <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="m">Welcome to Cloud Shell! Type "help" to get started.</span>
-<span class="m">Your Cloud Platform project in this session is set to</span> <span class="hl y">sincheng-qc-prod</span><span class="m">.</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~</span>$ <span class="w">gcloud config set project sincheng-qc</span>
-<span class="warn">WARNING: [wang@example.com] does not have permission to access projects instance [sincheng-qc]</span>
-<span class="warn">(or it may not exist): The caller does not have permission. Are you sure you wish to set property [core/project] to sincheng-qc?</span>
+<span class="m">Your Cloud Platform project in this session is set to</span> <span class="hl y">rmc-qc-prod</span><span class="m">.</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span>$ <span class="w">gcloud config set project rmc-qc</span>
+<span class="warn">WARNING: [wang@example.com] does not have permission to access projects instance [rmc-qc]</span>
+<span class="warn">(or it may not exist): The caller does not have permission. Are you sure you wish to set property [core/project] to rmc-qc?</span>
 <span class="r">✘ 少了 Google 自動加上的數字，專案找不到</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~</span>$ <span class="w">gcloud config set project sincheng-qc-prod</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span>$ <span class="w">gcloud config set project rmc-qc-prod</span>
 Updated property [core/project].
-<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud billing projects describe sincheng-qc-prod</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">gcloud billing projects describe rmc-qc-prod</span>
 billingAccountName: ''
 <span class="warn">billingEnabled: false</span>
 <span class="r">✘ 還沒連結帳單帳戶</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud billing accounts list</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">gcloud billing accounts list</span>
 ACCOUNT_ID            NAME            OPEN  MASTER_ACCOUNT_ID
 <span class="hl">01AB23-45CD67-89EF01</span>  公司帳單帳戶    True
-<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud billing projects link sincheng-qc-prod --billing-account=01AB23-45CD67-89EF01</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">gcloud billing projects link rmc-qc-prod --billing-account=01AB23-45CD67-89EF01</span>
 billingAccountName: billingAccounts/01AB23-45CD67-89EF01
 <span class="ok">billingEnabled: true</span>
 <span class="g">✔ 帳單已連結，可以開始部署</span></div>
@@ -324,7 +324,7 @@ billingAccountName: billingAccounts/01AB23-45CD67-89EF01
 <!-- 錯誤示意：部署中途的 (Y/n) 詢問 -->
 <div class="blk con" id="m-err-yn" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
- <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+ <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
 …
 <span class="g">▶ 部署 Cloud Run 服務 rmc-qcline（建置約 3～5 分鐘）</span>
 Deploying from source requires an Artifact Registry Docker repository to store built containers.
@@ -335,7 +335,7 @@ A repository named [cloud-run-source-deploy] in region [asia-east1] will be crea
 Building using Dockerfile and deploying container to Cloud Run service [rmc-qcline]
 <span class="m">────────────────────────── 錯誤做法 ──────────────────────────</span>
 <span class="hl w">Do you want to continue (Y/n)?</span>  <span class="warn">^C</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">y</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">y</span>
 <span class="warn">y: command not found</span>
 <span class="r">✘ 按 Ctrl+C 會中止整個部署，之後輸入 y 也沒有用。重新執行部署指令即可，已建立的資源會沿用。</span></div>
 </div>
@@ -343,17 +343,17 @@ Building using Dockerfile and deploying container to Cloud Run service [rmc-qcli
 <!-- 錯誤示意：Channel ID 填錯與佔位文字 -->
 <div class="blk con" id="m-err-channel" style="width:900px">
  <div class="tlab"><span>CLOUD SHELL　終端機</span><span>＋　✕</span></div>
- <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">gcloud run services describe rmc-qcline --region asia-east1 --format=json | grep -A1 -E '"name": "(LIFF_ID|LINE_LOGIN_CHANNEL_ID)"'</span>
+ <div class="term" style="white-space:pre-wrap;word-break:break-all"><span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">gcloud run services describe rmc-qcline --region asia-east1 --format=json | grep -A1 -E '"name": "(LIFF_ID|LINE_LOGIN_CHANNEL_ID)"'</span>
         "name": "LIFF_ID",
         "value": "<span class="hl y">2006543210</span>-AbCdEfGh"
 --
         "name": "LINE_LOGIN_CHANNEL_ID",
         "value": "<span class="warn">2006500001</span>"
 <span class="r">✘ 兩個數字不同：Channel ID 填成了 Messaging API 頻道的 ID</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">LINE_LOGIN_CHANNEL_ID=&lt;LIFF ID 前面的數字&gt; SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">LINE_LOGIN_CHANNEL_ID=&lt;LIFF ID 前面的數字&gt; SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
 <span class="warn">-bash: LIFF: No such file or directory</span>
 <span class="r">✘ 手冊中 &lt; &gt; 括起來的是說明文字，要換成實際的值</span>
-<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(sincheng-qc-prod)</span>$ <span class="w">LINE_LOGIN_CHANNEL_ID=2006543210 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
+<span class="p">wang@cloudshell</span>:<span class="c">~/rmc-qcline/system</span> <span class="y">(rmc-qc-prod)</span>$ <span class="w">LINE_LOGIN_CHANNEL_ID=2006543210 SQL_TIER=db-g1-small bash deploy/deploy-gcp.sh</span>
 …
   <span class="ok">✔ 服務正常：https://rmc-qcline-123456789012.asia-east1.run.app</span>
 <span class="m">（新版部署腳本會先比對兩個值，不同時直接停下並說明）</span></div>

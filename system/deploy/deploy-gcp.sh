@@ -19,7 +19,7 @@ SERVICE=${SERVICE:-rmc-qcline}   # Cloud Run 服務名稱（決定網址開頭�
 SQL_INSTANCE=${SQL_INSTANCE:-rmc-qcline}
 DB_NAME=${DB_NAME:-rmc_qcline}
 DB_USER=qc_app
-SA_NAME=sincheng-qc-run
+SA_NAME=rmc-qc-run
 SQL_TIER=${SQL_TIER:-db-custom-1-3840}
 
 PROJECT_ID=${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null)}
